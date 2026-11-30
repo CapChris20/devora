@@ -247,6 +247,7 @@ export default function PostEventModal() {
                 type="text"
                 required
                 value={title}
+                maxLength={200}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Study & Boba Social, CIS 350 Midterm Review"
                 className="w-full h-9 px-3 rounded-[8px] border-2 border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#120a1f] font-body text-xs sm:text-sm text-[#0a0a0a] dark:text-white placeholder:text-[#737373] dark:placeholder:text-neutral-500 focus:outline-none focus:border-[#fb923c] shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000]"
@@ -266,6 +267,7 @@ export default function PostEventModal() {
                 required
                 rows={2}
                 value={description}
+                maxLength={3000}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What should attendees expect? Add agenda, details, or snacks."
                 className="w-full p-2 rounded-[8px] h-[58px] min-h-[52px] max-h-[80px] border-2 border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#120a1f] font-body text-xs text-[#0a0a0a] dark:text-white placeholder:text-[#737373] dark:placeholder:text-neutral-500 focus:outline-none focus:border-[#fb923c] shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000] resize-none"

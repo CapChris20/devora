@@ -243,7 +243,7 @@ export async function createClubPost(
     const newPostData = {
       authorUid,
       authorName,
-      authorEmail: authorEmail || null,
+      // authorEmail is deliberately NOT saved: posts are readable by every student, emails stay private
       authorPhoto: authorPhoto || null,
       text: text.trim(),
       timestamp: serverTimestamp(),

@@ -23,13 +23,20 @@ import {
 } from "./discovery-profile-sync";
 import { auth, db, storage } from "./start-firebase";
 import { getUserProfile } from "./user-profile";
+import {
+  listIncomingConnectionRequests,
+  listOutgoingConnectionRequests,
+  removeConnectionRequest,
+} from "./connection-requests";
+import { conversationIdFor } from "./conversations";
 
 // ===== NAMED CONSTANTS =====
 
 // Nested folders under users/{uid}/ that a hard delete wipes.
 // Manipulate here: add a collection name if you create another users/{uid}/… folder.
 // vocab: as const = lock these names so TypeScript knows the exact strings
-const USER_SUBCOLLECTIONS = ["projects", "notifications"] as const;
+// followedClubs too, so a deleted account leaves nothing behind under users/{uid}
+const USER_SUBCOLLECTIONS = ["projects", "notifications", "followedClubs"] as const;
 
 const MERGE_EXISTING_DOCUMENT_FIELDS = { merge: true } as const;
 
@@ -104,7 +111,29 @@ async function deleteUserSubcollection(
   await deleteBatch.commit();
 }
 
+// Remove every connection request I'm part of, and the 1:1 chats that came from them,
+// so classmates don't keep seeing (or messaging) an account that no longer exists.
+async function deleteMyConnectionsAndChats(userId: string): Promise<void> {
+  try {
+    const [incoming, outgoing] = await Promise.all([
+      listIncomingConnectionRequests(userId),
+      listOutgoingConnectionRequests(userId),
+    ]);
+    const everyRequest = [...incoming, ...outgoing];
+    const otherUids = new Set(everyRequest.map((request) => (request.fromUid === userId ? request.toUid : request.fromUid)));
+
+    // Chats first (their rule checks I'm a participant), then the requests
+    for (const otherUid of Array.from(otherUids)) {
+      await deleteDoc(doc(db, "conversations", conversationIdFor(userId, otherUid))).catch(() => undefined);
+    }
+    await Promise.all(everyRequest.map((request) => removeConnectionRequest(request.id).catch(() => undefined)));
+  } catch {
+    // Not fatal: the account delete keeps going
+  }
+}
+
 async function deleteStoredUserData(userId: string): Promise<void> {
+  await deleteMyConnectionsAndChats(userId);
   await deleteUserUploads(userId);
 
   for (const subcollectionName of USER_SUBCOLLECTIONS) {
