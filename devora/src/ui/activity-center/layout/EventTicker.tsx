@@ -1,5 +1,5 @@
 // Infinite ticker band scrolling upcoming campus events.
-// Driven by GSAP linear continuous translation, respecting reduced motion settings.
+// Driven by GSAP linear continuous translation at a fixed reading speed, respecting reduced motion settings.
 
 "use client";
 
@@ -10,6 +10,11 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 import { useActivityCenter } from "../ActivityCenterContext";
+
+// ===== NAMED CONSTANTS =====
+
+// Manipulate here: how fast the strip moves, in pixels per second (lower = slower, easier to read)
+const TICKER_PIXELS_PER_SECOND = 45;
 
 // ===== MAIN COMPONENT =====
 
@@ -24,9 +29,13 @@ export default function EventTicker() {
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Same reading speed no matter how many events there are:
+        // one loop = half the track (one copy) divided by the speed
+        const oneCopyWidth = trackRef.current ? trackRef.current.scrollWidth / 2 : 0;
+        const loopSeconds = Math.max(20, oneCopyWidth / TICKER_PIXELS_PER_SECOND);
         gsap.to(trackRef.current, {
           xPercent: -50,
-          duration: 38,
+          duration: loopSeconds,
           ease: "none",
           repeat: -1,
         });

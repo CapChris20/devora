@@ -120,8 +120,13 @@ export default function TabNav() {
             className="pill absolute top-3.5 sm:top-4 left-0 h-[50px] w-0 rounded-full border-nb border-nb-ink bg-nb-brand shadow-nb pointer-events-none z-0 will-change-transform"
           />
 
-          {TABS.map((tab) => {
+          {TABS.map((tab, tabIndex) => {
             const isActive = activeTabKey === tab.key;
+            // Centering: auto margins on the first and last tab push the row to the middle when it fits,
+            // and collapse to 0 when it overflows, so phones still scroll from the first tab.
+            const isFirstTab = tabIndex === 0;
+            const isLastTab = tabIndex === TABS.length - 1;
+            const centeringClass = `${isFirstTab ? "ml-auto" : ""} ${isLastTab ? "mr-auto" : ""}`;
 
             return (
               <Link
@@ -132,7 +137,7 @@ export default function TabNav() {
                 href={tab.href}
                 role="tab"
                 aria-selected={isActive}
-                className={`tab relative z-10 flex-shrink-0 inline-flex items-center gap-2 h-[50px] px-5 sm:px-5.5 rounded-full border-nb border-nb-ink font-bold text-[15px] whitespace-nowrap transition-transform duration-150 hover:-translate-y-0.5 ${
+                className={`${centeringClass} tab relative z-10 flex-shrink-0 inline-flex items-center gap-2 h-[50px] px-5 sm:px-5.5 rounded-full border-nb border-nb-ink font-bold text-[15px] whitespace-nowrap transition-transform duration-150 hover:-translate-y-0.5 ${
                   isActive
                     ? "!bg-transparent !border-transparent !text-[#0A0A0A] font-black"
                     : "bg-nb-white text-nb-ink font-bold"
