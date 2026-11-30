@@ -1,7 +1,7 @@
 // Discovery Grid Content per DISCOVERY_GRID.md.
 // Toolbar (filters ghost button, search pill, tabular count, active chips)
 // 3-column .dgrid (max 3 cols, 1fr rows), no-match state, empty state,
-// animated filters drawer and profile peek with session-local connect & toast notifications.
+// animated filters drawer and profile peek. Connect saves a real request (connection-requests.ts).
 
 "use client";
 
@@ -14,7 +14,14 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
-import { auth, getUserProfile, listPublicProfiles, type UserProfile } from "@/backend/firebase";
+import {
+  auth,
+  getUserProfile,
+  listOutgoingConnectionRequests,
+  listPublicProfiles,
+  sendConnectionRequest,
+  type UserProfile,
+} from "@/backend/firebase";
 
 import DiscoveryProfileCard from "./cards/DiscoveryProfileCard";
 import DiscoveryProfilePeek from "./cards/DiscoveryProfilePeek";
@@ -23,7 +30,9 @@ import DiscoveryFilterSidebar from "./filters/DiscoveryFilterSidebar";
 import {
   countActiveFilters,
   emptyFilterSelection,
+  profilePassesSelectedSections,
   type FilterSectionId,
+  type FilterSelection,
 } from "./filter-options";
 import { buildDiscoveryBrowseList } from "./map-discovery-profile";
 import { MOCK_PROFILES, type DiscoveryProfile } from "./mock-profiles";
@@ -77,70 +86,9 @@ function matchesSearch(profile: DiscoveryProfile, query: string): boolean {
   return words.every((w) => haystack.includes(w));
 }
 
-function matchesFilters(
-  profile: DiscoveryProfile,
-  selected: Record<FilterSectionId, string[]>
-): boolean {
-  // Major
-  if (selected.majors.length > 0) {
-    const passed = selected.majors.some(
-      (m) =>
-        m.toLowerCase() === profile.major?.toLowerCase() ||
-        m.toLowerCase() === profile.majorShort?.toLowerCase()
-    );
-    if (!passed) return false;
-  }
-  // Concentration
-  if (selected.concentrations.length > 0) {
-    if (!profile.concentration) return false;
-    const passed = selected.concentrations.some(
-      (c) => c.toLowerCase() === profile.concentration?.toLowerCase()
-    );
-    if (!passed) return false;
-  }
-  // Niches
-  if (selected.niches.length > 0) {
-    const passed = selected.niches.some((n) =>
-      profile.careerNiche?.some((item) => item.toLowerCase() === n.toLowerCase())
-    );
-    if (!passed) return false;
-  }
-  // Hobbies
-  if (selected.hobbies.length > 0) {
-    const passed = selected.hobbies.some((h) =>
-      profile.casualInterests?.some((item) => item.toLowerCase() === h.toLowerCase())
-    );
-    if (!passed) return false;
-  }
-  // Media
-  if (selected.media.length > 0) {
-    const passed = selected.media.some((m) =>
-      profile.casualInterests?.some((item) => item.toLowerCase() === m.toLowerCase())
-    );
-    if (!passed) return false;
-  }
-  // Clubs
-  if (selected.clubs.length > 0) {
-    const passed = selected.clubs.some((cl) =>
-      profile.clubs?.some((item) => item.toLowerCase() === cl.toLowerCase())
-    );
-    if (!passed) return false;
-  }
-  // Looking for
-  if (selected.lookingFor.length > 0) {
-    const passed = selected.lookingFor.some((item) =>
-      profile.lookingFor?.some((target) => target.toLowerCase() === item.toLowerCase())
-    );
-    if (!passed) return false;
-  }
-  // Class year
-  if (selected.classYear.length > 0) {
-    const passed = selected.classYear.some(
-      (y) => y.toLowerCase() === profile.classRank?.toLowerCase()
-    );
-    if (!passed) return false;
-  }
-  return true;
+function matchesFilters(profile: DiscoveryProfile, selected: FilterSelection): boolean {
+  // vocab: profilePassesSelectedSections = loop every sidebar section that has pills on
+  return profilePassesSelectedSections(profile, selected);
 }
 
 // ===== MAIN COMPONENT =====
@@ -209,7 +157,7 @@ export default function DiscoveryGridContent() {
 
   function toggleSelectedFilter(sectionId: FilterSectionId, option: string) {
     setSelectedFilters((prev) => {
-      const current = prev[sectionId];
+      const current = prev[sectionId] ?? [];
       const next = current.includes(option)
         ? current.filter((item) => item !== option)
         : [...current, option];
@@ -223,11 +171,45 @@ export default function DiscoveryGridContent() {
     setSelectedFilters(emptyFilterSelection());
   }
 
-  function handleConnect(profile: DiscoveryProfile) {
-    if (!requestedProfileIds.includes(profile.id)) {
-      setRequestedProfileIds((prev) => [...prev, profile.id]);
+  // Connect = save a real request in Firestore so the other student sees it on /connections.
+  async function handleConnect(profile: DiscoveryProfile, note: string) {
+    // 1. Need a signed-in viewer to send from
+    const signedInUser = auth.currentUser;
+    if (!signedInUser || !viewerProfile) {
+      showToast("Sign in to send connection requests.");
+      return;
     }
-    showToast(`Connect request sent to ${profile.displayName}.`);
+
+    // 2. Mark it requested right away so the button responds instantly
+    setRequestedProfileIds((prev) => (prev.includes(profile.id) ? prev : [...prev, profile.id]));
+
+    // 3. Save the request with a small "who is this" card for each side
+    try {
+      const sender = {
+        uid: signedInUser.uid,
+        name: viewerProfile.displayName || `${viewerProfile.firstName} ${viewerProfile.lastName}`.trim(),
+        major: viewerProfile.major ?? "",
+        year: viewerProfile.classRank ?? "",
+        photoUrl: viewerProfile.photoURL ?? "",
+      };
+      const recipient = {
+        uid: profile.id,
+        name: profile.displayName,
+        major: profile.major,
+        year: profile.classRank,
+        photoUrl: profile.photoUrl ?? "",
+      };
+      const result = await sendConnectionRequest(sender, recipient, note);
+      if (result === "already-sent") {
+        showToast(`You already sent ${profile.displayName} a request.`);
+        return;
+      }
+      showToast(`Connect request sent to ${profile.displayName}.`);
+    } catch {
+      // 4. Undo the optimistic "Requested" if the save failed
+      setRequestedProfileIds((prev) => prev.filter((id) => id !== profile.id));
+      showToast("Couldn't send the request. Try again.");
+    }
   }
 
   // Load public students from Firestore
@@ -242,6 +224,14 @@ export default function DiscoveryGridContent() {
         return;
       }
       setViewerProfile(viewer);
+
+      // Students this viewer already sent requests to keep their "Requested" state after a refresh
+      try {
+        const outgoingRequests = await listOutgoingConnectionRequests(signedInUser.uid);
+        if (!isCancelled) setRequestedProfileIds(outgoingRequests.map((request) => request.toUid));
+      } catch {
+        // Not fatal: the grid still loads, buttons just start as "Connect"
+      }
 
       try {
         const records = await listPublicProfiles();
@@ -507,7 +497,7 @@ export default function DiscoveryGridContent() {
               profile={selectedProfile}
               requested={requestedProfileIds.includes(selectedProfile.id)}
               onClose={() => setSelectedProfileId("")}
-              onConnect={() => handleConnect(selectedProfile)}
+              onConnect={(note) => void handleConnect(selectedProfile, note)}
             />
           )}
         </AnimatePresence>

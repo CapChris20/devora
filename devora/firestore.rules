@@ -143,6 +143,44 @@ service cloud.firestore {
       allow delete: if isOwner(userId) && isUmichUser();
     }
 
+    // Connection requests — doc id is "{fromUid}__{toUid}".
+    // Only the two students involved can read it. The sender creates it as pending;
+    // only the recipient can flip it to accepted/declined; either one can delete it.
+    function connectionPersonIsValid(person) {
+      return person is map
+        && person.keys().hasOnly(['name', 'major', 'year', 'photoUrl'])
+        && person.get('name', '') is string && person.get('name', '').size() <= 120
+        && person.get('major', '') is string && person.get('major', '').size() <= 120
+        && person.get('year', '') is string && person.get('year', '').size() <= 120
+        && person.get('photoUrl', '') is string && person.get('photoUrl', '').size() <= 1000;
+    }
+
+    match /connectionRequests/{requestId} {
+      allow read: if isUmichUser()
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+
+      allow create: if isUmichUser()
+        && request.resource.data.keys().hasOnly(['fromUid', 'toUid', 'status', 'from', 'to', 'note', 'createdAt', 'updatedAt'])
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && requestId == request.auth.uid + '__' + request.resource.data.toUid
+        && request.resource.data.status == 'pending'
+        && connectionPersonIsValid(request.resource.data.from)
+        && connectionPersonIsValid(request.resource.data.to)
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 300;
+
+      allow update: if isUmichUser()
+        && resource.data.toUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['accepted', 'declined'];
+
+      allow delete: if isUmichUser()
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+    }
+
     match /conversations/{conversationId} {
       allow read: if isUmichUser()
         && request.auth.uid in resource.data.participantIds;

@@ -10,6 +10,7 @@ import {
 } from "@/backend/firebase";
 
 import type { DiscoveryAccent, DiscoveryProfile } from "./mock-profiles";
+import { readDisplayableBio } from "@/backend/firebase/bio-safety";
 
 // ===== NAMED CONSTANTS =====
 
@@ -79,7 +80,8 @@ function mapVisibleProfile(record: PublicProfileRecord, profileIndex: number): D
     lookingFor: record.profile.aboutYou ?? [],
     // Clubs are not collected in onboarding yet, so the peek section stays empty.
     clubs: [],
-    bio: record.profile.bio ?? "",
+    // Older bios that look like HTML/script code are hidden from classmates
+    bio: readDisplayableBio(record.profile.bio),
     links: record.profile.links ?? {},
     accent: readAccentForIndex(profileIndex),
     photoUrl: record.profile.photoURL,

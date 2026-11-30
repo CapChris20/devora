@@ -4,7 +4,7 @@
 
 // ===== IMPORTS =====
 
-import type { FilterSectionId } from "./filter-options";
+import { profilePassesSelectedSections, type FilterSelection } from "./filter-options";
 
 // ===== NAMED CONSTANTS =====
 
@@ -102,35 +102,6 @@ function doesProfileMatchSearchText(profile: DiscoveryProfile, searchQuery: stri
     .toLowerCase();
 
   return searchableProfileText.includes(normalizedQuery);
-}
-
-// vocab: .some = true if at least one selected pill is on this profile
-function doesSelectionMatchAnyProfileTag(selectedTags: string[], profileTags: string[]): boolean {
-  if (selectedTags.length === 0) {
-    return true;
-  }
-  return selectedTags.some((tag) => profileTags.includes(tag));
-}
-
-function doesRequiredValueMatchSelection(selectedValues: string[], profileValue: string): boolean {
-  if (selectedValues.length === 0) {
-    return true;
-  }
-  return selectedValues.includes(profileValue);
-}
-
-function doesOptionalValueMatchSelection(
-  selectedValues: string[],
-  profileValue: string | undefined
-): boolean {
-  if (selectedValues.length === 0) {
-    return true;
-  }
-  // A blank concentration cannot satisfy a concentration pill.
-  if (!profileValue) {
-    return false;
-  }
-  return selectedValues.includes(profileValue);
 }
 
 // ===== MAIN FUNCTIONS =====
@@ -357,34 +328,13 @@ export const MOCK_PROFILES: DiscoveryProfile[] = [
 export function profileMatchesFilters(
   profile: DiscoveryProfile,
   searchQuery: string,
-  selectedFilters: Record<FilterSectionId, string[]>
+  selectedFilters: FilterSelection
 ): boolean {
   if (!doesProfileMatchSearchText(profile, searchQuery)) {
     return false;
   }
-  if (!doesRequiredValueMatchSelection(selectedFilters.majors, profile.major)) {
-    return false;
-  }
-  if (!doesOptionalValueMatchSelection(selectedFilters.concentrations, profile.concentration)) {
-    return false;
-  }
-  if (!doesSelectionMatchAnyProfileTag(selectedFilters.niches, profile.careerNiche)) {
-    return false;
-  }
-  // Hobbies and media both live in casualInterests on the mock cards.
-  if (!doesSelectionMatchAnyProfileTag(selectedFilters.hobbies, profile.casualInterests)) {
-    return false;
-  }
-  if (!doesSelectionMatchAnyProfileTag(selectedFilters.media, profile.casualInterests)) {
-    return false;
-  }
-  if (!doesSelectionMatchAnyProfileTag(selectedFilters.clubs, profile.clubs)) {
-    return false;
-  }
-  if (!doesSelectionMatchAnyProfileTag(selectedFilters.lookingFor, profile.lookingFor)) {
-    return false;
-  }
-  if (!doesRequiredValueMatchSelection(selectedFilters.classYear, profile.classRank)) {
+  // Every sidebar section, including the onboarding interest groups
+  if (!profilePassesSelectedSections(profile, selectedFilters)) {
     return false;
   }
 

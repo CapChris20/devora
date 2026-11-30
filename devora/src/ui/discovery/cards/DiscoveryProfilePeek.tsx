@@ -157,7 +157,7 @@ export default function DiscoveryProfilePeek({
 
         {/* ── 2. Hero: Avatar + Name + Major ── */}
         <div className="px-6 sm:px-8 pb-4">
-          <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-12 sm:-mt-14 mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-4 -mt-12 sm:-mt-14 mb-4">
             {/* Avatar */}
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-[3.5px] border-[#0a0a0a] dark:border-white bg-[#faf8f5] dark:bg-[#201730] flex items-center justify-center font-display text-3xl font-normal shadow-[3px_3px_0px_#0a0a0a] overflow-hidden shrink-0 z-10 text-[#0a0a0a] dark:text-white">
               {showPhoto ? (
@@ -174,7 +174,8 @@ export default function DiscoveryProfilePeek({
             </div>
 
             {/* Name + Meta */}
-            <div className="flex-1 min-w-0">
+            {/* sm:pt-[68px] starts the name below the color band (the row is pulled up 56px over the band) */}
+            <div className="flex-1 min-w-0 sm:pt-[68px]">
               <h2 className="font-display uppercase font-normal text-2xl sm:text-3xl tracking-tight leading-none text-[#0a0a0a] dark:text-white m-0">
                 {profile.displayName}
               </h2>

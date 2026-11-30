@@ -23,6 +23,7 @@ import {
 } from "./discovery-profile-sync";
 import { sanitizeSocialProfileUrl } from "./safe-http-url";
 import { db } from "./start-firebase";
+import { assertBioIsPlainText } from "./bio-safety";
 
 // ===== NAMED CONSTANTS =====
 
@@ -326,6 +327,9 @@ export async function updateAccountProfile(
   userId: string,
   profileUpdate: AccountProfileUpdate
 ): Promise<void> {
+  // Reject bios that look like HTML/script before anything is written
+  assertBioIsPlainText(profileUpdate.bio);
+
   const sanitizedProfileUpdate: AccountProfileUpdate = {
     ...profileUpdate,
     ...(profileUpdate.links ? { links: sanitizeUserLinks(profileUpdate.links) } : {}),
@@ -427,6 +431,9 @@ export async function saveOnboardingProfile(
   emailAddress: string,
   onboardingAnswers: OnboardingPayload
 ): Promise<void> {
+  // Reject bios that look like HTML/script before anything is written
+  assertBioIsPlainText(onboardingAnswers.bio);
+
   const existingProfile = await getUserProfileWithoutDiscoverySync(userId);
   const nameFields = buildNameFieldsForOnboardingSave(existingProfile, emailAddress);
   const onboardingDocument = buildOnboardingDocument(

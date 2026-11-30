@@ -21,6 +21,17 @@ export {
 } from "./account-lifecycle";
 export { uploadProfilePhoto } from "./storage-upload";
 export {
+  answerConnectionRequest,
+  listIncomingConnectionRequests,
+  listOutgoingConnectionRequests,
+  removeConnectionRequest,
+  sendConnectionRequest,
+  MAX_CONNECTION_NOTE_LENGTH,
+  type ConnectionPersonSummary,
+  type ConnectionRequestRecord,
+  type ConnectionRequestStatus,
+} from "./connection-requests";
+export {
   getUserProfile,
   listPublicProfiles,
   saveOnboardingProfile,
