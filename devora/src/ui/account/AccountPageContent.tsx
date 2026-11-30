@@ -8,7 +8,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 // vocab: onAuthStateChanged = Firebase listener; fires when the user signs in or out
 import { onAuthStateChanged, type User } from "firebase/auth";
 
@@ -33,36 +32,6 @@ const ONBOARDING_PATH = "/onboarding";
 const PROFILE_LOAD_ERROR_MESSAGE = "Could not load your profile. Refresh and try again.";
 const LOADING_PROFILE_MESSAGE = "Loading your profile…";
 const PROFILE_UPDATED_MESSAGE = "Profile updated.";
-
-// Fallback preview profile so account page and its neo-brutalist shaders render instantly
-// without aggressively kicking unauthenticated visitors to login
-const DEMO_ACCOUNT_PROFILE: UserProfile = {
-  email: "cshina@umich.edu",
-  firstName: "Christian",
-  lastName: "Shina",
-  displayName: "Christian Shina",
-  classRank: "Senior",
-  gender: "Male",
-  age: "21",
-  major: "Computer & Information Science",
-  careerNiche: ["Full-Stack Development", "Computer Graphics & Shaders", "AI / ML"],
-  hasExperience: true,
-  experienceDetails: "Building high-performance web applications, GLSL visualizers, and campus networking platforms.",
-  casualInterests: ["Shadertoy", "Hackathons", "Campus Leadership", "Gaming"],
-  aboutYou: ["CECS Student", "Undergrad Researcher", "Dean's List"],
-  religion: "Chaldean Catholic",
-  signupReason: ["Network with CECS peers", "Find study groups", "Build tech projects"],
-  bio: "Senior Computer Science student at University of Michigan-Dearborn CECS. Passionate about creative computing, modern web architecture, and neo-brutalist digital experiences.",
-  photoURL: "",
-  links: {
-    github: "https://github.com/CapChris20",
-    linkedin: "https://linkedin.com",
-    instagram: "https://instagram.com",
-  },
-  school: "University of Michigan - Dearborn",
-  isPublic: true,
-  onboardingComplete: true,
-};
 
 // ===== TYPES =====
 
@@ -106,18 +75,16 @@ async function resolvePhotoUrlForSave(
   return uploadProfilePhoto(userId, photoFile);
 }
 
-async function loadProfileOrPreview(
+async function loadSignedInProfile(
   user: User | null,
   router: ReturnType<typeof useRouter>,
   setProfile: (profile: UserProfile) => void,
   setErrorMessage: (message: string) => void,
   setIsLoading: (isLoading: boolean) => void
 ): Promise<void> {
-  // If not signed in on this client, render the preview profile so the account UI
-  // and Shane's shader are immediately viewable without an instant bounce
+  // Signed out: send them to log in. Never show someone else's profile as a stand-in.
   if (!user) {
-    setProfile(DEMO_ACCOUNT_PROFILE);
-    setIsLoading(false);
+    router.replace(LOGIN_PATH);
     return;
   }
 
@@ -131,7 +98,6 @@ async function loadProfileOrPreview(
     setProfile(nextProfile);
   } catch {
     setErrorMessage(PROFILE_LOAD_ERROR_MESSAGE);
-    setProfile(DEMO_ACCOUNT_PROFILE);
   } finally {
     setIsLoading(false);
   }
@@ -140,19 +106,9 @@ async function loadProfileOrPreview(
 async function saveEditedAccountProfile(input: AccountSaveInput): Promise<void> {
   const signedInUser = auth.currentUser;
 
-  // If in demo preview mode, simulate save locally
+  // Session expired while editing: send them back to log in
   if (!signedInUser) {
-    input.setIsSaving(true);
-    await new Promise((r) => setTimeout(r, 400));
-    if (input.profile) {
-      input.setProfile({
-        ...input.profile,
-        ...input.update,
-      });
-    }
-    input.setIsSaving(false);
-    input.setIsEditing(false);
-    input.setSuccessMessage("Profile updated (Preview mode · Sign in to sync changes).");
+    input.router.push(LOGIN_PATH);
     return;
   }
 
@@ -206,12 +162,10 @@ export default function AccountPageContent() {
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const [isSignedIn, setIsSignedIn] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setIsSignedIn(Boolean(user));
-      void loadProfileOrPreview(
+      void loadSignedInProfile(
         user,
         router,
         setProfile,
@@ -251,27 +205,11 @@ export default function AccountPageContent() {
   }
 
   if (!profile) {
-    return <div className="sign-in-error">Could not load account profile.</div>;
+    return <div className="sign-in-error">{errorMessage || PROFILE_LOAD_ERROR_MESSAGE}</div>;
   }
 
   return (
     <div className="account-page-content">
-      {!isSignedIn ? (
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border-[2px] border-[#0a0a0a] dark:border-white/20 bg-white dark:bg-[#120a1f] px-3 py-1.5 shadow-[3px_3px_0px_#0a0a0a] dark:shadow-[3px_3px_0px_#000000]">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#ffd76f] via-[#ff9a3d] to-[#ff5ca8] animate-pulse" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0a0a0a] dark:text-neutral-200">
-              Account Profile Preview · Shane Voronoi Kaleidoscope Tunnel Shader Active
-            </span>
-          </div>
-          <Link
-            href={LOGIN_PATH}
-            className="inline-flex items-center gap-1.5 rounded-[5px] border-[1.5px] border-[#0a0a0a] dark:border-white bg-[#0a0a0a] dark:bg-white text-white dark:text-[#0a0a0a] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000] transition-transform hover:-translate-y-0.5"
-          >
-            Sign In with UMich →
-          </Link>
-        </div>
-      ) : null}
 
       {errorMessage ? <div className="sign-in-error">{errorMessage}</div> : null}
       {successMessage ? <div className="account-success-banner">{successMessage}</div> : null}

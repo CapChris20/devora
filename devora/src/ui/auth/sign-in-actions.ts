@@ -34,7 +34,8 @@ const FALLBACK_FIRST_NAME = "Student";
 
 // ===== TYPES =====
 
-// "login" skips the name save unless the profile is missing. "signup" requires both names.
+// "login" and "signup" both work with no typed names: a brand-new profile takes its names
+// from the Google account, and onboarding lets the student edit them right after.
 export type SignInMode = "login" | "signup";
 
 // schoolEmail is optional: the one-click Google cards send none, and Google's own account
@@ -58,15 +59,6 @@ function assertSchoolEmailIsMichigan(schoolEmail: string): void {
   }
 }
 
-function assertSignupIncludesBothNames(mode: SignInMode, options: SignInOptions): void {
-  const isSignup = mode === "signup";
-  const hasFirstName = Boolean(options.firstName);
-  const hasLastName = Boolean(options.lastName);
-
-  if (isSignup && (!hasFirstName || !hasLastName)) {
-    throw new Error(SIGNUP_NAME_REQUIRED_MESSAGE);
-  }
-}
 
 // Brand-new Google users can fail Firestore rules until the login ticket includes the email.
 async function refreshLoginToken(signedInUser: User): Promise<void> {
@@ -182,7 +174,6 @@ export async function handleGoogleSignIn(
   // vocab: ?.trim() = remove spaces so " alex@umich.edu " still counts; missing email becomes ""
   const schoolEmail = options.schoolEmail?.trim() ?? "";
   assertSchoolEmailIsMichigan(schoolEmail);
-  assertSignupIncludesBothNames(mode, options);
 
   try {
     // vocab: await = pause until the Google popup finishes
