@@ -30,7 +30,8 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com",
+  // umdearborn.edu = official faculty photos on the Campus Hub Faculty tab
+  "img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com https://umdearborn.edu",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   isDevelopment ? developmentScriptSrc : productionScriptSrc,
