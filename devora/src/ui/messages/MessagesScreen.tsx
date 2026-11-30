@@ -2,6 +2,7 @@
 // Live Firestore data (conversations.ts). /messages?with={uid} opens — or starts — the chat with that
 // connected classmate, which is where the Connections "Message" button sends you.
 // Flow: sign-in → listen to my inbox → (optional) open the ?with= chat → listen to the open chat → send.
+// Extras: "typing…" (a throttled timestamp on the conversation) and "Seen" (the other student's readAt).
 
 "use client";
 
@@ -19,6 +20,7 @@ import {
   markConversationRead,
   openConversationWith,
   sendDirectMessage,
+  setTypingStatus,
   watchConversationMessages,
   watchMyConversations,
   MAX_MESSAGE_LENGTH,
@@ -46,6 +48,11 @@ const OPEN_CHAT_ERROR_MESSAGE = "Couldn't open that chat. Try again from Connect
 const LOAD_ERROR_MESSAGE = "Couldn't load your messages. Refresh to try again.";
 const SEND_ERROR_MESSAGE = "Message didn't send. Try again.";
 const UNKNOWN_PERSON: ConversationPerson = { name: "CECS student", major: "", year: "", photoUrl: "" };
+// Manipulate here: how often a typing student re-pings, and how long a ping counts as "still typing"
+const TYPING_PING_INTERVAL_MS = 3000;
+const TYPING_FRESH_FOR_MS = 10000;
+// How often the screen re-checks whether "typing…" has gone stale
+const TYPING_RECHECK_MS = 2000;
 
 // ===== HELPER FUNCTIONS =====
 
@@ -66,6 +73,16 @@ function avatarToneFor(conversationIndex: number) {
 function readOtherPerson(conversation: ConversationRecord, myUid: string): ConversationPerson {
   const otherUid = conversation.participantIds.find((uid) => uid !== myUid) ?? "";
   return conversation.people[otherUid] ?? UNKNOWN_PERSON;
+}
+
+function readOtherUid(conversation: ConversationRecord, myUid: string): string {
+  return conversation.participantIds.find((uid) => uid !== myUid) ?? "";
+}
+
+// A typing ping only counts for a few seconds, so a closed tab never leaves "typing…" stuck on
+function isTypingPingFresh(typingAtMs: number | undefined, nowMs: number): boolean {
+  if (!typingAtMs) return false;
+  return nowMs - typingAtMs < TYPING_FRESH_FOR_MS;
 }
 
 // ?with=uid from the address bar, read once on load (no Suspense boundary needed)
@@ -112,6 +129,11 @@ export default function MessagesScreen() {
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const threadRef = useRef<HTMLOListElement>(null);
+  // Typing bookkeeping: when I last pinged, and which chat I told I'm typing in
+  const lastTypingPingMsRef = useRef(0);
+  const typingConversationIdRef = useRef("");
+  // Ticks so "typing…" disappears on its own once a ping goes stale
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   // 1. Sign-in → live inbox → open the ?with= chat if there is one
   useEffect(() => {
@@ -195,6 +217,32 @@ export default function MessagesScreen() {
     setIsChatOpenOnPhone(true);
   };
 
+  // Tell the other student I stopped typing (only if I said I was)
+  const stopTyping = () => {
+    const typingConversationId = typingConversationIdRef.current;
+    typingConversationIdRef.current = "";
+    lastTypingPingMsRef.current = 0;
+    if (typingConversationId && myUid) {
+      setTypingStatus(typingConversationId, myUid, false).catch(() => undefined);
+    }
+  };
+
+  // Typing in the box pings "typing…" at most every few seconds; clearing it stops
+  const changeDraft = (nextDraft: string) => {
+    setDraft(nextDraft);
+    if (!selectedId || !myUid) return;
+    if (!nextDraft.trim()) {
+      stopTyping();
+      return;
+    }
+    const currentMs = Date.now();
+    const isTimeToPing = currentMs - lastTypingPingMsRef.current > TYPING_PING_INTERVAL_MS;
+    if (!isTimeToPing) return;
+    lastTypingPingMsRef.current = currentMs;
+    typingConversationIdRef.current = selectedId;
+    setTypingStatus(selectedId, myUid, true).catch(() => undefined);
+  };
+
   // 4. Send
   const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -202,7 +250,10 @@ export default function MessagesScreen() {
     if (!text || !selectedId || !myUid || isSending) return;
     setIsSending(true);
     try {
+      // sendDirectMessage also clears my "typing…"
       await sendDirectMessage(selectedId, myUid, text);
+      typingConversationIdRef.current = "";
+      lastTypingPingMsRef.current = 0;
       setDraft("");
     } catch {
       setErrorMessage(SEND_ERROR_MESSAGE);
@@ -210,6 +261,24 @@ export default function MessagesScreen() {
       setIsSending(false);
     }
   };
+
+  // Switching chats or leaving the page ends my "typing…" in the old chat
+  useEffect(() => {
+    return () => {
+      const typingConversationId = typingConversationIdRef.current;
+      typingConversationIdRef.current = "";
+      lastTypingPingMsRef.current = 0;
+      if (typingConversationId && myUid) {
+        setTypingStatus(typingConversationId, myUid, false).catch(() => undefined);
+      }
+    };
+  }, [selectedId, myUid]);
+
+  // Re-check every couple of seconds so stale "typing…" disappears
+  useEffect(() => {
+    const recheckTimer = window.setInterval(() => setNowMs(Date.now()), TYPING_RECHECK_MS);
+    return () => window.clearInterval(recheckTimer);
+  }, []);
 
   if (isLoading) {
     return (
@@ -220,6 +289,14 @@ export default function MessagesScreen() {
   const selectedIndex = conversations.findIndex((conversation) => conversation.id === selectedId);
   const otherPerson = selectedConversation ? readOtherPerson(selectedConversation, myUid) : UNKNOWN_PERSON;
   const hasNoConversations = conversations.length === 0 && !selectedId;
+  const otherUid = selectedConversation ? readOtherUid(selectedConversation, myUid) : "";
+  const isOtherTyping = selectedConversation
+    ? isTypingPingFresh(selectedConversation.typingAtMsByUid[otherUid], nowMs)
+    : false;
+  // "Seen" goes under my most recent message once the other student has opened the chat after it
+  const myLastMessage = [...messages].reverse().find((message) => message.senderId === myUid);
+  const otherReadAtMs = selectedConversation?.readAtMsByUid[otherUid] ?? 0;
+  const isMyLastMessageSeen = Boolean(myLastMessage) && otherReadAtMs >= (myLastMessage?.sentAtMs ?? 0);
 
   return (
     <section aria-label="Messages" className="flex flex-col gap-4">
@@ -254,7 +331,11 @@ export default function MessagesScreen() {
                 const isSelected = conversation.id === selectedId;
                 const person = readOtherPerson(conversation, myUid);
                 const isUnread = isConversationUnread(conversation, myUid);
-                const preview = conversation.lastMessageText || "No messages yet";
+                const isTypingHere = isTypingPingFresh(
+                  conversation.typingAtMsByUid[readOtherUid(conversation, myUid)],
+                  nowMs
+                );
+                const preview = isTypingHere ? "typing…" : conversation.lastMessageText || "No messages yet";
                 return (
                   <li key={conversation.id}>
                     <button
@@ -321,8 +402,9 @@ export default function MessagesScreen() {
                   ) : null}
                   {messages.map((message) => {
                     const isMine = message.senderId === myUid;
+                    const showReceipt = isMine && message.id === myLastMessage?.id;
                     return (
-                      <li key={message.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
+                      <li key={message.id} className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}>
                         <div
                           className={`max-w-[78%] rounded-nb border-nb border-nb-ink px-4 py-2.5 text-[15px] shadow-nb-sm ${
                             isMine ? "bg-nb-brand text-[#0A0A0A]" : "bg-nb-white text-nb-ink"
@@ -333,9 +415,27 @@ export default function MessagesScreen() {
                             {formatTime(message.sentAtMs)}
                           </span>
                         </div>
+                        {showReceipt ? (
+                          <span className="mt-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-nb-muted">
+                            {isMyLastMessageSeen ? "Seen" : "Sent"}
+                          </span>
+                        ) : null}
                       </li>
                     );
                   })}
+                  {isOtherTyping ? (
+                    <li className="flex justify-start" aria-live="polite">
+                      <div className="flex items-center gap-2 rounded-nb border-nb border-nb-ink bg-nb-white px-4 py-2.5 shadow-nb-sm">
+                        <span className="sr-only">{otherPerson.name} is typing</span>
+                        <span aria-hidden="true" className="flex gap-1">
+                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce" />
+                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce [animation-delay:150ms]" />
+                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce [animation-delay:300ms]" />
+                        </span>
+                        <span className="text-sm text-nb-muted">{otherPerson.name.split(" ")[0]} is typing…</span>
+                      </div>
+                    </li>
+                  ) : null}
                 </ol>
 
                 <form onSubmit={(event) => void sendMessage(event)} className="flex gap-2 border-t-nb border-nb-ink p-3 sm:p-4">
@@ -346,7 +446,8 @@ export default function MessagesScreen() {
                     id="message-draft"
                     value={draft}
                     maxLength={MAX_MESSAGE_LENGTH}
-                    onChange={(event) => setDraft(event.target.value)}
+                    onChange={(event) => changeDraft(event.target.value)}
+                    onBlur={stopTyping}
                     placeholder={`Message ${otherPerson.name.split(" ")[0]}…`}
                     autoComplete="off"
                     className="min-w-0 flex-1 rounded-nb border-nb border-nb-ink bg-nb-white px-4 text-[15px] placeholder:text-nb-muted/70 transition-shadow focus:shadow-nb-sm focus:outline-none"

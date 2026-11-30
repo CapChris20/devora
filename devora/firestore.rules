@@ -216,7 +216,7 @@ service cloud.firestore {
 
       allow update: if isUmichUser()
         && request.auth.uid in resource.data.participantIds
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessageText', 'lastMessageAt', 'lastSenderId', 'readAt', 'updatedAt']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessageText', 'lastMessageAt', 'lastSenderId', 'readAt', 'typing', 'updatedAt']);
 
       allow delete: if isUmichUser()
         && request.auth.uid in resource.data.participantIds;

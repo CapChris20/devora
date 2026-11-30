@@ -38,6 +38,7 @@ export {
   markConversationRead,
   openConversationWith,
   sendDirectMessage,
+  setTypingStatus,
   watchConversationMessages,
   watchMyConversations,
   MAX_MESSAGE_LENGTH,

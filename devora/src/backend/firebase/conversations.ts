@@ -12,6 +12,7 @@
 import {
   addDoc,
   collection,
+  deleteField,
   doc,
   getDoc,
   limit,
@@ -50,6 +51,8 @@ export type ConversationRecord = {
   lastMessageAtMs: number;
   lastSenderId: string;
   readAtMsByUid: Record<string, number>;
+  // When each student last pinged "I'm typing" (0 / missing = not typing)
+  typingAtMsByUid: Record<string, number>;
 };
 
 export type DirectMessageRecord = {
@@ -127,6 +130,7 @@ function toConversationRecord(id: string, data: Record<string, unknown>): Conver
     lastMessageAtMs: readMillis(data.lastMessageAt),
     lastSenderId: String(data.lastSenderId ?? ""),
     readAtMsByUid: readReadAt(data.readAt),
+    typingAtMsByUid: readReadAt(data.typing),
   };
 }
 
@@ -240,6 +244,8 @@ export async function sendDirectMessage(conversationId: string, senderId: string
     lastMessageAt: serverTimestamp(),
     lastSenderId: senderId,
     [`readAt.${senderId}`]: serverTimestamp(),
+    // Sending ends "typing…"
+    [`typing.${senderId}`]: deleteField(),
     updatedAt: serverTimestamp(),
   });
 }
@@ -260,4 +266,14 @@ export function isConversationUnread(conversation: ConversationRecord, userId: s
   if (!conversation.lastSenderId || conversation.lastSenderId === userId) return false;
   const lastReadMs = conversation.readAtMsByUid[userId] ?? 0;
   return conversation.lastMessageAtMs > lastReadMs;
+}
+
+/**
+ * Tell the other student I'm typing (true) or stopped (false).
+ * Callers throttle this so it's at most one write every few seconds.
+ */
+export async function setTypingStatus(conversationId: string, userId: string, isTyping: boolean): Promise<void> {
+  await updateDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId), {
+    [`typing.${userId}`]: isTyping ? serverTimestamp() : deleteField(),
+  });
 }
