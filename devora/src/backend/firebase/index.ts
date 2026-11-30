@@ -26,6 +26,7 @@ export {
   listOutgoingConnectionRequests,
   removeConnectionRequest,
   sendConnectionRequest,
+  watchPendingIncomingCount,
   MAX_CONNECTION_NOTE_LENGTH,
   type ConnectionPersonSummary,
   type ConnectionRequestRecord,

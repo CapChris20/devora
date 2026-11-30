@@ -11,6 +11,7 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  onSnapshot,
   query,
   serverTimestamp,
   setDoc,
@@ -183,4 +184,22 @@ export async function answerConnectionRequest(requestId: string, answer: "accept
  */
 export async function removeConnectionRequest(requestId: string): Promise<void> {
   await deleteDoc(doc(db, CONNECTION_REQUESTS_COLLECTION, requestId));
+}
+
+/**
+ * Live count of pending requests sent to this student (for the navbar badge).
+ * @returns A function that stops listening
+ */
+export function watchPendingIncomingCount(userId: string, onCount: (count: number) => void): () => void {
+  // vocab: onSnapshot = Firestore calls back now and again whenever matching docs change
+  const pendingQuery = query(
+    collection(db, CONNECTION_REQUESTS_COLLECTION),
+    where("toUid", "==", userId),
+    where("status", "==", "pending")
+  );
+  return onSnapshot(
+    pendingQuery,
+    (snapshot) => onCount(snapshot.size),
+    () => onCount(0)
+  );
 }

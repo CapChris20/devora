@@ -12,6 +12,25 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import DarkLightButton from "@/ui/shared/theme/DarkLightButton";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
+import { usePendingConnectionCount } from "./usePendingConnectionCount";
+
+const CONNECTIONS_LABEL = "Connections";
+// Manipulate here: badge shows "9+" above this number
+const MAX_BADGE_NUMBER = 9;
+
+// Small round count bubble for new connection requests
+function RequestBadge({ count }: { count: number }) {
+  if (count <= 0) return null;
+  const badgeText = count > MAX_BADGE_NUMBER ? `${MAX_BADGE_NUMBER}+` : String(count);
+  return (
+    <span
+      aria-label={`${count} new connection request${count === 1 ? "" : "s"}`}
+      className="ml-1.5 inline-grid min-w-[20px] h-5 place-items-center rounded-full border-2 border-[#0A0A0A] bg-[#FF5CA8] px-1 font-mono text-[11px] font-black leading-none text-[#0A0A0A]"
+    >
+      {badgeText}
+    </span>
+  );
+}
 
 // Main nav destinations (desktop + mobile share this list).
 const navItems = [
@@ -37,6 +56,8 @@ export default function NavBar({ activeItem }: NavBarProps) {
   const isLight = theme === "light";
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Live count of connection requests waiting on this student (0 when signed out)
+  const pendingConnectionCount = usePendingConnectionCount();
   const [hasScrolled, setHasScrolled] = useState(false);
 
   const navContainerRef = useRef<HTMLElement>(null);
@@ -226,6 +247,7 @@ export default function NavBar({ activeItem }: NavBarProps) {
                       >
                         {item.label}
                       </span>
+                      {item.label === CONNECTIONS_LABEL ? <RequestBadge count={pendingConnectionCount} /> : null}
                     </Link>
                   </li>
                 );
@@ -240,9 +262,15 @@ export default function NavBar({ activeItem }: NavBarProps) {
               type="button"
               className="nav-icon-btn relative touch-manipulation lg:hidden"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle menu"
+              aria-label={pendingConnectionCount > 0 ? "Toggle menu (new connection requests)" : "Toggle menu"}
               aria-expanded={isMobileMenuOpen}
             >
+              {pendingConnectionCount > 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-[#0A0A0A] bg-[#FF5CA8]"
+                />
+              ) : null}
               <span
                 className={`nav-hamburger-line absolute h-0.5 w-4 bg-current transition-all duration-300 ${
                   isMobileMenuOpen ? "rotate-45" : "-translate-y-1"
@@ -297,6 +325,7 @@ export default function NavBar({ activeItem }: NavBarProps) {
                       <span className={`nav-link-text ${active ? "!text-[#0A0A0A] font-black" : ""}`}>
                         {item.label}
                       </span>
+                      {item.label === CONNECTIONS_LABEL ? <RequestBadge count={pendingConnectionCount} /> : null}
                     </Link>
                   </li>
                 );
