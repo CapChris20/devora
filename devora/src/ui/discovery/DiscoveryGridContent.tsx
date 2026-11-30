@@ -533,7 +533,8 @@ export default function DiscoveryGridContent() {
           background: #0d0a11;
           border: 2px solid rgba(255, 255, 255, 0.3);
           box-shadow: 3px 3px 0px #000000;
-          margin-bottom: 10px;
+          /* Manipulate here: breathing room between the search bar and the first row of cards */
+          margin-bottom: 32px;
         }
 
         @media (max-width: 640px) {

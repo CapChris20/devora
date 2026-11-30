@@ -9767,12 +9767,13 @@ html[data-theme="light"],
 /* 3-column discovery grid */
 .dgrid {
   display: grid;
-  gap: 12px 14px;
+  /* Manipulate here: row gap, column gap. Cards carry ~10px hard shadows, so gaps need to clear them */
+  gap: 28px 24px;
   grid-template-columns: 1fr;
   overflow-y: auto;
   max-height: calc(100vh - 160px);
-  padding-right: 4px;
-  padding-bottom: 12px;
+  padding-right: 14px;
+  padding-bottom: 24px;
 }
 
 @media (min-width: 600px) {
@@ -9790,7 +9791,7 @@ html[data-theme="light"],
 @media (min-width: 1200px) {
   .dgrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px 16px;
+    gap: 36px 32px;
   }
 }
 
