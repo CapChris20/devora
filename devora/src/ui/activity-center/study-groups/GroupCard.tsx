@@ -46,7 +46,8 @@ export default function GroupCard({
 
   // Up to 4 member avatars
   const displayMembers = group.members.slice(0, 4);
-  const totalMemberCount = group.members.length + (isJoined ? 1 : 0);
+  // members already includes me once I've joined (it's the real Firestore list), so no +1
+  const totalMemberCount = group.members.length;
 
   const handleJoinClick = () => {
     const willJoin = !isJoined;

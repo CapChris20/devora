@@ -33,6 +33,19 @@ export {
   type ConnectionRequestStatus,
 } from "./connection-requests";
 export {
+  conversationIdFor,
+  isConversationUnread,
+  markConversationRead,
+  openConversationWith,
+  sendDirectMessage,
+  watchConversationMessages,
+  watchMyConversations,
+  MAX_MESSAGE_LENGTH,
+  type ConversationPerson,
+  type ConversationRecord,
+  type DirectMessageRecord,
+} from "./conversations";
+export {
   getUserProfile,
   listPublicProfiles,
   saveOnboardingProfile,

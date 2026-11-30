@@ -18,6 +18,8 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import {
+  arrayRemove,
+  arrayUnion,
   collection,
   doc,
   limit,
@@ -25,7 +27,9 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
+import { onAuthStateChanged } from "firebase/auth";
 
 import { auth, db, getUserProfile } from "@/backend/firebase";
 import { keepUpcomingEvents, sortEventsSoonestFirst } from "@/ui/shared/dates/event-dates";
@@ -234,7 +238,19 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
   // Study Groups state (real Firestore data, zero mock data)
   const [groups, setGroups] = useState<StudyGroup[]>([]);
   const [isGroupsLoading, setIsGroupsLoading] = useState(true);
-  const [joinedGroupIds, setJoinedGroupIds] = useState<Record<string, boolean>>({});
+  // Signed-in uid, so "joined" comes from each group's real members list
+  const [currentUid, setCurrentUid] = useState("");
+  useEffect(() => {
+    return onAuthStateChanged(auth, (user) => setCurrentUid(user?.uid ?? ""));
+  }, []);
+  // A group counts as joined when my uid is in its Firestore members list (survives refresh, shared with everyone)
+  const joinedGroupIds = useMemo(() => {
+    const joinedById: Record<string, boolean> = {};
+    for (const group of groups) {
+      if (currentUid && group.members.includes(currentUid)) joinedById[group.id] = true;
+    }
+    return joinedById;
+  }, [groups, currentUid]);
   const [courseFilter, setCourseFilter] = useState<string>("All");
   const [isCreateGroupModalOpen, setIsCreateGroupModalOpen] = useState(false);
 
@@ -417,21 +433,32 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
   );
 
   // Study Groups actions
+  // Join / leave saves to /studyGroups/{groupId}.members so everyone sees the real member list
   const toggleJoinGroup = useCallback(
-    (groupId: string) => {
-      // TODO(firestore): update members array in /studyGroups/{groupId}
-      setJoinedGroupIds((prev) => {
-        const willBeJoined = !prev[groupId];
-        const targetGroup = groups.find((item) => item.id === groupId);
-        if (targetGroup) {
-          showToast(
-            willBeJoined
-              ? `Joined ${targetGroup.course} · ${targetGroup.topic}`
-              : `Left ${targetGroup.course} group`
-          );
-        }
-        return { ...prev, [groupId]: willBeJoined };
-      });
+    async (groupId: string) => {
+      // 1. Need to be signed in to join
+      const signedInUid = auth.currentUser?.uid;
+      if (!signedInUid) {
+        showToast("Sign in to join study groups");
+        return;
+      }
+      const targetGroup = groups.find((item) => item.id === groupId);
+      if (!targetGroup) return;
+
+      // 2. Add or remove only my own uid
+      const willBeJoined = !targetGroup.members.includes(signedInUid);
+      try {
+        await updateDoc(doc(db, "studyGroups", groupId), {
+          members: willBeJoined ? arrayUnion(signedInUid) : arrayRemove(signedInUid),
+        });
+        showToast(
+          willBeJoined
+            ? `Joined ${targetGroup.course} · ${targetGroup.topic}`
+            : `Left ${targetGroup.course} group`
+        );
+      } catch {
+        showToast("Couldn't update the group. Try again.");
+      }
     },
     [groups, showToast]
   );
@@ -468,6 +495,11 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
         createdAt: new Date().toISOString(),
       };
 
+      // Only say "Created" when Firestore actually saved it
+      if (!currentUser?.uid) {
+        showToast("Sign in to create a study group");
+        return;
+      }
       try {
         await setDoc(groupDocRef, {
           ...newGroupRecord,
@@ -475,10 +507,11 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
         });
       } catch (err) {
         console.warn("Could not save study group to Firestore:", err);
+        showToast("Couldn't create the group. Try again.");
+        return;
       }
 
-      setGroups((prev) => [newGroupRecord, ...prev]);
-      setJoinedGroupIds((prev) => ({ ...prev, [newGroupId]: true }));
+      setGroups((prev) => [newGroupRecord, ...prev.filter((group) => group.id !== newGroupId)]);
       setCourseFilter("All");
       setIsCreateGroupModalOpen(false);
       showToast(`Created your ${input.course} group`);

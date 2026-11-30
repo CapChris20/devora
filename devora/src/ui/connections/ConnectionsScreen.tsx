@@ -231,7 +231,8 @@ export default function ConnectionsScreen() {
           <ul className="grid gap-5 md:grid-cols-2">
             {lists.connected.map((connection, index) => (
               <PersonRow key={connection.requestId} person={connection.person} index={index}>
-                <NbLinkButton href={MESSAGES_PATH} tone="white">
+                {/* ?with= tells /messages which classmate's chat to open (or start) */}
+                <NbLinkButton href={`${MESSAGES_PATH}?with=${encodeURIComponent(connection.person.uid)}`} tone="white">
                   Message
                 </NbLinkButton>
               </PersonRow>

@@ -1,7 +1,6 @@
-// /activity/study-groups — thin route file; the tab UI lives in src/ui/activity-tabs/study-groups/StudyGroupsTab.tsx.
+// /activity/study-groups is the old placeholder page. Study groups live in the Campus Hub now.
+import { redirect } from "next/navigation";
 
-import StudyGroupsTab from "@/ui/activity-tabs/study-groups/StudyGroupsTab";
-
-export default function StudyGroupsPage() {
-  return <StudyGroupsTab />;
+export default function OldStudyGroupsPage() {
+  redirect("/activity-center/study-groups");
 }
