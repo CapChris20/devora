@@ -267,6 +267,8 @@ type PyramidShaderBackgroundProps = {
   className?: string;
   // true = stick to the whole browser window (inner pages). false = fill the parent box.
   fixed?: boolean;
+  // 1 = normal speed, 0.5 = half speed (calmer). Manipulate here or pass from the page.
+  speed?: number;
 };
 
 type PyramidDrawSession = {
@@ -287,6 +289,8 @@ type PyramidAnimationState = {
   lastDrawTimestampMs: number;
   startTimestampMs: number;
   shouldReduceMotion: boolean;
+  // Multiplies the shader clock (0.5 = pyramids drift at half speed)
+  speed: number;
 };
 
 type PyramidListenerInput = {
@@ -462,13 +466,14 @@ function resizePyramidCanvas(
   webglContext.viewport(0, 0, pixelWidth, pixelHeight);
 }
 
-function createPyramidAnimationState(shouldReduceMotion: boolean): PyramidAnimationState {
+function createPyramidAnimationState(shouldReduceMotion: boolean, speed: number): PyramidAnimationState {
   return {
     animationFrameId: NO_ANIMATION_FRAME_ID,
     isDisposed: false,
     lastDrawTimestampMs: RESET_DRAW_TIMESTAMP_MS,
     startTimestampMs: performance.now(),
     shouldReduceMotion,
+    speed,
   };
 }
 
@@ -491,7 +496,7 @@ function createPyramidFrameLoop(
     if (millisecondsSinceLastPaint < FRAME_INTERVAL_MS) return;
 
     animation.lastDrawTimestampMs = now;
-    const elapsedSeconds = (now - animation.startTimestampMs) / MILLISECONDS_PER_SECOND;
+    const elapsedSeconds = ((now - animation.startTimestampMs) / MILLISECONDS_PER_SECOND) * animation.speed;
     paintFrame(elapsedSeconds);
   };
 
@@ -523,7 +528,7 @@ function createThemeRepaintObserver(
 ): MutationObserver {
   // vocab: MutationObserver = watch the DOM. The sun/moon toggle changes data-theme on <html>.
   return new MutationObserver(() => {
-    const elapsedSeconds = (performance.now() - animation.startTimestampMs) / MILLISECONDS_PER_SECOND;
+    const elapsedSeconds = ((performance.now() - animation.startTimestampMs) / MILLISECONDS_PER_SECOND) * animation.speed;
     paintFrame(elapsedSeconds);
   });
 }
@@ -573,6 +578,7 @@ function openPyramidDrawSession(
   webglContext: WebGLRenderingContext,
   shaderProgram: WebGLProgram,
   shouldReduceMotion: boolean,
+  speed: number,
 ) {
   const vertexBuffer = createFullscreenQuadBuffer(webglContext);
   const session = createPyramidDrawSession(
@@ -582,7 +588,7 @@ function openPyramidDrawSession(
     canvas,
     shouldReduceMotion,
   );
-  const animation = createPyramidAnimationState(shouldReduceMotion);
+  const animation = createPyramidAnimationState(shouldReduceMotion, speed);
   const paintFrame = (timeSeconds: number) => paintPyramidFrame(session, timeSeconds);
   const runAnimationFrame = createPyramidFrameLoop(animation, paintFrame);
   return { vertexBuffer, animation, paintFrame, runAnimationFrame };
@@ -594,8 +600,9 @@ function startPyramidRenderLoop(
   shaderProgram: WebGLProgram,
   isFixedToViewport: boolean,
   shouldReduceMotion: boolean,
+  speed: number,
 ): () => void {
-  const drawSession = openPyramidDrawSession(canvas, webglContext, shaderProgram, shouldReduceMotion);
+  const drawSession = openPyramidDrawSession(canvas, webglContext, shaderProgram, shouldReduceMotion, speed);
   const resizeCanvas = () => resizePyramidCanvas(canvas, webglContext, isFixedToViewport);
   const themeObserver = createThemeRepaintObserver(drawSession.animation, drawSession.paintFrame);
   const pauseWhenTabHidden = () => {
@@ -628,6 +635,7 @@ function startPyramidRenderLoop(
 function mountPyramidShader(
   canvas: HTMLCanvasElement,
   isFixedToViewport: boolean,
+  speed: number,
 ): (() => void) | void {
   const shouldReduceMotion = window.matchMedia(REDUCED_MOTION_MEDIA_QUERY).matches;
   const webglContext = createLowPowerWebglContext(canvas);
@@ -642,6 +650,7 @@ function mountPyramidShader(
     shaderProgram,
     isFixedToViewport,
     shouldReduceMotion,
+    speed,
   );
 }
 
@@ -651,11 +660,13 @@ function mountPyramidShader(
  * Full-screen pyramid scale field. Pauses when the tab is hidden or motion is reduced.
  * @param props.className - Extra classes on the canvas
  * @param props.fixed - Stick to the window when true, otherwise fill the parent box
+ * @param props.speed - Clock multiplier: 1 = normal, 0.5 = half speed
  * @returns The WebGL canvas
  */
 export default function PyramidShaderBackground({
   className = DEFAULT_CLASS_NAME,
   fixed = DEFAULT_IS_FIXED,
+  speed = 1,
 }: PyramidShaderBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -663,8 +674,8 @@ export default function PyramidShaderBackground({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    return mountPyramidShader(canvas, fixed);
-  }, [fixed]);
+    return mountPyramidShader(canvas, fixed, speed);
+  }, [fixed, speed]);
 
   const positionClass = fixed ? FIXED_CANVAS_POSITION_CLASS : ABSOLUTE_CANVAS_POSITION_CLASS;
 

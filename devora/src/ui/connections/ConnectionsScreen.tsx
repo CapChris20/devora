@@ -28,6 +28,7 @@ import {
   SectionHeader,
   staggerStyle,
 } from "@/ui/shared/design-law/nb-parts";
+import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
 
 // ===== NAMED CONSTANTS =====
 
@@ -165,6 +166,8 @@ export default function ConnectionsScreen() {
 
   return (
     <div className="flex flex-col gap-12">
+      {/* "Get notified" card — hides itself once on, dismissed, or not possible */}
+      <PushNotificationPrompt variant="card" />
       {errorMessage ? (
         <p role="alert" className="rounded-nb border-2 border-nb-ink bg-[#fecaca] px-4 py-3 font-semibold text-[#0a0a0a]">
           {errorMessage}

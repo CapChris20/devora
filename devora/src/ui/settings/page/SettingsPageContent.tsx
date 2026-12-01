@@ -30,6 +30,7 @@ import {
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
 
 import GradientToggle from "../toggles/GradientToggle";
+import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
 
 // ===== NAMED CONSTANTS =====
 
@@ -705,6 +706,8 @@ export default function SettingsPageContent() {
 
           {activeCategory === "notifications" && (
             <SettingsCard title="Notifications">
+              {/* Phone / browser push for THIS device; the switches below pick what gets sent */}
+              <PushNotificationPrompt variant="settings" />
               <SettingsRow
                 label="New messages"
                 checked={preferences.notifyMessages}

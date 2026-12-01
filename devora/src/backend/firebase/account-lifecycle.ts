@@ -36,7 +36,7 @@ import { conversationIdFor } from "./conversations";
 // Manipulate here: add a collection name if you create another users/{uid}/… folder.
 // vocab: as const = lock these names so TypeScript knows the exact strings
 // followedClubs too, so a deleted account leaves nothing behind under users/{uid}
-const USER_SUBCOLLECTIONS = ["projects", "notifications", "followedClubs"] as const;
+const USER_SUBCOLLECTIONS = ["projects", "notifications", "followedClubs", "pushTokens"] as const;
 
 const MERGE_EXISTING_DOCUMENT_FIELDS = { merge: true } as const;
 

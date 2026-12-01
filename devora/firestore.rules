@@ -124,6 +124,16 @@ service cloud.firestore {
         allow read, write: if isUmichUser() && isOwner(userId);
       }
 
+      // This student's devices for push notifications (token = doc id). Owner only;
+      // Cloud Functions read them with admin access to send alerts.
+      match /pushTokens/{tokenId} {
+        allow read, delete: if isUmichUser() && isOwner(userId);
+        allow create, update: if isUmichUser() && isOwner(userId)
+          && request.resource.data.keys().hasOnly(['token', 'device', 'updatedAt'])
+          && request.resource.data.token == tokenId
+          && tokenId.size() <= 500;
+      }
+
       match /followedClubs/{clubId} {
         allow read, write: if isUmichUser() && isOwner(userId);
       }

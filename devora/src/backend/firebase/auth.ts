@@ -16,6 +16,7 @@ import {
 } from "firebase/auth";
 
 import { auth } from "./start-firebase";
+import { forgetPushTokenOnSignOut } from "./push-notifications";
 
 // ===== NAMED CONSTANTS =====
 
@@ -213,6 +214,9 @@ export async function signInWithGoogle(schoolEmail?: string): Promise<UserCreden
  * @returns Resolves when the session is cleared
  */
 export async function signOutUser(): Promise<void> {
+  // Stop this browser getting the departing student's notifications
+  const signedInUid = auth.currentUser?.uid;
+  if (signedInUid) await forgetPushTokenOnSignOut(signedInUid);
   // vocab: signOut(auth) = clear Firebase's signed-in user for this browser
   return signOut(auth);
 }

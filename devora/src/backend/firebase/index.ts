@@ -21,6 +21,12 @@ export {
 } from "./account-lifecycle";
 export { uploadProfilePhoto } from "./storage-upload";
 export {
+  readPushStatus,
+  turnOffPushNotifications,
+  turnOnPushNotifications,
+  type PushStatus,
+} from "./push-notifications";
+export {
   answerConnectionRequest,
   listIncomingConnectionRequests,
   listOutgoingConnectionRequests,

@@ -47,6 +47,22 @@ html[data-theme="light"] .hp-hero {
 /* ===== LAYOUT ===== */
 /* Shader layer sits under everything; the content sits on top */
 .hp-shader { position: absolute; inset: 0; overflow: hidden; }
+/* Calmer shader (option A "Dimmed"): same pyramids, darker and less saturated,
+   plus a shade that is strongest behind the words on the left.
+   Manipulate here: raise brightness / lower the shade alphas to bring more pyramid back */
+.hp-shader canvas { filter: saturate(0.6) brightness(0.42) contrast(0.85); }
+.hp-shader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.15) 100%);
+}
+/* Light mode: washed-out pastel pyramids under a warm paper shade instead of a dark one */
+html[data-theme="light"] .hp-shader canvas { filter: saturate(0.55) brightness(1.12) contrast(0.7); }
+html[data-theme="light"] .hp-shader::after {
+  background: linear-gradient(90deg, rgba(255, 247, 242, 0.82) 0%, rgba(255, 247, 242, 0.45) 55%, rgba(255, 247, 242, 0.2) 100%);
+}
 .hp-content { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100dvh; }
 
 /* Manipulate here: first padding value = space under the fixed navbar */

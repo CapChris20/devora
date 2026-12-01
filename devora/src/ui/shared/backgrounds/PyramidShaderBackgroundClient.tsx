@@ -14,6 +14,8 @@ type PyramidShaderBackgroundClientProps = {
   className?: string;
   // true = stick to the whole browser window. Passed through to the real component.
   fixed?: boolean;
+  // 1 = normal, 0.5 = half speed. Passed through to the real component.
+  speed?: number;
 };
 
 // ===== HELPER FUNCTIONS =====
@@ -35,6 +37,7 @@ const PyramidShaderBackground = dynamic(() => import("./PyramidShaderBackground"
 export default function PyramidShaderBackgroundClient({
   className,
   fixed,
+  speed,
 }: PyramidShaderBackgroundClientProps) {
-  return <PyramidShaderBackground className={className} fixed={fixed} />;
+  return <PyramidShaderBackground className={className} fixed={fixed} speed={speed} />;
 }

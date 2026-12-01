@@ -65,6 +65,16 @@ const APP_FONT_CLASS_NAME = `${spaceMono.variable} ${spaceGrotesk.variable} ${un
 export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  // Home-screen install: iPhone uses these (plus /manifest.webmanifest) to open Devora full-screen,
+  // which is also what lets iPhones receive Devora notifications.
+  appleWebApp: {
+    capable: true,
+    title: "Devora",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 /**

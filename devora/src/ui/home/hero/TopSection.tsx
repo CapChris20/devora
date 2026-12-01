@@ -25,6 +25,10 @@ import "./hero-poster.css";
 
 // ===== NAMED CONSTANTS =====
 
+// Pyramids drift at half speed so the hero is easier on the eyes.
+// Manipulate here: 1 = original speed, lower = calmer
+const HERO_SHADER_SPEED = 0.5;
+
 // vocab: matchMedia query = GSAP only runs the block when this CSS media query is true
 const MOTION_ALLOWED_QUERY = "(prefers-reduced-motion: no-preference)";
 // Mouse tilt only on devices with a real mouse (phones/tablets skip it)
@@ -135,7 +139,7 @@ export default function TopSection() {
     <section ref={heroRef} className={`hp-hero ${NB_FONT_CLASS_NAME}`}>
       {/* 1. Animated pyramid scales behind everything (decorative only) */}
       <div className="hp-shader" aria-hidden="true">
-        <PyramidShaderBackgroundClient className="z-0" />
+        <PyramidShaderBackgroundClient className="z-0" speed={HERO_SHADER_SPEED} />
       </div>
 
       <div className="hp-content">
