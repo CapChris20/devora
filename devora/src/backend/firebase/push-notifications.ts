@@ -21,7 +21,9 @@ const SAVED_TOKEN_STORAGE_KEY = "devora-push-token";
 
 // Public "Web Push certificate" key from Firebase console → Project settings → Cloud Messaging.
 // It is public by design (browsers need it). Manipulate here, or set NEXT_PUBLIC_FIREBASE_VAPID_KEY.
-const WEB_PUSH_PUBLIC_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY ?? "";
+const DEVORA_WEB_PUSH_PUBLIC_KEY =
+  "BGRx1LFDCMLOQ_gzsGLAbNpy12_-4m5OiyMojgjuuN1n4VdcqjslSkdiQitsB99_5rrMCLfvbrZs9jm0wpcMr2Q";
+const WEB_PUSH_PUBLIC_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || DEVORA_WEB_PUSH_PUBLIC_KEY;
 
 // ===== TYPES =====
 
