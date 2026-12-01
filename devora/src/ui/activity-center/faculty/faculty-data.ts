@@ -1,4 +1,4 @@
-// CECS faculty directory data: loads cecs-faculty.json, keeps only safe links, and adds a short title.
+// Faculty directory data (CECS plus Math & Statistics and Natural Sciences): loads cecs-faculty.json, keeps only safe links, and adds a short title.
 // Source: official umdearborn.edu faculty profiles (collected Nov 2026), plus Rate My Professors URLs only.
 // Manipulate here: replace cecs-faculty.json to refresh the directory; the shape is FacultyMember below.
 
@@ -13,7 +13,13 @@ export const FACULTY_DEPARTMENTS = [
   { key: "ECE", label: "Electrical & Computer Eng." },
   { key: "IMSE", label: "Industrial & Mfg. Systems" },
   { key: "ME", label: "Mechanical Eng." },
+  { key: "MATH", label: "Math & Statistics" },
+  // Includes Biology, Chemistry, Physics, Geology — UM-Dearborn's directory groups them this way
+  { key: "NSCI", label: "Natural Sciences" },
 ] as const;
+
+// Shown when the official profile lists no title
+const FALLBACK_SHORT_TITLE = "Faculty";
 
 export type FacultyDepartment = (typeof FACULTY_DEPARTMENTS)[number]["key"];
 
@@ -31,6 +37,7 @@ type RawFacultyMember = {
   department?: unknown;
   researchAreas?: unknown;
   coursesTaught?: unknown;
+  teachingAreas?: unknown;
   office?: unknown;
   profileUrl?: unknown;
   photoUrl?: unknown;
@@ -46,6 +53,8 @@ export type FacultyMember = {
   department: FacultyDepartment;
   researchAreas: string[];
   coursesTaught: string[];
+  // Subjects (not course codes) for faculty whose profile lists areas instead of courses
+  teachingAreas: string[];
   office: string | null;
   profileUrl: string;
   photoUrl: string | null;
@@ -75,8 +84,9 @@ function isKnownDepartment(value: string): value is FacultyDepartment {
 }
 
 function readShortTitle(fullTitle: string): string {
-  const titleBeforeComma = fullTitle.split(",")[0] ?? "";
-  return titleBeforeComma.trim();
+  const titleBeforeComma = (fullTitle.split(",")[0] ?? "").trim();
+  if (!titleBeforeComma) return FALLBACK_SHORT_TITLE;
+  return titleBeforeComma;
 }
 
 function toFacultyMember(raw: RawFacultyMember): FacultyMember | null {
@@ -96,6 +106,7 @@ function toFacultyMember(raw: RawFacultyMember): FacultyMember | null {
     department,
     researchAreas: readTextList(raw.researchAreas),
     coursesTaught: readTextList(raw.coursesTaught),
+    teachingAreas: readTextList(raw.teachingAreas),
     office: readText(raw.office) || null,
     profileUrl,
     photoUrl: readUrlWithPrefix(raw.photoUrl, PROFILE_URL_PREFIX),

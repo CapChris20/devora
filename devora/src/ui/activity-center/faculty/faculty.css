@@ -16,6 +16,8 @@
   --fd-ece: linear-gradient(120deg, #7dd3fc 0%, #a78bfa 100%);
   --fd-imse: linear-gradient(120deg, #a78bfa 0%, #e879f9 100%);
   --fd-me: linear-gradient(120deg, #bef264 0%, #fde047 100%);
+  --fd-math: linear-gradient(120deg, #fde047 0%, #fb923c 100%);
+  --fd-nsci: linear-gradient(120deg, #6ee7b7 0%, #7dd3fc 100%);
   --fd-display: var(--font-nb-display), "Arial Black", sans-serif;
   --fd-mono: var(--font-nb-mono), ui-monospace, monospace;
 
@@ -103,6 +105,8 @@ html[data-theme="light"] .fd-root {
 .fd-dept-ece { --fd-band: var(--fd-ece); }
 .fd-dept-imse { --fd-band: var(--fd-imse); }
 .fd-dept-me { --fd-band: var(--fd-me); }
+.fd-dept-math { --fd-band: var(--fd-math); }
+.fd-dept-nsci { --fd-band: var(--fd-nsci); }
 
 .fd-band {
   height: 64px;

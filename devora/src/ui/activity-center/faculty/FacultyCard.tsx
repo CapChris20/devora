@@ -124,6 +124,18 @@ export default function FacultyCard({ member, studyGroupCourseByCode, onOpenStud
         </div>
       ) : null}
 
+      {/* 4b. Subjects, for math and science faculty whose profiles list areas instead of course codes */}
+      {member.coursesTaught.length === 0 && member.teachingAreas.length > 0 ? (
+        <div className="fd-section">
+          <p className="fd-label">Teaches</p>
+          <ul className="fd-chips">
+            {member.teachingAreas.map((area) => (
+              <li key={area} className="fd-chip fd-chip-course">{area}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {/* 5. Link-outs: official profile + reviews */}
       <div className="fd-actions">
         <a className="fd-btn fd-btn-primary" href={member.profileUrl} target="_blank" rel="noopener noreferrer">

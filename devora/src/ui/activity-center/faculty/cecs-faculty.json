@@ -1771,5 +1771,1708 @@
     "profileUrl": "https://umdearborn.edu/people-um-dearborn/oleg-zikanov",
     "photoUrl": "https://umdearborn.edu/sites/default/files/styles/large/public/2023-04/zikanov_2.jpg",
     "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/430334"
+  },
+  {
+    "fullName": "Mahesh Agarwal",
+    "title": "Chair, Department of Mathematics and Statistics; Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Data Science",
+      "Mathematics Education"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mahesh-agarwal",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1367130"
+  },
+  {
+    "fullName": "Yunus Zeytuncu",
+    "title": "Associate Dean; Professor of Mathematics; Director, Center for Mathematics Education",
+    "department": "MATH",
+    "researchAreas": [
+      "Complex Geometry",
+      "Operator Theory",
+      "Several Complex Variables"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/yunus-zeytuncu",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1837471"
+  },
+  {
+    "fullName": "Joan Remski",
+    "title": "Associate Provost of Undergraduate Curriculum and Experiential Learning",
+    "department": "MATH",
+    "researchAreas": [
+      "Numerical Analysis and Applied Mathematics"
+    ],
+    "teachingAreas": [
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/joan-remski",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/246932"
+  },
+  {
+    "fullName": "Nesrin Cengiz-Phillips",
+    "title": "Associate Professor of Mathematics Education",
+    "department": "MATH",
+    "researchAreas": [
+      "Efficient/Productive Practices of Teaching Mathematics",
+      "Mathematics Education",
+      "Students' Learning of Mathematics with Understanding"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nesrin-cengiz-phillips",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1087710"
+  },
+  {
+    "fullName": "John Clifford",
+    "title": "Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Mathematics"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/john-clifford",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/168685"
+  },
+  {
+    "fullName": "Michael Dabkowski",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Complex Geometry",
+      "Operator Theory",
+      "Partial Differential Equations",
+      "Probability Theory"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/michael-dabkowski",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2461824"
+  },
+  {
+    "fullName": "Thomas Fiore",
+    "title": "Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Algebraic Topology",
+      "Higher Category Theory",
+      "Mathematical Music Theory",
+      "Topological Machine Learning"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Applied Statistics",
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/thomas-fiore",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1382117"
+  },
+  {
+    "fullName": "Yulia Hristova",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Inverse Problems in Imaging",
+      "Scientific Computing"
+    ],
+    "teachingAreas": [
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/yulia-hristova",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1777609"
+  },
+  {
+    "fullName": "Kelly Jabbusch",
+    "title": "Professor of Mathematics; CASL Faculty Fellow",
+    "department": "MATH",
+    "researchAreas": [
+      "Algebraic Geometry"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/kelly-jabbusch",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1741917"
+  },
+  {
+    "fullName": "Hyejin Kim",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Applied Mathematics",
+      "Probability Theory",
+      "Stochastic Dynamics"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/hyejin-kim",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2004779"
+  },
+  {
+    "fullName": "Angela Krebs",
+    "title": "Associate Professor of Mathematics Education",
+    "department": "MATH",
+    "researchAreas": [
+      "Mathematics Education",
+      "Professional Development"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/angela-krebs",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/105380"
+  },
+  {
+    "fullName": "Gengxin Li",
+    "title": "Associate Professor of Statistics, Program Director of Applied and Computational Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Genetics",
+      "Genomics",
+      "Mathematical Biology",
+      "Scientific Computing"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Applied Statistics",
+      "Master of Science in Applied and Computational Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/gengxin-li",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2537931"
+  },
+  {
+    "fullName": "Margaret Mikula",
+    "title": "Lecturer IV",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Applied Statistics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/margaret-mikula",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2293907"
+  },
+  {
+    "fullName": "Hussein Nasralah",
+    "title": "Lecturer IV",
+    "department": "MATH",
+    "researchAreas": [
+      "Financial Mathematics",
+      "Probability Theory"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/hussein-nasralah",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2722558"
+  },
+  {
+    "fullName": "Benjamin Phillips",
+    "title": "Lecturer IV",
+    "department": "MATH",
+    "researchAreas": [
+      "Graph Theory",
+      "Non-associative Loops and Quasigroups",
+      "Profinite Structures"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/benjamin-phillips",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1653883"
+  },
+  {
+    "fullName": "Keshav Pokhrel",
+    "title": "Associate Professor of Statistics; Statistics Undergraduate Program Advisor",
+    "department": "MATH",
+    "researchAreas": [
+      "Epidemiology of Cancer",
+      "Statistical Methods"
+    ],
+    "teachingAreas": [
+      "Actuarial Mathematics",
+      "Applied Statistics",
+      "Master of Science in Applied and Computational Mathematics",
+      "Statistics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/keshav-pokhrel",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2307359"
+  },
+  {
+    "fullName": "Mark Radosevich",
+    "title": "Lecturer IV",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mark-radosevich",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2427637"
+  },
+  {
+    "fullName": "Margaret Rathouz",
+    "title": "Associate Professor of Mathematics Education",
+    "department": "MATH",
+    "researchAreas": [
+      "Mathematics Education",
+      "Neurophysiology"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/margaret-rathouz",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/888528"
+  },
+  {
+    "fullName": "Aditya Viswanathan",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Computational Harmonic Analysis",
+      "Inverse Problems in Imaging",
+      "Scientific Computing",
+      "Spectral and High-Order Methods for PDEs"
+    ],
+    "teachingAreas": [
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/aditya-viswanathan",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2278852"
+  },
+  {
+    "fullName": "Alan Wiggins",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Operator Theory"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/alan-wiggins",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1385759"
+  },
+  {
+    "fullName": "Tian An Wong",
+    "title": "Associate Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Number theory",
+      "Representation theory"
+    ],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/tian-wong",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2780919"
+  },
+  {
+    "fullName": "Jennifer Zhao",
+    "title": "Professor of Mathematics",
+    "department": "MATH",
+    "researchAreas": [
+      "Applied Mathematics",
+      "Mathematical Applications"
+    ],
+    "teachingAreas": [
+      "Master of Science in Applied and Computational Mathematics",
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jennifer-zhao",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/35614"
+  },
+  {
+    "fullName": "Krisanu Bandyopadhyay",
+    "title": "Professor of Chemistry; Chair, Department of Natural Sciences",
+    "department": "NSCI",
+    "researchAreas": [
+      "Nanotechnology",
+      "Physical Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/krisanu-bandyopadhyay",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/786457"
+  },
+  {
+    "fullName": "Dagmar Budikova",
+    "title": "Dean, Professor of Geography",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/dagmar-budikova",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Matthew Heinicke",
+    "title": "Professor of Biology; Associate Dean, CASL",
+    "department": "NSCI",
+    "researchAreas": [
+      "Evolutionary Biology",
+      "Herpetology"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Master of Science in Environmental Science",
+      "Microbiology"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/matthew-heinicke",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1759114"
+  },
+  {
+    "fullName": "John Abramyan",
+    "title": "Associate Professor of Biology, Graduate Studies Director",
+    "department": "NSCI",
+    "researchAreas": [
+      "Developmental Biology",
+      "Gene and Genome Evolution"
+    ],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/john-abramyan",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2218806"
+  },
+  {
+    "fullName": "Nisar Ahmad",
+    "title": "LEO Lecturer II in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nisar-ahmad",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2704944"
+  },
+  {
+    "fullName": "Abbas Al Haj Ahmad",
+    "title": "Lecturer II in Physics",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/abbas-al-haj-ahmad",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Samia Al-Qaisi",
+    "title": "Collegiate Lecturer and Teaching Professor of Chemistry; Laboratory Coordinator of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/samia-al-qaisi",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1374307"
+  },
+  {
+    "fullName": "Christopher Alteri",
+    "title": "Associate Professor of Biology and Microbiology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Microbiology",
+      "Molecular Biology",
+      "Pathogenic Escherichia coli",
+      "Proteus mirabilis",
+      "Swarming",
+      "Type VI secretion",
+      "UTI"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Microbiology"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/christopher-alteri",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1725913"
+  },
+  {
+    "fullName": "Hanan Alwaseem",
+    "title": "LEO Lecturer I in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Analytical Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (Instructional)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/hanan-alwaseem",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Mohamad Baydoun",
+    "title": "LEO Lecturer I in Earth and Environment",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Earth Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mohamad-baydoun",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Ali Bazzi",
+    "title": "Professor of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Analytical Chemistry",
+      "Environmental Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ali-bazzi-phd",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/57794"
+  },
+  {
+    "fullName": "Judith Bazzi",
+    "title": "Lecturer IV and Laboratory Coordinator of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/judith-bazzi",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/509881"
+  },
+  {
+    "fullName": "Rebecca Bieri",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/rebecca-bieri",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2213001"
+  },
+  {
+    "fullName": "Melissa Bowlin",
+    "title": "Associate Professor of Biology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Ecophysiology"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/melissa-bowlin",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1518492"
+  },
+  {
+    "fullName": "Will Clarkson",
+    "title": "Professor of Physics and Astronomy",
+    "department": "NSCI",
+    "researchAreas": [
+      "Astronomy"
+    ],
+    "teachingAreas": [
+      "Astronomy",
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/will-clarkson",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1903485"
+  },
+  {
+    "fullName": "Christos Constantinides",
+    "title": "Associate Professor of Organic Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Organic Synthetic Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/christos-constantinides",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2278758"
+  },
+  {
+    "fullName": "Fadia Cudry",
+    "title": "LEO Lecturer I in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (Instructional)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/fadia-cudry",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2948248"
+  },
+  {
+    "fullName": "Anne Danielson-Francois",
+    "title": "Associate Professor of Biological Sciences",
+    "department": "NSCI",
+    "researchAreas": [
+      "Animal Behavior",
+      "Evolutionary Biology"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/anne-danielson-francois",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1064568"
+  },
+  {
+    "fullName": "Yiwei Deng",
+    "title": "Professor of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Analytical Chemistry",
+      "Environmental Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/yiwei-deng",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/478940"
+  },
+  {
+    "fullName": "Craig Donahue",
+    "title": "Associate Professor of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Inorganic-Organometallic Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/craig-donahue",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/359219"
+  },
+  {
+    "fullName": "Jie Fan",
+    "title": "Associate Professor of Biology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Bioengineering",
+      "Cell biology"
+    ],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jie-fan",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2693151"
+  },
+  {
+    "fullName": "Ahmad Farhat",
+    "title": "",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ahmad-farhat",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/749916"
+  },
+  {
+    "fullName": "Hussein Farhat",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/hussein-farhat",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2258131"
+  },
+  {
+    "fullName": "Nicolas Fernandez",
+    "title": "Assistant Professor of Biology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Biochemistry",
+      "Microbiology"
+    ],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nicolas-fernandez",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/3140170"
+  },
+  {
+    "fullName": "Farhad Ghoddoussi",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/farhad-ghoddoussi",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1460804"
+  },
+  {
+    "fullName": "Leah Goodwin",
+    "title": "Lecturer II in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/leah-goodwin",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Mohammad Harati",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mohammad-harati",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2209300"
+  },
+  {
+    "fullName": "Jennifer Harper",
+    "title": "Intermittent Lecturer in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jennifer-harper",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/5131925"
+  },
+  {
+    "fullName": "James Hetrick",
+    "title": "Lecturer IV in Physics; Physics Discipline",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/james-hetrick",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/938897"
+  },
+  {
+    "fullName": "Saleela Hollingsworth",
+    "title": "LEO Lecturer I in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (Instructional)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/saleela-hollingsworth",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2985886"
+  },
+  {
+    "fullName": "Bushra Hussain",
+    "title": "Lecturer IV in Physics",
+    "department": "NSCI",
+    "researchAreas": [
+      "Magnetics nanostructure",
+      "Magnetization dynamics",
+      "Novel low-dimensional magnetic systems",
+      "Quantum theory of condensed matter systems"
+    ],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/bushra-hussain",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2847955"
+  },
+  {
+    "fullName": "Mahmud Hussain",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (Instructional)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mahmud-hussain",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2540895"
+  },
+  {
+    "fullName": "Indu Igo",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/indu-igo",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1762210"
+  },
+  {
+    "fullName": "Dale Igram",
+    "title": "Lecturer I in Physics",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/dale-ingram",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2880990"
+  },
+  {
+    "fullName": "Raji S. Janakiraman",
+    "title": "Lecturer IV in Biology; Biology Lab Coordinator",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Microbiology"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/raji-s-janakiraman",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1745887"
+  },
+  {
+    "fullName": "Ulrich Kamp",
+    "title": "Professor of Earth and Environment; Chair, Earth and Environment Discipline; GIS Director; Environmental Internship Advisor",
+    "department": "NSCI",
+    "researchAreas": [
+      "Cryosphere",
+      "Environmental Change",
+      "Environmental Hazards",
+      "Human-Environment Interactions",
+      "Mountain Geography",
+      "Quaternary Geology"
+    ],
+    "teachingAreas": [
+      "Environmental Science",
+      "Environmental Studies",
+      "Geographic Information Systems (GIS)",
+      "Geological Sciences",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ulrich-kamp",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2648848"
+  },
+  {
+    "fullName": "Jamal Kassir",
+    "title": "LEO Lecturer II in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jamal-kassir",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2953705"
+  },
+  {
+    "fullName": "Daniel Keyes",
+    "title": "Lecturer II in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/daniel-keyes",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Kalyan C. Kondapalli",
+    "title": "Professor of Biology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Cellular and Molecular Physiology"
+    ],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/kalyan-c-kondapalli",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1924592"
+  },
+  {
+    "fullName": "Thilini Kondasinghe",
+    "title": "Lecturer II in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/thilini-kondasinghe",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2584539"
+  },
+  {
+    "fullName": "Daniel B. Lawson",
+    "title": "Professor of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Computational Chemistry",
+      "Physical Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/daniel-b-lawson",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/258994"
+  },
+  {
+    "fullName": "Xiaohua (Shannon) Li",
+    "title": "Professor of Chemistry; Chair, Chemistry Discipline",
+    "department": "NSCI",
+    "researchAreas": [
+      "Organic Synthetic Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/xiaohua-shannon-li",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1857629"
+  },
+  {
+    "fullName": "Nicholas Licata",
+    "title": "Associate Professor of Physics",
+    "department": "NSCI",
+    "researchAreas": [
+      "Biophysics",
+      "Statistical Physics"
+    ],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nicholas-licata",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1952411"
+  },
+  {
+    "fullName": "Simona Marincean",
+    "title": "Professor of Chemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Green Chemistry",
+      "Organic Chemistry"
+    ],
+    "teachingAreas": [
+      "Chemistry (ACS certified)",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/simona-marincean",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1026930"
+  },
+  {
+    "fullName": "Terra Mauer",
+    "title": "Lecturer II in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Microbiology"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/terra-mauer",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2893434"
+  },
+  {
+    "fullName": "Mariam Mehdi",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mariam-mehdi",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2857917"
+  },
+  {
+    "fullName": "Rachel Mifsud",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/rachel-mifsud",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1434219"
+  },
+  {
+    "fullName": "Sven Morgan",
+    "title": "Professor of Geology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Ductile deformation mechanisms",
+      "Magma Emplacement into the Crust"
+    ],
+    "teachingAreas": [
+      "Environmental Science",
+      "Geological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/sven-morgan",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2573247"
+  },
+  {
+    "fullName": "Steven Murrell",
+    "title": "Intermittent Lecturer",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/steven-murrell",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2671346"
+  },
+  {
+    "fullName": "Nicholas Nalepa",
+    "title": "LEO Lecturer II in Earth and Environment",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Environmental Science",
+      "Geological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nicholas-nalepa",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2207224"
+  },
+  {
+    "fullName": "Jacob Napieralski",
+    "title": "Professor of Geology; Director, Environmental Interpretive Center (EIC)",
+    "department": "NSCI",
+    "researchAreas": [
+      "Accessible Nature",
+      "Environmental Change",
+      "Geographic Information Science (GISc)",
+      "Impact of Urbanization on Environmental Health",
+      "Quaternary Geology",
+      "Urban Rivers"
+    ],
+    "teachingAreas": [
+      "Environmental Science",
+      "Geographic Information Systems (GIS)",
+      "Geological Sciences",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jacob-napieralski",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/661014"
+  },
+  {
+    "fullName": "Jack E. Nelson",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jack-e-nelson",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1241661"
+  },
+  {
+    "fullName": "Peter Oelkers",
+    "title": "Associate Professor of Biological Sciences and Biochemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Biochemistry",
+      "Molecular Biology"
+    ],
+    "teachingAreas": [
+      "Biochemistry",
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/peter-oelkers",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1526611"
+  },
+  {
+    "fullName": "Surangi Pimmachcharige",
+    "title": "LEO Lecturer I in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (Instructional)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/surangi-pimmachcharige",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Codruta-Elena Savu",
+    "title": "",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/codruta-elena-savu",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1959207"
+  },
+  {
+    "fullName": "Steven Scribner",
+    "title": "Lecturer IV in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/steven-scribner",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2239945"
+  },
+  {
+    "fullName": "Kassandra \"KC\" Semrau",
+    "title": "LEO Lecturer II in Biology",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/kassandra-kc-semrau",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2789961"
+  },
+  {
+    "fullName": "Paul Serri",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/paul-serri",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Sheila R. Smith",
+    "title": "Associate Professor of Chemistry and Biochemistry",
+    "department": "NSCI",
+    "researchAreas": [
+      "Biochemistry",
+      "Bioinorganic Chemistry"
+    ],
+    "teachingAreas": [
+      "Biochemistry",
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/sheila-r-smith",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/54472"
+  },
+  {
+    "fullName": "Edythe Sonntag",
+    "title": "LEO Lecturer II",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/edythe-sonntag",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1651500"
+  },
+  {
+    "fullName": "Benjamin Spei",
+    "title": "LEO Lecturer III",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/benjamin-spei",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/5138367"
+  },
+  {
+    "fullName": "Ogie Stewart",
+    "title": "Lecturer IV in Chemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Chemistry (ACS certified)"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ogie-stewart",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/168315"
+  },
+  {
+    "fullName": "James Student",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Earth Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/james-student",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/3082925"
+  },
+  {
+    "fullName": "David Susko",
+    "title": "Associate Professor of Biology; Ch., Biological Sciences Discipline",
+    "department": "NSCI",
+    "researchAreas": [
+      "Plant Ecology",
+      "Urban Sustainability"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Master of Science in Environmental Science"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/david-susko",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/427271"
+  },
+  {
+    "fullName": "Sonia M. Tiquia-Arashiro",
+    "title": "Professor of Biology and Microbiology; Biology Program Advisor",
+    "department": "NSCI",
+    "researchAreas": [
+      "Impact of Urbanization on Environmental Health",
+      "Microbiology",
+      "Urban Rivers"
+    ],
+    "teachingAreas": [
+      "Biological Sciences",
+      "Master of Science in Environmental Science",
+      "Microbiology"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/sonia-m-tiquia-arashiro",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/259026"
+  },
+  {
+    "fullName": "Suvranta Tripathy",
+    "title": "Associate Professor of Physics",
+    "department": "NSCI",
+    "researchAreas": [
+      "Biophysics",
+      "Semiconductor Optics"
+    ],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/suvranta-tripathy",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2641698"
+  },
+  {
+    "fullName": "Lyudmila Vaysman",
+    "title": "",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/lyudmila-vaysman",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1774350"
+  },
+  {
+    "fullName": "Jin Wang",
+    "title": "Professor of Physics",
+    "department": "NSCI",
+    "researchAreas": [
+      "Quantum Computing",
+      "Quantum Optics"
+    ],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jin-wang",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1370256"
+  },
+  {
+    "fullName": "Besa Xhabija",
+    "title": "Associate Professor of Biochemistry",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Biochemistry"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/besa-xhabija",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Alisa Young",
+    "title": "Lecturer II in Physics",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Physics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/alisa-young",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Zhi \"Elena\" Zhang",
+    "title": "Associate Professor of Neurobiology",
+    "department": "NSCI",
+    "researchAreas": [
+      "Neurobiology",
+      "Neuroscience"
+    ],
+    "teachingAreas": [
+      "Biological Sciences"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/zhi-elena-zhang",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2447422"
+  },
+  {
+    "fullName": "Ariana Angjeli",
+    "title": "Lecturer II",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ariana-angjeli",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1936260"
+  },
+  {
+    "fullName": "Ali Bazzi",
+    "title": "",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ali-bazzi",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1168167"
+  },
+  {
+    "fullName": "Ishita Gupta",
+    "title": "Lecturer I in Mathematics",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ishita-gupta",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/3058997"
+  },
+  {
+    "fullName": "Dorina Hoxhaj",
+    "title": "Lecturer I",
+    "department": "MATH",
+    "researchAreas": [
+      "Data Mining",
+      "Mathematics",
+      "Quantum Computing"
+    ],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/dorina-hoxhaj",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2933545"
+  },
+  {
+    "fullName": "Jeffrey Igo",
+    "title": "",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/jeffrey-igo",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/168325"
+  },
+  {
+    "fullName": "Michael Keogh",
+    "title": "Lecturer I",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/michael-keogh",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2996295"
+  },
+  {
+    "fullName": "Nikolay Lavrov",
+    "title": "Lecturer II",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/nikolay-lavrov",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1221771"
+  },
+  {
+    "fullName": "Christopher Mahr",
+    "title": "Lecturer II",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/christopher-mahr",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/407477"
+  },
+  {
+    "fullName": "Michael Meade",
+    "title": "",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/michael-meade",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/1458206"
+  },
+  {
+    "fullName": "Mark Nieland",
+    "title": "Lecturer I",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/mark-nieland",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/3087924"
+  },
+  {
+    "fullName": "Tasneem Sous",
+    "title": "Lecturer II",
+    "department": "MATH",
+    "researchAreas": [],
+    "teachingAreas": [
+      "Mathematics"
+    ],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/tasneem-sous",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2439515"
+  },
+  {
+    "fullName": "Ranin Barham",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/ranin-barham",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Maksymilian Dziura",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/maksymilian-dziura",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/5101266"
+  },
+  {
+    "fullName": "Hector Esparra-Escalera",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/hector-esparra-escalera",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Holly McQuithey",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/holly-mcquithey",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": null
+  },
+  {
+    "fullName": "Lucas Stahl",
+    "title": "Lecturer I",
+    "department": "NSCI",
+    "researchAreas": [],
+    "teachingAreas": [],
+    "coursesTaught": [],
+    "office": null,
+    "profileUrl": "https://umdearborn.edu/people-um-dearborn/lucas-stahl",
+    "photoUrl": null,
+    "rateMyProfessorsUrl": "https://www.ratemyprofessors.com/professor/2809945"
   }
 ]

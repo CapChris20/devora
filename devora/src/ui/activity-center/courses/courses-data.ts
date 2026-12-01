@@ -1,4 +1,4 @@
-// CECS course catalog data: loads cecs-courses.json, keeps only official catalog links, and types each course.
+// Course catalog data (CECS plus the math and science courses CECS students take): loads cecs-courses.json, keeps only official catalog links, and types each course.
 // Source: the official UM-Dearborn undergraduate catalog (catalog.umd.umich.edu, collected Dec 1, 2026).
 // Manipulate here: replace cecs-courses.json to refresh the catalog; the shape is Course below.
 
@@ -15,6 +15,18 @@ export const COURSE_DEPARTMENTS = [
   { key: "ME", label: "Mechanical Eng." },
   { key: "BENG", label: "Bioengineering" },
   { key: "ENGR", label: "General Engineering" },
+  // Math and science (College of Arts, Sciences, and Letters) — the requirements CECS majors take
+  { key: "MATH", label: "Mathematics" },
+  { key: "STAT", label: "Statistics" },
+  { key: "PHYS", label: "Physics" },
+  { key: "CHEM", label: "Chemistry" },
+  { key: "BCHM", label: "Biochemistry" },
+  { key: "BIOL", label: "Biology" },
+  { key: "MICR", label: "Microbiology" },
+  { key: "ESCI", label: "Environmental Science" },
+  { key: "GEOL", label: "Geology" },
+  { key: "ASTR", label: "Astronomy" },
+  { key: "NSCI", label: "Natural Sciences" },
 ] as const;
 
 export type CourseDepartment = (typeof COURSE_DEPARTMENTS)[number]["key"];
@@ -22,8 +34,8 @@ export type CourseDepartment = (typeof COURSE_DEPARTMENTS)[number]["key"];
 // The catalog has no per-course pages, so each link opens that department's course list.
 const CATALOG_URL_PREFIX = "https://catalog.umd.umich.edu/";
 const MAX_TEXT_LENGTH = 400;
-// "CIS 350", "ECE 4951", and recitation sections like "ECE 210R"
-const COURSE_CODE_PATTERN = /^([A-Z]{2,5})\s+(\d{3,4})R?$/;
+// "CIS 350", "ECE 4951", recitation sections like "ECE 210R", and lettered topics like "GEOL 305D"
+const COURSE_CODE_PATTERN = /^([A-Z]{2,5})\s+(\d{3,4})[A-Z]?$/;
 
 // ===== TYPES =====
 
