@@ -196,6 +196,44 @@ export default function AccountProfileView({
             <LogOut size={16} />
             <span>Sign out</span>
           </button>
+
+          {/* Private details disclosure (under Sign out) */}
+          <div className="private-details-wrapper mt-3.5">
+            <button
+              type="button"
+              className="private-disclosure-btn glass-panel"
+              onClick={() => setIsPrivateOpen(!isPrivateOpen)}
+              aria-expanded={isPrivateOpen}
+            >
+              <div className="disclosure-left">
+                <Lock size={15} className="opacity-70" />
+                <span className="disclosure-label">Private details</span>
+                <span className="only-you-chip">Only you</span>
+              </div>
+
+              <ChevronDown
+                size={18}
+                className={`disclosure-chevron ${isPrivateOpen ? "is-open" : ""}`}
+              />
+            </button>
+
+            {isPrivateOpen && (
+              <div className="private-disclosure-body glass-panel">
+                <dl className="private-details-dl">
+                  <div>
+                    <dt className="mono text-[var(--text-muted)] text-xs">Email</dt>
+                    <dd className="private-val">{profile.email || "—"}</dd>
+                  </div>
+                  <div>
+                    <dt className="mono text-[var(--text-muted)] text-xs">School</dt>
+                    <dd className="private-val">
+                      {profile.school || "University of Michigan-Dearborn"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* ── Right Column (7fr) ── */}
@@ -375,43 +413,6 @@ export default function AccountProfileView({
             </div>
           </div>
 
-          {/* Private details disclosure */}
-          <div className="private-details-wrapper mt-3.5">
-            <button
-              type="button"
-              className="private-disclosure-btn glass-panel"
-              onClick={() => setIsPrivateOpen(!isPrivateOpen)}
-              aria-expanded={isPrivateOpen}
-            >
-              <div className="disclosure-left">
-                <Lock size={15} className="opacity-70" />
-                <span className="disclosure-label">Private details</span>
-                <span className="only-you-chip">Only you</span>
-              </div>
-
-              <ChevronDown
-                size={18}
-                className={`disclosure-chevron ${isPrivateOpen ? "is-open" : ""}`}
-              />
-            </button>
-
-            {isPrivateOpen && (
-              <div className="private-disclosure-body glass-panel">
-                <dl className="private-details-dl">
-                  <div>
-                    <dt className="mono text-[var(--text-muted)] text-xs">Email</dt>
-                    <dd className="private-val">{profile.email || "—"}</dd>
-                  </div>
-                  <div>
-                    <dt className="mono text-[var(--text-muted)] text-xs">School</dt>
-                    <dd className="private-val">
-                      {profile.school || "University of Michigan-Dearborn"}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
