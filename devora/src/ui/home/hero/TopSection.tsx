@@ -21,6 +21,7 @@ import HeroMarquee from "./HeroMarquee";
 import HeroScrollHint from "./HeroScrollHint";
 import HeroWordmarkSlab from "./HeroWordmarkSlab";
 import { topSectionText } from "./top-section-text";
+import HeroUpdatedStamp from "./HeroUpdatedStamp";
 import "./hero-poster.css";
 
 // ===== NAMED CONSTANTS =====
@@ -164,6 +165,7 @@ export default function TopSection() {
         {/* 4. Credits plate + scroll hint (scrolls to the What is Devora card) */}
         <div className="hp-foot">
           <Credits />
+          <HeroUpdatedStamp />
           <HeroScrollHint targetId="what-is-devora" />
         </div>
 
