@@ -1,6 +1,6 @@
 // Redesigned Account Profile View per DESIGN.md § 5.2.
 // Compact layout so all profile information is visible without excessive scrolling.
-// Left: Glass panel with 72px avatar (gradient ring), identity, chips, profile strength, facts, sign out.
+// Left: Glass panel with 6.35rem avatar (gradient ring, photo cropped from the top so faces stay in frame), identity, chips, profile strength, facts, sign out.
 // Right: Glass panel with public legend, 2-col compact section grid (Bio, Looking for,
 // Experience, Career focus, Interests, Social links), plus compact "Private details" disclosure.
 
@@ -108,7 +108,7 @@ export default function AccountProfileView({
         {/* ── Left Column (5fr) ── */}
         <div className="account-left-col">
           <div className="glass-panel account-identity-panel">
-            {/* Identity row: 72px avatar + name + major/year + school */}
+            {/* Identity row: avatar + name + major/year + school */}
             <div className="identity-row">
               <div className="avatar-ring-wrapper">
                 <div className="avatar-inner">
@@ -555,9 +555,9 @@ export default function AccountProfileView({
         }
 
         .avatar-ring-wrapper {
-          width: 68px;
-          height: 68px;
-          border-radius: 14px;
+          width: 6.35rem;
+          height: 6.35rem;
+          border-radius: 18px;
           background: linear-gradient(135deg, #ffd76f 0%, #ff9a3d 50%, #ff5ca8 100%);
           border: 2.5px solid #0a0a0a;
           box-shadow: 4px 4px 0px #000000;
@@ -571,7 +571,7 @@ export default function AccountProfileView({
         .avatar-inner {
           width: 100%;
           height: 100%;
-          border-radius: 10px;
+          border-radius: 14px;
           overflow: hidden;
           background: #140d1e;
           display: flex;
@@ -583,12 +583,13 @@ export default function AccountProfileView({
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center top;
         }
 
         .avatar-initials {
           font-family: var(--font-display), "Arial Black", sans-serif;
           font-weight: 900;
-          font-size: 20px;
+          font-size: 30px;
           color: white;
         }
 
