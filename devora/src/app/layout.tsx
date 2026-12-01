@@ -72,8 +72,10 @@ export const metadata: Metadata = {
     title: "Devora",
     statusBarStyle: "black-translucent",
   },
+  // Square Devora "M" icon. iPhones also look for /apple-touch-icon.png at the site root,
+  // so the same 180×180 file lives there too (public/apple-touch-icon.png).
   icons: {
-    apple: "/icons/apple-touch-icon.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
