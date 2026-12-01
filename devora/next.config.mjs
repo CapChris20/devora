@@ -61,16 +61,8 @@ const staticExportOptions = isStaticExport
     }
   : {};
 
-// Stamped into the build so the homepage can show when this version went live.
-// VERCEL_GIT_COMMIT_SHA is set by Vercel on every deploy; local builds say "local".
-const buildStamp = {
-  NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
-  NEXT_PUBLIC_BUILD_COMMIT: (process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 7),
-};
-
 const nextConfig = {
   ...staticExportOptions,
-  env: buildStamp,
   experimental: {
     optimizePackageImports: [
       "lucide-react",
