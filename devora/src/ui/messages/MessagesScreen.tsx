@@ -48,6 +48,12 @@ const NOT_CONNECTED_MESSAGE =
 const OPEN_CHAT_ERROR_MESSAGE = "Couldn't open that chat. Try again from Connections.";
 const LOAD_ERROR_MESSAGE = "Couldn't load your messages. Refresh to try again.";
 const SEND_ERROR_MESSAGE = "Message didn't send. Try again.";
+// Plain black-and-white bubbles (grey for mine in dark mode) — no gradient on messages.
+// Manipulate here: bubble colors for each side of the chat
+const MY_BUBBLE_CLASS_NAME = "border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white/25 dark:bg-[#3b3644]";
+const THEIR_BUBBLE_CLASS_NAME = "border-nb-ink bg-nb-white text-nb-ink";
+const MY_TIME_CLASS_NAME = "text-white/65";
+const THEIR_TIME_CLASS_NAME = "text-nb-ink/65";
 const UNKNOWN_PERSON: ConversationPerson = { name: "CECS student", major: "", year: "", photoUrl: "" };
 // Manipulate here: how often a typing student re-pings, and how long a ping counts as "still typing"
 const TYPING_PING_INTERVAL_MS = 3000;
@@ -349,9 +355,6 @@ export default function MessagesScreen() {
                         isSelected ? "bg-nb-soft" : "hover:bg-nb-paper"
                       }`}
                     >
-                      {isSelected ? (
-                        <span aria-hidden="true" className="absolute inset-y-2 left-0 w-1.5 rounded-full border border-nb-ink bg-nb-brand" />
-                      ) : null}
                       <InitialsAvatar name={person.name} tone={avatarToneFor(index)} />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline justify-between gap-2">
@@ -409,12 +412,16 @@ export default function MessagesScreen() {
                     return (
                       <li key={message.id} className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}>
                         <div
-                          className={`max-w-[78%] rounded-nb border-nb border-nb-ink px-4 py-2.5 text-[15px] shadow-nb-sm ${
-                            isMine ? "bg-nb-brand text-[#0A0A0A]" : "bg-nb-white text-nb-ink"
+                          className={`max-w-[78%] rounded-nb border-nb px-4 py-2.5 text-[15px] shadow-nb-sm ${
+                            isMine ? MY_BUBBLE_CLASS_NAME : THEIR_BUBBLE_CLASS_NAME
                           }`}
                         >
                           <p className="whitespace-pre-wrap break-words">{message.text}</p>
-                          <span className="mt-1 block text-right font-mono text-[10px] uppercase tracking-wider text-nb-ink/65">
+                          <span
+                            className={`mt-1 block text-right font-mono text-[10px] uppercase tracking-wider ${
+                              isMine ? MY_TIME_CLASS_NAME : THEIR_TIME_CLASS_NAME
+                            }`}
+                          >
                             {formatTime(message.sentAtMs)}
                           </span>
                         </div>
