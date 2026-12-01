@@ -7,6 +7,7 @@
 // ===== IMPORTS =====
 
 import { useState } from "react";
+import { Clock } from "lucide-react";
 
 import { NbButton } from "@/ui/shared/design-law/nb-parts";
 
@@ -123,7 +124,8 @@ export default function ServicesAndHours({ openStatusById, openNowCount }: Servi
         <EmptyState
           statusTag="SERVICES // 0_MATCH"
           title="Nothing matches"
-          description="Try another word or clear the filter."
+          description="Try another word or clear the filters."
+          icon={<Clock size={28} strokeWidth={2.3} aria-hidden="true" className="text-nb-ink" />}
           action={<NbButton onClick={resetSearchAndFilter}>Clear filters</NbButton>}
         />
       )}

@@ -153,7 +153,7 @@ export default function CourseCatalog() {
         description="Every undergraduate CIS and ECE course, plus the core courses from the rest of CECS — with free tutoring and study groups where they exist."
       />
 
-      {/* 7. Controls: department chips, level chips + free-tutoring toggle, then search */}
+      {/* 7. Controls: department chips, level chips, then the free-tutoring toggle + search */}
       <div className="flex flex-col gap-3 mb-4">
         <FilterChips
           label="Filter by department"
@@ -161,8 +161,8 @@ export default function CourseCatalog() {
           selectedKey={departmentFilter}
           onSelect={setDepartmentFilter}
         />
+        <FilterChips label="Filter by level" options={levelOptions} selectedKey={levelFilter} onSelect={setLevelFilter} />
         <div className="flex flex-wrap items-center gap-2.5">
-          <FilterChips label="Filter by level" options={levelOptions} selectedKey={levelFilter} onSelect={setLevelFilter} />
           <FilterToggleChip
             label="Free tutoring"
             count={tutoringCourseCount}
@@ -170,13 +170,13 @@ export default function CourseCatalog() {
             isOn={isTutoringOnly}
             onToggle={setIsTutoringOnly}
           />
+          <HubSearch
+            label="Search courses"
+            placeholder="Code (CIS 350), title, or topic…"
+            value={searchText}
+            onChange={setSearchText}
+          />
         </div>
-        <HubSearch
-          label="Search courses"
-          placeholder="Code (CIS 350), title, or topic…"
-          value={searchText}
-          onChange={setSearchText}
-        />
       </div>
 
       <HubResultCount shownCount={visibleCourses.length} totalCount={COURSES.length} noun="courses" />
