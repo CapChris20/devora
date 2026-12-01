@@ -14,8 +14,8 @@ import SignInPageLayout from "@/ui/auth/layout/SignInPageLayout";
 export default function OnboardingPage() {
   return (
     // vocab: wide = give the multi-step form more horizontal room
-    // Manipulate here: drop wide if the form should sit in the narrower auth column
-    <SignInPageLayout wide>
+    // vocab: bare = OnboardingForm draws its own poster card (onboarding-poster.css)
+    <SignInPageLayout wide bare>
       <OnboardingForm />
     </SignInPageLayout>
   );

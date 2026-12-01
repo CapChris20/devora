@@ -14,6 +14,8 @@ import { LayoutGrid } from "lucide-react";
 
 import { auth, getUserProfile, type UserProfile } from "@/backend/firebase";
 import SignInPageLayout from "@/ui/auth/layout/SignInPageLayout";
+import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import "./onboarding-poster.css";
 
 // ===== NAMED CONSTANTS =====
 
@@ -21,7 +23,9 @@ const LOGIN_PATH = "/auth/login";
 const ONBOARDING_PATH = "/onboarding";
 const DISCOVERY_PATH = "/find-students";
 const WELCOME_NAME_FALLBACK = "there";
-const WELCOME_HEADING_PREFIX = "Welcome, ";
+// Manipulate here: greeting word, and the sticker on the card's top edge
+const WELCOME_HEADING_WORD = "Welcome,";
+const WELCOME_STICKER_TEXT = "You're in";
 const WELCOME_BODY =
   "Your profile is live. Head to the Discovery Grid to find friends, colleagues, and people in your career niche across CECS.";
 const DISCOVERY_BUTTON_LABEL = "Go find your people";
@@ -93,63 +97,44 @@ export default function WelcomeScreen() {
 
   if (isLoading) {
     return (
-      <SignInPageLayout>
-        <div className="flex flex-col items-center gap-4 py-8 text-center">
-          <span className="sign-in-spinner" />
+      <SignInPageLayout bare>
+        <div className={`ob-stage ${NB_FONT_CLASS_NAME}`}>
+          <div className="ob-card ob-loading">
+            <span className="sign-in-spinner" />
+          </div>
         </div>
       </SignInPageLayout>
     );
   }
 
   return (
-    <SignInPageLayout>
-      <div className="flex flex-col items-center gap-6 text-center py-4">
-        <h1 className="welcome-heading">
-          {`${WELCOME_HEADING_PREFIX}${welcomeName}!`}
-        </h1>
-        <p className="welcome-body">{WELCOME_BODY}</p>
-        <Link
-          href={DISCOVERY_PATH}
-          className="btn-primary welcome-cta"
-        >
-          <LayoutGrid size={20} />
-          <span>{DISCOVERY_BUTTON_LABEL}</span>
-        </Link>
+    <SignInPageLayout bare>
+      {/* Poster card in the same style as login and onboarding (onboarding-poster.css) */}
+      <div className={`ob-stage ${NB_FONT_CLASS_NAME}`}>
+        <div className="ob-backer" aria-hidden="true" />
+        <div className="ob-card ob-welcome">
+          <span className="ob-sticker">{WELCOME_STICKER_TEXT}</span>
+
+          {/* 1. Party badge */}
+          <span className="ob-welcome-burst" aria-hidden="true">🎉</span>
+
+          {/* 2. "Welcome, Chris!" with the name on a gradient band */}
+          <h1 className="ob-headline">
+            <span className="ob-word">{WELCOME_HEADING_WORD}</span>{" "}
+            <span className="ob-band-word">
+              <span className="ob-band" aria-hidden="true" />
+              <span className="ob-word">{`${welcomeName}!`}</span>
+            </span>
+          </h1>
+
+          {/* 3. What to do next */}
+          <p className="ob-welcome-body">{WELCOME_BODY}</p>
+          <Link href={DISCOVERY_PATH} className="ob-btn ob-btn-primary">
+            <LayoutGrid size={20} strokeWidth={2.6} />
+            <span>{DISCOVERY_BUTTON_LABEL}</span>
+          </Link>
+        </div>
       </div>
-
-      <style jsx>{`
-        .welcome-heading {
-          font-family: var(--font-display), "Arial Black", sans-serif;
-          font-weight: 800;
-          font-size: clamp(28px, 4vw, 42px);
-          line-height: 1.1;
-          text-transform: uppercase;
-          background: var(--grad, linear-gradient(120deg, #ff9a3d 0%, #ff5ca8 52%, #ff2bd6 100%));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          margin: 0;
-        }
-
-        .welcome-body {
-          font-size: 16.5px;
-          line-height: 1.55;
-          color: var(--text-body, #e8dde2);
-          max-width: 44ch;
-          margin: 0;
-        }
-
-        :global(.welcome-cta) {
-          min-height: 54px;
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          padding-inline: 32px;
-          border-radius: 9999px;
-          font-size: 16px;
-          font-weight: 700;
-          margin-top: 8px;
-        }
-      `}</style>
     </SignInPageLayout>
   );
 }
