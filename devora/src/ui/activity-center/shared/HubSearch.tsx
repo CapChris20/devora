@@ -49,7 +49,8 @@ export default function HubSearch({
   maxLength = DEFAULT_MAX_SEARCH_LENGTH,
 }: HubSearchProps) {
   return (
-    <label className="flex items-center gap-2 flex-1 basis-[260px] max-w-[420px] min-h-[44px] px-4 rounded-full border-2 border-nb-ink bg-nb-white text-nb-muted shadow-nb-sm focus-within:border-nb-orange">
+    // min-w (not flex-basis) so the field keeps its pill shape in row and column layouts alike
+    <label className="flex items-center gap-2 flex-1 min-w-[min(100%,260px)] max-w-[420px] min-h-[44px] px-4 rounded-full border-2 border-nb-ink bg-nb-white text-nb-muted shadow-nb-sm focus-within:border-nb-orange">
       <Search size={16} aria-hidden="true" className="flex-shrink-0" />
       <span className="sr-only">{label}</span>
       <input
