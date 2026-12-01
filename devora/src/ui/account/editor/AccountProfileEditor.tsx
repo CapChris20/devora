@@ -159,10 +159,15 @@ function useCloseEditorOnEscape(onCancel: () => void, isSaving: boolean): void {
       }
     };
 
+    // html scrolls the page (globals.css gives html its own overflow), so lock it as well as body
+    const pageRoot = document.documentElement;
+    const previousRootOverflow = pageRoot.style.overflow;
     const previousOverflow = document.body.style.overflow;
+    pageRoot.style.overflow = HIDDEN_PAGE_OVERFLOW;
     document.body.style.overflow = HIDDEN_PAGE_OVERFLOW;
     window.addEventListener("keydown", closeEditorOnEscape);
     return () => {
+      pageRoot.style.overflow = previousRootOverflow;
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeEditorOnEscape);
     };
