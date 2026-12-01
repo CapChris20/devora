@@ -354,6 +354,14 @@ export default function BestUseCases() {
           transition: transform 0.25s var(--spring);
         }
 
+        /* Dark mode: the card face goes dark with light text, like the paper fields (globals.css) */
+        :global(html[data-theme="dark"]) .primary-card-face {
+          --paper: var(--surface);
+          --paper-2: var(--surface-2);
+          --ink: var(--text);
+          --ink-body: var(--text-body);
+        }
+
         /* Hover: primary card lifts, second card behind extends */
         .use-case-card-wrapper:hover .primary-card-face {
           transform: translate(-3px, -3px);

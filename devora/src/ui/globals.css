@@ -9517,6 +9517,17 @@ html[data-theme="light"] .discovery-peek-backdrop {
   box-shadow: 7px 7px 0 0 #ff9a3d;
 }
 
+/* Dark mode: paper fields and paper cards take the dark surface and light text,
+   so the homepage follows the theme. Light mode keeps paper (light token block below). */
+html[data-theme="dark"] .scene-paper,
+html[data-theme="dark"] .poster {
+  --paper: var(--surface);
+  --paper-2: var(--surface-2);
+  --ink: var(--text);
+  --ink-body: var(--text-body);
+  --ink-muted: var(--text-muted);
+}
+
 /* ==========================================================================
    DISCOVERY GRID REDESIGN SPEC (DISCOVERY_GRID.md)
    ========================================================================== */
