@@ -360,6 +360,7 @@ export default function BestUseCases() {
           --paper-2: var(--surface-2);
           --ink: var(--text);
           --ink-body: var(--text-body);
+          --ink-muted: var(--text-muted);
         }
 
         /* Hover: primary card lifts, second card behind extends */
