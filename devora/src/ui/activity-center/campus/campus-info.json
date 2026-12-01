@@ -1,0 +1,1233 @@
+{
+ "collectedOn": "2026-12-01",
+ "services": [
+  {
+   "name": "Engineering Learning Center (ELC)",
+   "category": "tutoring",
+   "location": "Heinz Prechter Engineering Complex (HPEC) 1170",
+   "hours": [
+    {
+     "days": "Mon–Fri",
+     "open": "08:00",
+     "close": "21:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours)",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Drop-in Tutoring — CIS (CIS 150, 200, 275, 310, 350, 3501)",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Mon",
+     "open": "15:30",
+     "close": "18:30"
+    },
+    {
+     "days": "Tue",
+     "open": "14:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Wed",
+     "open": "11:00",
+     "close": "14:00"
+    },
+    {
+     "days": "Thu",
+     "open": "14:00",
+     "close": "18:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Drop-in Tutoring — ECE (ENGR 100; ECE 210, 270, 273, 305, 311, 3171, 3731; Arduino and Fusion 360)",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "09:30",
+     "close": "11:30"
+    },
+    {
+     "days": "Mon",
+     "open": "14:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Tue",
+     "open": "12:00",
+     "close": "15:00"
+    },
+    {
+     "days": "Wed",
+     "open": "09:30",
+     "close": "18:00"
+    },
+    {
+     "days": "Thu",
+     "open": "12:30",
+     "close": "15:00"
+    },
+    {
+     "days": "Fri",
+     "open": "14:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Drop-in Tutoring — ME & Bioengineering (ENGR 126, 200, 216, 250; ME 230, 260, 265, 305, 320, 325, 345, 364)",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "16:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Tue",
+     "open": "11:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Wed",
+     "open": "16:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Thu",
+     "open": "15:00",
+     "close": "18:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Drop-in Tutoring — IMSE (ENGR 100, 126, 216, 250, 360; HCED 220; ECE 210; ME 260)",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Tue",
+     "open": "16:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Wed",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Thu",
+     "open": "16:00",
+     "close": "18:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Drop-in Tutoring — IMSE 317 / BENG statistics",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Mon",
+     "open": "14:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Tue",
+     "open": "11:00",
+     "close": "14:00"
+    },
+    {
+     "days": "Tue",
+     "open": "16:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Wed",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Wed",
+     "open": "14:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Thu",
+     "open": "15:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Fri",
+     "open": "14:00",
+     "close": "16:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "ELC Peer Mentors (new CECS students; ENGR 095, ENGR 100, ENGR 126, CIS 150)",
+   "category": "tutoring",
+   "location": "HPEC 1170",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "09:30",
+     "close": "11:30"
+    },
+    {
+     "days": "Mon",
+     "open": "16:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Tue",
+     "open": "10:30",
+     "close": "14:00"
+    },
+    {
+     "days": "Wed",
+     "open": "09:30",
+     "close": "13:30"
+    },
+    {
+     "days": "Thu",
+     "open": "10:30",
+     "close": "14:30"
+    },
+    {
+     "days": "Fri",
+     "open": "11:00",
+     "close": "13:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "CECS-ELC-Info@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/engineering-learning-center"
+  },
+  {
+   "name": "Math Learning Center",
+   "category": "tutoring",
+   "location": "College of Arts, Sciences, and Letters Building (CB) 2076",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "10:00",
+     "close": "17:00"
+    },
+    {
+     "days": "Fri",
+     "open": "10:00",
+     "close": "14:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": null,
+   "url": "https://umdearborn.edu/academic-success/math-learning-center"
+  },
+  {
+   "name": "Writing Center",
+   "category": "tutoring",
+   "location": "CASL Building (CB) 3035",
+   "hours": null,
+   "term": "Winter 2027",
+   "contact": null,
+   "url": "https://umdearborn.edu/academic-success/writing-center/hours-and-location"
+  },
+  {
+   "name": "Science Learning Center",
+   "category": "tutoring",
+   "location": "Natural Sciences Building South (NSBS) 1143",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "09:00",
+     "close": "17:30"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "313-593-5512; slc.scheduling@umich.edu",
+   "url": "https://umdearborn.edu/slc"
+  },
+  {
+   "name": "Office of Academic Success (tutoring, Supplemental Instruction, learning centers)",
+   "category": "other",
+   "location": "Daniel Little Building (room not listed)",
+   "hours": null,
+   "term": "Winter 2027",
+   "contact": "313-583-6645; academicsuccess@umich.edu",
+   "url": "https://umdearborn.edu/academic-success"
+  },
+  {
+   "name": "Student One-Stop (registration, financial aid, student accounts, registrar)",
+   "category": "other",
+   "location": "James C. Renick University Center (RUC) 1145",
+   "hours": [
+    {
+     "days": "Mon–Wed",
+     "open": "08:00",
+     "close": "17:00"
+    },
+    {
+     "days": "Thu",
+     "open": "08:00",
+     "close": "19:00"
+    },
+    {
+     "days": "Fri",
+     "open": "08:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (current posted walk-in hours)",
+   "contact": "313-593-5300; umd-one-stop@umich.edu",
+   "url": "https://umdearborn.edu/one-stop"
+  },
+  {
+   "name": "Mardigian Library",
+   "category": "library",
+   "location": "Mardigian Library (ML)",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "09:00",
+     "close": "22:00"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Sun",
+     "open": "12:00",
+     "close": "22:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": null,
+   "url": "https://library.umd.umich.edu/hours/"
+  },
+  {
+   "name": "ITS Open Computer Labs (Mardigian Library 1st and 2nd floor)",
+   "category": "labs",
+   "location": "Mardigian Library, 1st and 2nd floors",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "09:00",
+     "close": "22:00"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Sun",
+     "open": "12:00",
+     "close": "22:00"
+    }
+   ],
+   "term": "Winter 2027",
+   "contact": "313-593-4357; umd-servicedesk@umich.edu",
+   "url": "https://umdearborn.teamdynamix.com/TDClient/2019/Portal/KB/Article/43001/Computer-Lab-locations"
+  },
+  {
+   "name": "COB & CEHHS Computer Lab",
+   "category": "labs",
+   "location": "Fairlane Center South (FCS) 190",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "09:00",
+     "close": "21:00"
+    },
+    {
+     "days": "Fri",
+     "open": "10:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Winter 2027",
+   "contact": "313-593-4357; umd-servicedesk@umich.edu",
+   "url": "https://umdearborn.teamdynamix.com/TDClient/2019/Portal/KB/Article/43001/Computer-Lab-locations"
+  },
+  {
+   "name": "ECE Computer Laboratory (open lab for EE/CE students)",
+   "category": "labs",
+   "location": "Engineering Lab Building (ELB) 2034",
+   "hours": [
+    {
+     "days": "Mon–Fri",
+     "open": "08:00",
+     "close": "20:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours)",
+   "contact": null,
+   "url": "https://umdearborn.edu/cecs/departments/electrical-and-computer-engineering/laboratories"
+  },
+  {
+   "name": "Bruce Elenbogen Computer Projects Lab (CIS)",
+   "category": "labs",
+   "location": "Computer and Information Science Building (CIS) 139",
+   "hours": [
+    {
+     "days": "Mon–Fri",
+     "open": "10:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours)",
+   "contact": null,
+   "url": "https://umdearborn.edu/cecs/departments/computer-and-information-science/laboratories"
+  },
+  {
+   "name": "UPrint Student Printing ($25 credit per term; $0.05 B&W, $0.30 color; add funds at the Mardigian Library circulation desk)",
+   "category": "printing",
+   "location": "Release stations in campus labs (Mardigian Library, HPEC 1170, FCS 190, SSB 1430 and others)",
+   "hours": null,
+   "term": "Winter 2027",
+   "contact": "313-593-4357; umd-servicedesk@umich.edu",
+   "url": "https://umdearborn.edu/information-technology-services/printing"
+  },
+  {
+   "name": "ITS Service Desk",
+   "category": "it",
+   "location": "Mardigian Library (ML) 1215; Fairlane Center South (FCS) 186a",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "08:00",
+     "close": "20:00"
+    },
+    {
+     "days": "Fri",
+     "open": "08:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (regular hours; breaks/holidays Mon–Fri 08:00–17:00)",
+   "contact": "313-593-4357; umd-servicedesk@umich.edu",
+   "url": "https://umdearborn.edu/its"
+  },
+  {
+   "name": "McKinley Cafe",
+   "category": "dining",
+   "location": "James C. Renick University Center (RUC)",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "08:00",
+     "close": "18:00"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "14:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "313-593-0936",
+   "url": "https://umdearborn.edu/campus-life/university-unions-events/campus-dining"
+  },
+  {
+   "name": "Mug Life Cafe",
+   "category": "dining",
+   "location": "Mardigian Library (ML), 1st floor",
+   "hours": [
+    {
+     "days": "Sun",
+     "open": "12:00",
+     "close": "19:00"
+    },
+    {
+     "days": "Mon–Thu",
+     "open": "11:00",
+     "close": "19:00"
+    }
+   ],
+   "term": "Fall 2026",
+   "contact": "313-593-0936",
+   "url": "https://umdearborn.edu/campus-life/university-unions-events/campus-dining"
+  },
+  {
+   "name": "Counseling and Psychological Services (CAPS)",
+   "category": "health",
+   "location": "James C. Renick University Center (RUC) 2157",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "08:00",
+     "close": "17:00"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours; after-hours crisis line: call 313-593-5430 and press 2)",
+   "contact": "313-593-5430; umdearborncaps@umich.edu",
+   "url": "https://umdearborn.edu/students/counseling-and-psychological-services-caps"
+  },
+  {
+   "name": "Wellness Center (fitness, inside the Fieldhouse)",
+   "category": "health",
+   "location": "Fieldhouse (FH/WC)",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "06:30",
+     "close": "22:00"
+    },
+    {
+     "days": "Tue",
+     "open": "05:30",
+     "close": "22:00"
+    },
+    {
+     "days": "Wed–Thu",
+     "open": "06:30",
+     "close": "22:00"
+    },
+    {
+     "days": "Fri",
+     "open": "07:00",
+     "close": "22:00"
+    }
+   ],
+   "term": "Fall 2026 (Fieldhouse building hours)",
+   "contact": null,
+   "url": "https://umdearborn.edu/facilities-operations/campus-access/standard-building-hours/building-hours"
+  },
+  {
+   "name": "Career Services",
+   "category": "career",
+   "location": "James C. Renick University Center (RUC) 1183",
+   "hours": [
+    {
+     "days": "Mon–Thu",
+     "open": "09:00",
+     "close": "17:00"
+    },
+    {
+     "days": "Fri",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (Friday appointment recommended; drop-ins Tue 14:00–15:00 RUC 1183, Wed 14:30–15:30 virtual, Thu 11:00–12:00 RUC 1183)",
+   "contact": "313-593-5020; dearborncareerservices@umich.edu",
+   "url": "https://umdearborn.edu/office-career-services"
+  },
+  {
+   "name": "CECS Career Success Hub — Peer Career Support",
+   "category": "career",
+   "location": "Engineering Learning Center, HPEC 1170 (or online)",
+   "hours": [
+    {
+     "days": "Tue",
+     "open": "10:00",
+     "close": "14:00"
+    },
+    {
+     "days": "Wed",
+     "open": "10:00",
+     "close": "13:00"
+    },
+    {
+     "days": "Thu",
+     "open": "10:00",
+     "close": "16:00"
+    }
+   ],
+   "term": "Fall 2026 (virtual career coaching drop-in Tue 15:00–16:00)",
+   "contact": "CECS-Careers@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/career-success-hub/career-resources"
+  },
+  {
+   "name": "CECS Office of Advising and Academic Success",
+   "category": "advising",
+   "location": "Engineering Lab Building (ELB) 1084",
+   "hours": [
+    {
+     "days": "Mon–Fri",
+     "open": "08:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours)",
+   "contact": "313-593-5510; umd-cecs-undergrad@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/advising"
+  },
+  {
+   "name": "CECS Peer Advising (drop-in)",
+   "category": "advising",
+   "location": "Engineering Lab Building (ELB) 1084",
+   "hours": [
+    {
+     "days": "Mon",
+     "open": "14:00",
+     "close": "15:30"
+    },
+    {
+     "days": "Tue",
+     "open": "11:00",
+     "close": "13:30"
+    },
+    {
+     "days": "Wed",
+     "open": "08:30",
+     "close": "15:30"
+    },
+    {
+     "days": "Fri",
+     "open": "14:00",
+     "close": "17:00"
+    }
+   ],
+   "term": "Not term-specific (current posted hours)",
+   "contact": "313-593-5510; CECS-Peer-Advisors@umich.edu",
+   "url": "https://umdearborn.edu/cecs/undergraduate-programs/advising"
+  },
+  {
+   "name": "START Advising (first-year and new-student advising, incl. CECS students who haven't finished MATH 105)",
+   "category": "advising",
+   "location": "James C. Renick University Center (RUC) 1183",
+   "hours": null,
+   "term": "Winter 2027",
+   "contact": "313-593-5576; umd-start@umich.edu",
+   "url": "https://umdearborn.edu/academic-advising/student-advising-and-resource-team"
+  }
+ ],
+ "buildings": [
+  {
+   "code": "ELB",
+   "name": "Tony England Engineering Lab Building",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "ECE Circuits Laboratory (1027 ELB, Mon–Fri 7am–8pm)",
+    "Student Organization Office Suite (1051 ELB)",
+    "CECS Office of Advising and Academic Success and Peer Advising (1084 ELB)",
+    "Acoustics & Vibration Lab (ELB 1071/1069)",
+    "Creative Computing and Mobile Technologies Lab (2026 ELB)",
+    "ECE Computer Laboratory, open lab for EE/CE students (2034 ELB, Mon–Fri 8am–8pm)",
+    "Game and Multimedia Environments (GAME) Lab (2046 ELB, MCard access by request)",
+    "Control Systems Laboratory (2072 ELB)",
+    "Information Systems, Security, and Forensics Lab (2381 ELB)",
+    "Advanced Energy Storage and Application Lab (2385 ELB)",
+    "Overflow Circuits Laboratory (3026 ELB)",
+    "Microprocessor / Digital Systems / DSP Lab and FPGA Lab (3034 ELB)",
+    "Robotics Engineering Lab and Robotic Motion Intelligence Lab (3038 ELB)",
+    "Digital Forensics and Embedded Systems Lab (3080 ELB)",
+    "Teaching labs and collaborative project spaces (about 108,000 sq ft)"
+   ],
+   "url": "https://umdearborn.edu/cecs/departments/electrical-and-computer-engineering/laboratories"
+  },
+  {
+   "code": "CIS",
+   "name": "Computer and Information Science Building",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Bruce Elenbogen Computer Projects Lab (CIS 139, Mon–Fri 10am–5pm)",
+    "Classrooms",
+    "CIS research labs"
+   ],
+   "url": "https://umdearborn.edu/cecs/departments/computer-and-information-science/laboratories"
+  },
+  {
+   "code": "HPEC",
+   "name": "Heinz Prechter Engineering Complex",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Engineering Learning Center — tutoring and study space (1170 HPEC)",
+    "CECS computer labs: 1180 HPEC (CAD / open lab), 1190 HPEC (CECS teaching lab)",
+    "CECS Dean's Office (2180 Engineering Complex)",
+    "Advanced laboratories, collaborative workspaces and classrooms"
+   ],
+   "url": "https://umdearborn.edu/cecs/life-cecs/laboratories-facilities"
+  },
+  {
+   "code": "IAVS",
+   "name": "Institute for Advanced Vehicle Systems",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "ECE Electromagnetic Compatibility (EMC) Lab and Electric Materials Lab (1035 IAVS)",
+    "IAVS Student Project Center high-bay (SAE Formula Combustion, SAE Formula Electric, Intelligent Systems Robotics Club; senior design benches and lockers)",
+    "Specialized research labs, faculty offices, conference rooms",
+    "Borg Warner Auditorium"
+   ],
+   "url": "https://umdearborn.edu/cecs/departments/electrical-and-computer-engineering/laboratories"
+  },
+  {
+   "code": "MSEL",
+   "name": "Manufacturing Systems Engineering Lab",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Student maker space (3D printing and rapid prototyping, welding room, woodworking room)",
+    "Professional machine shop",
+    "Professional electronics shop",
+    "Training and classroom area for up to 24 students"
+   ],
+   "url": "https://umdearborn.edu/cecs/departments/electrical-and-computer-engineering/laboratories"
+  },
+  {
+   "code": "ML",
+   "name": "Mardigian Library",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Four floors of study space: collaborative study on 2nd floor, silent study on 4th floor",
+    "ITS open computer labs (1st and 2nd floors)",
+    "ITS Service Desk (ML 1215)",
+    "Mug Life Cafe (1st floor)",
+    "Subject librarians and research help"
+   ],
+   "url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/external-relations/self-guided-tour.pdf"
+  },
+  {
+   "code": "RUC",
+   "name": "James C. Renick University Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Information Desk and MCard / Photo ID (1009 RUC)",
+    "McKinley Cafe",
+    "Barnes & Noble Bookstore",
+    "University of Michigan Credit Union and ATM",
+    "One-Stop: Financial Aid, Student Accounts, Admissions, Registrar (1145 RUC)",
+    "START Advising and Career Services (1183 RUC)",
+    "TRIO Programs (1130 RUC)",
+    "Office of International Affairs (2106 RUC)",
+    "Office of Student Life (2136 RUC)",
+    "Counseling and Psychological Services (2157 RUC)",
+    "Disability & Accessibility Services (2170 RUC)",
+    "Campus shuttle stop to Fairlane Center"
+   ],
+   "url": "https://umdearborn.edu/university-unions-events/university-unions-shops-services"
+  },
+  {
+   "code": "CB",
+   "name": "College of Arts, Sciences, and Letters Building",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Math Learning Center (CB 2076)",
+    "Writing Center (CB 3035)",
+    "Math PC Lab (CB 2046) and Math Mac Lab (CB 2048)",
+    "Open computer labs (CB 1001, 1008, 3001, 4001)",
+    "Communications Lab (CB 3034)",
+    "CASL Honors Student Lounge (CB 3017)",
+    "Lecture halls and general-education classrooms (math, psychology, art history)"
+   ],
+   "url": "https://umdearborn.teamdynamix.com/TDClient/2019/Portal/KB/Article/43001/Computer-Lab-locations"
+  },
+  {
+   "code": "DLB",
+   "name": "Daniel Little Building (formerly Administration Building)",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Office of Academic Success (room not listed)",
+    "College of Education, Health, and Human Services: advising (1190 DLB), Curriculum Knowledge Center (1170 DLB), Dean's Office (1130 DLB)"
+   ],
+   "url": "https://umdearborn.edu/cehhs/about/campus-facilities-and-technology"
+  },
+  {
+   "code": "NSB",
+   "name": "Natural Sciences Building",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Most science classes and labs (biology, chemistry, geology floors)",
+    "Study areas on each floor",
+    "Student-run greenhouse"
+   ],
+   "url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/external-relations/self-guided-tour.pdf"
+  },
+  {
+   "code": "NSBS",
+   "name": "Natural Sciences Building South",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Science Learning Center (1143 NSBS)",
+    "Natural Science computer lab (NSBS 1146)"
+   ],
+   "url": "https://umdearborn.edu/slc"
+  },
+  {
+   "code": "SLRC",
+   "name": "Science Learning and Research Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Biology laboratories (2029 SLRC)",
+    "Microbiology/Biochemistry prep room (2024 SLRC)"
+   ],
+   "url": "https://umdearborn.edu/casl/536801/"
+  },
+  {
+   "code": "SFC",
+   "name": "Science Faculty Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": null,
+   "url": "https://umdearborn.edu/campus-map"
+  },
+  {
+   "code": "SSB",
+   "name": "Social Sciences Building",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Economics, Geography, History and Political Science classrooms and offices",
+    "Elliot Lecture Halls (largest lecture halls on campus)",
+    "Center for Labor & Community Studies (moved here in 2025)",
+    "Open labs SSB 1430 and SSB 2220",
+    "Note: listed as closed on the Fall 2026 building-hours page"
+   ],
+   "url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/external-relations/self-guided-tour.pdf"
+  },
+  {
+   "code": "PEC",
+   "name": "Professional Education Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": null,
+   "url": "https://umdearborn.edu/campus-map"
+  },
+  {
+   "code": "EIC",
+   "name": "Environmental Interpretive Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Classes and research space",
+    "Wildlife Observation Room",
+    "Access to the 300-acre Environmental Study Area"
+   ],
+   "url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/external-relations/self-guided-tour.pdf"
+  },
+  {
+   "code": "FH/WC",
+   "name": "Fieldhouse / Wellness Center",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Wellness Center fitness facility (free for current students)",
+    "Locker rooms",
+    "Two racquetball courts",
+    "Dance/fitness studio",
+    "Ice rink open skate times"
+   ],
+   "url": "https://umdearborn.edu/campus-life/health-wellness"
+  },
+  {
+   "code": "CSS",
+   "name": "Campus Support Services",
+   "address": "4901 Evergreen Road, Dearborn, MI 48128",
+   "whatsInside": [
+    "Campus Safety (24/7)",
+    "Lost and Found",
+    "Motorist assistance (jump starts, unlocks)"
+   ],
+   "url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/external-relations/self-guided-tour.pdf"
+  },
+  {
+   "code": "FCS",
+   "name": "Fairlane Center South",
+   "address": "19000 Hubbard Drive, Dearborn, MI 48126",
+   "whatsInside": [
+    "College of Business offices and Undergraduate Student Services (168 FCS)",
+    "ITS Service Desk walk-in (FCS 186a)",
+    "Computer labs (190 FCS, 194 FCS)",
+    "Note: open only until Spring 2027; College of Business moving to main campus in 2027"
+   ],
+   "url": "https://umdearborn.edu/campus-life/university-unions-events/plan-your-meeting-or-event/room-reservations"
+  }
+ ],
+ "calendar": [
+  {
+   "term": "Fall 2026",
+   "event": "Classes end",
+   "date": "2026-12-07",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Last day to withdraw from all courses (pay 100% of tuition and fees; W grade)",
+   "date": "2026-12-07",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Study days",
+   "date": "2026-12-08",
+   "endDate": "2026-12-09",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Final examinations (part 1)",
+   "date": "2026-12-10",
+   "endDate": "2026-12-11",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Study days (weekend)",
+   "date": "2026-12-12",
+   "endDate": "2026-12-13",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Final examinations (part 2)",
+   "date": "2026-12-14",
+   "endDate": "2026-12-16",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Fall term ends",
+   "date": "2026-12-16",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Fall 2026",
+   "event": "Commencement",
+   "date": "2026-12-19",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Regular registration opens (first group: doctoral, VA, disabilities, grads 23+ credits)",
+   "date": "2026-10-29",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: seniors 105+ credits and priority registration",
+   "date": "2026-11-02",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: seniors in COE/COS and 95+ credits",
+   "date": "2026-11-03",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: seniors 85+ credits",
+   "date": "2026-11-04",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: juniors 70+ credits",
+   "date": "2026-11-05",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: juniors 55+ credits",
+   "date": "2026-11-06",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: sophomores 40+ credits",
+   "date": "2026-11-09",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: sophomores 25+ credits",
+   "date": "2026-11-10",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: freshmen 18+ credits",
+   "date": "2026-11-11",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: freshmen 0–17 credits",
+   "date": "2026-11-12",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration opens: non-degree students",
+   "date": "2026-11-13",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Classes begin",
+   "date": "2027-01-06",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Some courses begin requiring instructor permission to add (\"Instr Approved Add Required\")",
+   "date": "2027-01-13",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Martin Luther King Jr. Day (no classes)",
+   "date": "2027-01-18",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Registration ends; last day to add; last day to drop with no penalty; last day to withdraw from all courses with no penalty",
+   "date": "2027-01-20",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Last day to withdraw from ALL courses paying 50% of tuition (W grade)",
+   "date": "2027-02-17",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Spring recess (no classes)",
+   "date": "2027-03-06",
+   "endDate": "2027-03-14",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Classes resume",
+   "date": "2027-03-15",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Last day to selectively drop individual courses (W grade, no tuition reduction)",
+   "date": "2027-03-17",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Classes end",
+   "date": "2027-04-20",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Last day to withdraw from all courses (pay 100% of tuition and fees; W grade)",
+   "date": "2027-04-20",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Study days",
+   "date": "2027-04-21",
+   "endDate": "2027-04-22",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Final examinations (day 1)",
+   "date": "2027-04-23",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Final examinations (days 2–5)",
+   "date": "2027-04-26",
+   "endDate": "2027-04-29",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Winter term ends",
+   "date": "2027-04-29",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Winter 2027",
+   "event": "Commencement",
+   "date": "2027-05-01",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Registration opens for Summer 2027 and Fall 2027 (first group; seniors 105+ on 2027-03-29, freshmen 0–17 on 2027-04-08)",
+   "date": "2027-03-25",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/how-register/registration-timetable"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Classes begin (Full term and Session I)",
+   "date": "2027-05-05",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to add / drop with no penalty (Session I)",
+   "date": "2027-05-11",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to add / drop with no penalty (Full term)",
+   "date": "2027-05-18",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Memorial Day (no classes)",
+   "date": "2027-05-31",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to selectively drop (Session I)",
+   "date": "2027-06-04",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Juneteenth (no classes)",
+   "date": "2027-06-18",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Summer recess for Full term",
+   "date": "2027-06-19",
+   "endDate": "2027-06-27",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Session I final examinations",
+   "date": "2027-06-23",
+   "endDate": "2027-06-25",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Classes begin (Session II)",
+   "date": "2027-06-28",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to add / drop with no penalty (Session II)",
+   "date": "2027-07-02",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Independence Day observed (no classes)",
+   "date": "2027-07-05",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to selectively drop (Full term)",
+   "date": "2027-07-15",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Last day to selectively drop (Session II)",
+   "date": "2027-07-28",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Final examinations (Full term and Session II)",
+   "date": "2027-08-16",
+   "endDate": "2027-08-20",
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  },
+  {
+   "term": "Summer 2027",
+   "event": "Full term and Session II end",
+   "date": "2027-08-20",
+   "endDate": null,
+   "url": "https://umdearborn.edu/one-stop/registration-and-degree-planning/academic-calendar-and-important-dates"
+  }
+ ]
+}

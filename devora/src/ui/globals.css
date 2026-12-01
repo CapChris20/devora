@@ -9517,6 +9517,28 @@ html[data-theme="light"] .discovery-peek-backdrop {
   box-shadow: 7px 7px 0 0 #ff9a3d;
 }
 
+/* Paper fields and paper cards follow the theme: dark surface + light text by default,
+   and the light token block below swaps these tokens back to white paper + ink.
+   .primary-card-face = the Best use cases card face (BestUseCases.tsx). */
+.scene-paper,
+.poster,
+.primary-card-face {
+  --paper: var(--surface);
+  --paper-2: var(--surface-2);
+  --ink: var(--text);
+  --ink-body: var(--text-body);
+  --ink-muted: var(--text-muted);
+}
+
+/* Hard shadow on the now-dark paper field is orange, like .scene-night .poster; light keeps ink. */
+.scene-paper {
+  --shadow: 7px 7px 0 0 var(--orange);
+}
+
+html[data-theme="light"] .scene-paper {
+  --shadow: 7px 7px 0 0 var(--ink);
+}
+
 /* ==========================================================================
    DISCOVERY GRID REDESIGN SPEC (DISCOVERY_GRID.md)
    ========================================================================== */

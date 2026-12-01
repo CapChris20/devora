@@ -1,0 +1,1820 @@
+[
+ {
+  "code": "CIS 112",
+  "title": "Computer Literacy/Info Mgmt",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This is a microcomputer literacy course with primary emphasis on the application tools of the word processor, spreadsheets, and database.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 125",
+  "title": "Survey of Computer Science",
+  "credits": 3,
+  "department": "CIS",
+  "description": "A survey of computer science topics, including history of computing, office productivity software, the internet, HTML, JavaScript, web design, algorithms, assemblers and compilers, gates and logic…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 150",
+  "title": "Computer Science I",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course provides a foundation for further studies in computer and information science and emphasizes a structured approach to problem solving and algorithm development.",
+  "prerequisites": "MATH 115* or MATH 113* or Math Placement with a score of 116; Coreq: CIS 150L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 1501",
+  "title": "CS I for Data Scientists",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course provides a foundation for further studies in computer and information science and emphasizes a structured approach to problem solving and algorithm development using a high-level…",
+  "prerequisites": "MATH 115* or MATH 113*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 200",
+  "title": "Computer Science II",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course presents techniques for the design, writing, testing, and debugging of medium-sized programs, and an introduction to data structures (stacks, queues, linked lists) using an…",
+  "prerequisites": "MATH 115 and (CIS 150 or CCM 150); Coreq: CIS 200L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 2001",
+  "title": "CS II for Data Scientists",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course presents techniques for the design, writing, testing, and debugging of medium-sized programs, and an introduction to data structures (stacks, queues, linked lists) using an…",
+  "prerequisites": "CIS 1501 and (MATH 115 or MATH 113)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 205",
+  "title": "Comp Programming for Engineers",
+  "credits": 3,
+  "department": "CIS",
+  "description": "Intermediate topics in computer programming: arrays, files, structured data types, pointers, functions.",
+  "prerequisites": "ENGR 100 or (MATH 105 or Math Placement with a score of 113)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 275",
+  "title": "Discrete Structures I",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course introduces students to various topics in discrete mathematics, such as set theory, mathematical logic, trees, and graph theory.",
+  "prerequisites": "(MATH 115 or Math Placement with a score of 116) and CIS 200*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 285",
+  "title": "Software Engineering Tools",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course will cover various CASE tools, such as UML modeling and code generation tools, configuration management tools, defect management tools, an integrated development environment for coding…",
+  "prerequisites": "CIS 200*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 290",
+  "title": "Topic in Programming Languages",
+  "credits": 2,
+  "department": "CIS",
+  "description": "One significant programming language is covered in depth.",
+  "prerequisites": "CIS 200",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 294",
+  "title": "Programming with Visual Basic",
+  "credits": 3,
+  "department": "CIS",
+  "description": "An introduction to create professional-looking applications using the graphical user interface of Windows.",
+  "prerequisites": "CIS 200 or IMSE 200",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 296",
+  "title": "Java Programming",
+  "credits": 3,
+  "department": "CIS",
+  "description": "Course covers Java Programming language, focusing on GUI development, distributed computing and network applications.",
+  "prerequisites": "CIS 200 or CIS 2001",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 297",
+  "title": "Intro to C Sharp",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course provides an introduction to the C# programming language and the .NET Framework for the development of Windows game applications.",
+  "prerequisites": "CIS 200 or CIS 2001",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 298",
+  "title": "Intro to Python",
+  "credits": 3,
+  "department": "CIS",
+  "description": "An introduction to the Python programming language and its various libraries, packages, and toolkits.",
+  "prerequisites": "CIS 200",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 299",
+  "title": "Internship",
+  "credits": 1,
+  "department": "CIS",
+  "description": "Student works with an industrial sponsor in the area of CIS.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 306",
+  "title": "Discrete Structures II",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course introduces students to further topics in discrete mathematics, including theory of computation, more complexity theory, coding theory, and game theory.",
+  "prerequisites": "CIS 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 310",
+  "title": "Computer Org and Assembly Lang",
+  "credits": 4,
+  "department": "CIS",
+  "description": "The architecture of computer systems and associated software.",
+  "prerequisites": "MATH 115 and CIS 200 and CIS 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 316",
+  "title": "Practical Aspects of Computer Security",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course provides a practical introduction to a broad range of security topics including legal, ethical and professional issues in information…",
+  "prerequisites": "CIS 200",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 3200",
+  "title": "Data Science II",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course provides an overview of what Big Data is and explores its characteristics.",
+  "prerequisites": "(CIS 2001 or CIS 200) and (ECE 3100 or STAT 305)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 350",
+  "title": "Data Struc and Algorithm Anlys",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course focuses on data design and algorithm design.",
+  "prerequisites": "MATH 115 and CIS 200 and CIS 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 3501",
+  "title": "Data Struc & Alg Anlys for SE",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course focuses on data design and algorithm design for software engineers.",
+  "prerequisites": "MATH 115 and CIS 200 and CIS 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 375",
+  "title": "Software Engineering I",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course presents an in-depth treatment of the following software engineering topics: software engineering paradigms, requirements, specification, functional design, object-oriented design,…",
+  "prerequisites": "((CIS 350 or CIS 3501 or IMSE 350) or (ECE 370 and MATH 276) or (ECE 370 and ECE 276)) and (COMP 270 or COMP 106 or COMP 220 or Composition Placement Score with a score of 40 or Composition Placement Score with a score of 107)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 376",
+  "title": "Software Engineering II",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course continues the formal development of the software engineering material begun in CIS 375.",
+  "prerequisites": "CIS 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 381",
+  "title": "Industrial Robots",
+  "credits": 4,
+  "department": "CIS",
+  "description": "The course introduces students in engineering and computer science to fundamentals of robotics technology, programming and their applications in industrial environment.",
+  "prerequisites": "MATH 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 387",
+  "title": "Introduction to Digital Forensics",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course takes a detailed, hands-on approach to study the procedures and techniques used to identify, extract, validate, document and preserve electronic evidence.",
+  "prerequisites": "(CIS 200 or ECE 270) and (CIS 310* or ECE 370* or ECE 372*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 390",
+  "title": "Topics in Computer Science",
+  "credits": "1-3",
+  "department": "CIS",
+  "description": "A course designed to offer selected topics in an area of computer science.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 370 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 391",
+  "title": "Topics in Computer Science II",
+  "credits": "1-3",
+  "department": "CIS",
+  "description": "A course designed to offer selected topics in an area of computer science.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 370 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 399",
+  "title": "Internship",
+  "credits": 1,
+  "department": "CIS",
+  "description": "Student works with industrial sponsor in the area of CIS.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 400",
+  "title": "Programming Languages",
+  "credits": 4,
+  "department": "CIS",
+  "description": "Systematic study of programming languages with regard to their implementation, structures, and use.",
+  "prerequisites": "(CIS 350 or IMSE 350 or CIS 3501) or (ECE 370 and MATH 276) or (ECE 370 and ECE 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 405",
+  "title": "Algorithm Analysis & Design",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course investigates how to design efficient algorithms.",
+  "prerequisites": "CIS 350",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 411",
+  "title": "Introduction to Natural Language Processing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course provides an introduction to the theory and practice of natural language processing (NLP), as well as the approaches that allow understanding, generating, and analyzing natural language.",
+  "prerequisites": "CIS 350 or CIS 3501",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 412",
+  "title": "Introduction to Quantum Computing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course provides an introduction to the theory and practice of quantum computing.",
+  "prerequisites": "((CIS 350 or CIS 3501 or IMSE 351) or (ECE 370 and (ECE 276 or MATH 276))) and (IMSE 317* or STAT 325*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 421",
+  "title": "Database Mgmt Systems",
+  "credits": 4,
+  "department": "CIS",
+  "description": "An introduction to database systems, concepts, and techniques.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 351 or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 422",
+  "title": "Massive Data Management",
+  "credits": 4,
+  "department": "CIS",
+  "description": "An introduction to database systems, concepts, and techniques for big data.",
+  "prerequisites": "(CIS 350 or CIS 3501 or IMSE 350) or (ECE 370 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 425",
+  "title": "Information Systems",
+  "credits": 4,
+  "department": "CIS",
+  "description": "This course provides in-depth coverage of advanced infrastructures for the development of next-generation information systems.",
+  "prerequisites": "CIS 375 and (CIS 421* or CIS 422*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 427",
+  "title": "Comp Networks and Dis Process",
+  "credits": 4,
+  "department": "CIS",
+  "description": "Study of the management aspects of computing networks and distributed systems.",
+  "prerequisites": "((CIS 350 or CIS 3501 or IMSE 351) or (ECE 370 and MATH 276) or (ECE 370 and ECE 276)) and IMSE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 435",
+  "title": "Web Technology",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course deals with the study of technologies used to design and implement multimedia web sites.",
+  "prerequisites": "CIS 375* or CIS 553*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 436",
+  "title": "Mobile App Des & Impl",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces students to the development of software applications for programmable mobile and wireless intelligent hand-held devices.",
+  "prerequisites": "CIS 375*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 437",
+  "title": "Advanced Networking",
+  "credits": 3,
+  "department": "CIS",
+  "description": "Topics include an overview of the internet, congestion control, quality of service, internet multicasting, multimedia networking, mobile and wireless networks, vehicular networks, overlay…",
+  "prerequisites": "CIS 427",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 439",
+  "title": "Text Mining and Information Retrieval",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course covers techniques for retrieving ranked relevant documents from a text repository based on user queries, using various techniques for extracting and representing latent knowledge from…",
+  "prerequisites": "(CIS 350 or CIS 3501 or IMSE 350) or (ECE 370 and (ECE 276 or MATH 276))",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 443",
+  "title": "GPU Computing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "In today's data-driven world, mastering GPU architecture and programming is essential to harness the full potential of high-performance computing and drive innovation across industries.",
+  "prerequisites": "CIS 450 or ECE 478 or IMSE 450",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 446",
+  "title": "Wireless and Mobile Computing Security",
+  "credits": 3,
+  "department": "CIS",
+  "description": "Wireless and Mobile Computing Security.",
+  "prerequisites": "CIS 200 or CIS 2001",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 447",
+  "title": "Intro Computr & Ntwrk Security",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course will provide a broad-spectrum introduction to the fundamental principles of computer and network security.",
+  "prerequisites": "CIS 450*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 449",
+  "title": "Intro to Software Security",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course provides a broad-spectrum introduction to the fundamental principles of software security, as well as the approaches that allow understanding common software practices, analyzing…",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 370 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 450",
+  "title": "Operating Systems",
+  "credits": 4,
+  "department": "CIS",
+  "description": "Introduction to computer operating systems.",
+  "prerequisites": "(CIS 310 and (CIS 350 or CIS 3501 or IMSE 350) and IMSE 317*) or (ECE 370 and (MATH 276 or ECE 276) and IMSE 317*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 451",
+  "title": "Computer Graphics and Visual Computing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces basic techniques for computer gaming, information visualization, multimedia, scientific and engineering visualization, web-based graphics, visual perception, and computer…",
+  "prerequisites": "(MATH 217 or MATH 227 or MATH 228) and ((CIS 350 or CIS 3501 or IMSE 350) or (ECE 370 and MATH 276) or (ECE 370 and ECE 276))",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 452",
+  "title": "Information Visualization with Parallel Computing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces basic techniques for visualization, quantitative analysis, intelligent visual understanding, virtualization, digital animation, computer and video games, and web multimedia.",
+  "prerequisites": "CIS 451 or CIS 487 or CIS 450",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 467",
+  "title": "Network and Mobile Forensics",
+  "credits": 4,
+  "department": "CIS",
+  "description": "Following an overview of essential principles of digital forensics, this course focuses on studying network and mobile forensics.",
+  "prerequisites": "CIS 427* or ECE 471*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 474",
+  "title": "Compiler Design",
+  "credits": 3,
+  "department": "CIS",
+  "description": "Principles of language compilation.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 476",
+  "title": "Soft Arch & Design Patterns",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course focuses on design patterns in object-oriented programming.",
+  "prerequisites": "CIS 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 479",
+  "title": "Intro to Artificial Intel",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces students to basic concepts and methods of artificial intelligence from a computer science perspective.",
+  "prerequisites": "(CIS 350 or CIS 3501 or IMSE 350 or (ECE 370 and MATH 276) or (ECE 370 and ECE 276)) and (IMSE 317 or STAT 325)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 481",
+  "title": "Computational Learning",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course covers basic computational aspects of learning to perform a task and improve with experience.",
+  "prerequisites": "CIS 306 and (MATH 217* or MATH 227*) and (IMSE 317* or BENG 364* or MATH 425* or STAT 325*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 482",
+  "title": "Trustworthy Artificial Intelligence",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces the broad and evolving notion of trustworthy artificial intelligence (AI).",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 270 and MATH 276) or (ECE 270 and ECE 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 483",
+  "title": "Deep Learning",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course is an introduction to deep learning, a branch of machine learning concerned with the development and application of modern deep neural networks.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 270 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4851",
+  "title": "Data Security and Privacy",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course covers basics of data security and privacy techniques, which can facilitate the use of data in a secure and privacy-sensitive way.",
+  "prerequisites": "CIS 200 or CIS 2001",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 487",
+  "title": "Computer Game Design & Implem",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course deals with the study of the technology, science and art in the creation of computer games.",
+  "prerequisites": "CIS 375*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 488",
+  "title": "Computer Game Design II",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course is a continuation of the material studied in CIS 487.",
+  "prerequisites": "CIS 487",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 489",
+  "title": "Edge Computing",
+  "credits": 3,
+  "department": "CIS",
+  "description": "This course introduces state-of-the-art edge computing technologies and their applications in data-intensive distributed systems like smart homes, Internet of Things, and connected vehicles.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 270 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 490",
+  "title": "Advanced Topics",
+  "credits": "1-3",
+  "department": "CIS",
+  "description": "This course is intended for seniors and graduate-level students in CIS.",
+  "prerequisites": "CIS 350 or CIS 3501 or IMSE 350 or (ECE 270 and ECE 276) or (ECE 370 and MATH 276)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 491",
+  "title": "Research Project I",
+  "credits": "1-4",
+  "department": "CIS",
+  "description": "Provides the advanced student with the opportunity to undertake a research project under the supervision of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 492",
+  "title": "Research Project II",
+  "credits": "1-4",
+  "department": "CIS",
+  "description": "This course is a second registration for a research project in CIS.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 493",
+  "title": "Independent Study I",
+  "credits": "1-4",
+  "department": "CIS",
+  "description": "Readings or analytical assignments in accordance with the needs and interests of those enrolled and agreed upon by the student and an instructor, which shall not duplicate a formal course offering.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 494",
+  "title": "Independent Study II",
+  "credits": "1-4",
+  "department": "CIS",
+  "description": "This course is a second registration for an independent study in CIS.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4951",
+  "title": "Design Seminar I",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Students participate in the design and implementation of a major software project.",
+  "prerequisites": "CIS 375 and CIS 427 and CIS 450",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4952",
+  "title": "Design Seminar II",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Students continue to participate in the design and implementation of a major software project.",
+  "prerequisites": "CIS 4951",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4961",
+  "title": "Design Seminar for SE I",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Software engineering students participate in the design and implementation of a major software project.",
+  "prerequisites": "CIS 376",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4962",
+  "title": "Design Seminar for SE II",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Software engineering students continue to participate in the design and implementation of a major software project.",
+  "prerequisites": "CIS 4961 and CIS 476*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4971",
+  "title": "Cap Sem for Data Sci I",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Data science students participate in the design and implementation of a major data science project.",
+  "prerequisites": "CIS 3200 and (STAT 325 or IMSE 317)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4972",
+  "title": "Cap Proj for Data Sci II",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Data science students continue to participate in the design and implementation of a major data science project.",
+  "prerequisites": "CIS 4971 and STAT 430*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4981",
+  "title": "Design Seminar for CIS-DS I",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Dual degree CIS and Data Science students participate in the design and implementation of a major software project involving data science.",
+  "prerequisites": "CIS 375 and CIS 3200 and (STAT 325 or IMSE 317) and CIS 427 and CIS 450",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 4982",
+  "title": "Design Seminar for CIS-DS II",
+  "credits": 2,
+  "department": "CIS",
+  "description": "Dual Degree CIS and Data Science students participate in the design and implementation of a major software project involving data science.",
+  "prerequisites": "CIS 4981 and STAT 430*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "CIS 499",
+  "title": "Internship",
+  "credits": 1,
+  "department": "CIS",
+  "description": "Student works with industrial sponsor in area of CIS.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/cis/"
+ },
+ {
+  "code": "ECE 210",
+  "title": "Circuits",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Fundamental laws, electrical elements and sources, energy and power.",
+  "prerequisites": "(MATH 116 or Math Placement with a score of 215) and PHYS 151*; Coreq: ECE 210L, ECE 210R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 210R",
+  "title": "Circuits (Recitation)",
+  "credits": 0,
+  "department": "ECE",
+  "description": "Recitation component for ECE 210.",
+  "prerequisites": "Coreq: ECE 210",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 237",
+  "title": "Energy Systems in Electric, Autonomous, and Robotic Vehicles",
+  "credits": 4,
+  "department": "ECE",
+  "description": "The purpose of this course is to introduce students to the fundamental concepts of mechanical systems, energy management, and dynamics within the context of electric, autonomous, and robotic vehicles.",
+  "prerequisites": "(MATH 216 and (MATH 217 or MATH 227)) or MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 270",
+  "title": "Computer Methods in ECE I",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Covers structured and object-oriented computer programming concepts in the context of the C/C++ programming language and engineering applications.",
+  "prerequisites": "ENGR 100 and MATH 115*; Coreq: ECE 270R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 270R",
+  "title": "Computer Methods in ECE I (Recitation)",
+  "credits": 0,
+  "department": "ECE",
+  "description": "Recitation component for ECE 270.",
+  "prerequisites": "Coreq: ECE 270",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 273",
+  "title": "Digital Systems",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to digital logic.",
+  "prerequisites": "MATH 115*; Coreq: ECE 273L, ECE 273R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 273R",
+  "title": "Digital Systems (Recitation)",
+  "credits": 0,
+  "department": "ECE",
+  "description": "Recitation component for ECE 273.",
+  "prerequisites": "Coreq: ECE 273",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 276",
+  "title": "Discrete Math in Computer Engr",
+  "credits": 4,
+  "department": "ECE",
+  "description": "An introduction to fundamental concepts of discrete mathematics for computer engineering.",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 299",
+  "title": "Internship/Co-Op",
+  "credits": 1,
+  "department": "ECE",
+  "description": "This is a Cooperative Education course.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 305",
+  "title": "Intro to Electrical Eng",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to electrical and electronic circuits, machinery, and instrumentation.",
+  "prerequisites": "PHYS 151 and (MATH 205 or MATH 215) and (MATH 217* or MATH 227* or MATH 228*); Coreq: ECE 305L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 3100",
+  "title": "Data Science I",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course provides an overview of the mathematical and computational solution methodologies needed in the field of data science, including, data processing, analysis and visualization,…",
+  "prerequisites": "(CIS 1501 or CIS 150 or ECE 270) and (MATH 217 or MATH 227 or MATH 228) and (STAT 325* or IMSE 317* or BENG 364*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 311",
+  "title": "Electronic Circuits I",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Terminal characteristics and biasing of semiconductor diodes, bipolar and field-effect transistors, operational amplifiers.",
+  "prerequisites": "ECE 210 and (CHEM 134 or CHEM 144) and (COMP 270 or COMP 106 or COMP 220 or COMP 280 or Composition Placement Score with a score of 40 or Composition Placement Score with a score of 107); Coreq: ECE 311L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 314",
+  "title": "Filter Design",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Review of filter descriptions, transfer functions, and frequency response characteristics; first and second order passive and active filters; biquad circuits; filter transformations.",
+  "prerequisites": "ECE 311 and ECE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 316",
+  "title": "Computer Electronics",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Design of selected electronic circuits such as signal conditioning amplifiers.",
+  "prerequisites": "ECE 210 and ECE 273 and (COMP 270* or COMP 106* or Composition Placement Score with a score of 40 or Composition Placement Score with a score of 107 or COMP 220*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 3171",
+  "title": "Analog & Discrete Sig & Sys",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Signals and systems representation and classification.",
+  "prerequisites": "(MATH 216 and MATH 217) or (MATH 216 and MATH 227) or MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 319",
+  "title": "Electromagnetic Compatibility",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction, cabling, grounding, balancing and filtering, passive components, shielding, digital circuit noise and PCB layout, radiation, ESD, regulations, demos, experiments, lab projects and…",
+  "prerequisites": "ECE 311",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 321",
+  "title": "Electromagnetic Fields/Waves",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Vector analysis; static electric field; steady electric currents; static magnetic fields; time-varying fields and Maxwell's equations; plane electromagnetic waves.",
+  "prerequisites": "ECE 311*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 329",
+  "title": "Intro to Computer Music",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course will introduce students to methods and technologies of computer music.",
+  "prerequisites": "MATH 105",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 347",
+  "title": "Applied Dynamics",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to rigid, multi-body dynamics tailored to the analysis and design of linkage-based robotic systems.",
+  "prerequisites": "(MATH 216 and (MATH 217 or MATH 227)) or MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 351",
+  "title": "Bio-Sensors & Instrumentation",
+  "credits": 4,
+  "department": "ECE",
+  "description": "The course covers measurements in biological materials using a variety of sensor technologies along with electronic instrumentation design and use.",
+  "prerequisites": "(MATH 216 or MATH 228) and BENG 200 and BIOL 140 and ECE 305 and (ENGR 216 or ENGR 200 or ECE 270)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 3641",
+  "title": "Robotic Manipulation",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Design, construction, and testing of field robotic systems.",
+  "prerequisites": "ECE 3731 or ECE 372",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 370",
+  "title": "Adv Soft Techn in Comp Engr",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Advanced concepts and techniques of modular object oriented and structured programming; representative real-world computer engineering applications including data structures, search and sorting.",
+  "prerequisites": "ECE 270 and ECE 273*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 371",
+  "title": "Information Structures",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Fundamentals of computer data structures.",
+  "prerequisites": "ECE 370 or ECE 274",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 372",
+  "title": "Intro to Microprocessors",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to operation, interfacing, and applications of microcomputers and microprocessor-based systems.",
+  "prerequisites": "(COMP 270 or COMP 106 or COMP 220 or Composition Placement Score with a score of 107 or Composition Placement Score with a score of 40) and ((ECE 270 and ECE 273) or CIS 310)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 3731",
+  "title": "Microproc and Embedded Sys",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course is an introduction to the operation, interfacing, and applications of microprocessor based systems, and real-time embedded system design.",
+  "prerequisites": "(ECE 270 and ECE 273) or CIS 310; Coreq: ECE 3731L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 375",
+  "title": "Intro to Comp Architecture",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to architecture of mini- and mainframe computers.",
+  "prerequisites": "ECE 270 and ECE 273 and (ECE 276* or MATH 276*) and (ECE 372* or ECE 3731*); Coreq: ECE 375L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 385",
+  "title": "Elec Materials and Devices",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to properties of conductors, semi-conductors, and insulators.",
+  "prerequisites": "ECE 311* and (CHEM 144 or CHEM 134)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 3851",
+  "title": "Intro Elect Materials & Device",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to properties of conductors, semi-conductors, and insulators.",
+  "prerequisites": "ECE 311* and (CHEM 134 or CHEM 144)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 387",
+  "title": "Introduction to Digital Forensics",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course takes a detailed, hands-on approach to study the procedures and techniques used to identify, extract, validate, document and preserve electronic evidence.",
+  "prerequisites": "(CIS 200 or ECE 270) and (CIS 310* or ECE 370* or ECE 372*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 390",
+  "title": "Selected Topics in ECE",
+  "credits": "1-3",
+  "department": "ECE",
+  "description": "Special topics in ECE according to student's interest and availability of instructors and equipment.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 399",
+  "title": "Internship/Co-op",
+  "credits": 1,
+  "department": "ECE",
+  "description": "A four-month professional work experience period of the Engineering Internship Program, integrated and alternated with the classroom terms.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 413",
+  "title": "Intro to VLSI Design",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to digital systems and VLSI, CMOS fabrication, layout and CMOS integrated circuits, basic principles of MOSFET theory, CMOS logic circuits, subsystem design, Architecture design and…",
+  "prerequisites": "ECE 273 and ECE 311",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 414",
+  "title": "Electronic Systems Design",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Review of solid state device characteristics and circuit analysis.",
+  "prerequisites": "ECE 311 and ECE 270*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 415",
+  "title": "Power Electronics",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to power electronic circuit analysis and design.",
+  "prerequisites": "(ECE 317 or ECE 3171) and (ECE 385 or ECE 3851)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 420",
+  "title": "EMC Measurement and Testing",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to EMC measurements, RF measurement fundamentals, EM waves, radiation mechanisms, measurement and measurement systems, screened rooms, open field test sites, practical measurements,…",
+  "prerequisites": "ECE 319",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 426",
+  "title": "Multimedia Forensics",
+  "credits": 4,
+  "department": "ECE",
+  "description": "The objective of this course is to introduce current state-of-the-art in digital multimedia editing, its impacts on multimedia tampering, and multimedia forensics techniques to uncover…",
+  "prerequisites": "(ECE 387 or CIS 387) or CIS 447 or ECE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 427",
+  "title": "Digi Content Protec",
+  "credits": 4,
+  "department": "ECE",
+  "description": "The objective of this course is to introduce current techniques information security in general and multimedia security in particular.",
+  "prerequisites": "(ECE 387 or CIS 387) or CIS 447 or ECE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 428",
+  "title": "Cloud Computing",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Cloud computing represents the emerging Internet-based services/platforms with elastic and scalable computation powers operating at costs associated with service.",
+  "prerequisites": "ECE 270",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 432",
+  "title": "Electrical Eng Design",
+  "credits": 6,
+  "department": "ECE",
+  "description": "The course is conducted as a guided project design course over a two-semester period with the class divided into teams and assigned a specific design project.",
+  "prerequisites": "ECE 311 and ECE 372 and ECE 493*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 433",
+  "title": "Intr to Multimedia Technologies",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course will introduce students to basic terminology and methods of multimedia.",
+  "prerequisites": "ECE 311 or ECE 370",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 434",
+  "title": "Introduction to Machine Learning",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduce fundamental theories and basic techniques in machine learning with an emphasis on engineering applications.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 435",
+  "title": "Intro to Mobil/Smrt Dev & Tech",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This class will introduce students to the technology used in mobile/smart devices and mobile communication networks.",
+  "prerequisites": "ECE 372 or ECE 3731",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 436",
+  "title": "Elec Machines & Hybrid Drives",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This is an introductory course on electric machines and drive systems and their application in EV, HEV, PHEV and FCV powertrains.",
+  "prerequisites": "ECE 311",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4361",
+  "title": "Electric Machines and Drives",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This is an introductory course on electric machines and drive systems and their application in HEV/PHEV powertrain and other industrial and residential systems.",
+  "prerequisites": "ECE 311",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 437",
+  "title": "Intro to Automotive Cybersec",
+  "credits": 4,
+  "department": "ECE",
+  "description": "The objective of this course is to introduce modern vehicles, in-vehicle communication networks and protocols such as CAN, LIN, and so on, threat models, diagnostics, and penetration testing.",
+  "prerequisites": "ECE 3731* or ECE 372*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 438",
+  "title": "Web Engr: Prin & Tech",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Advanced concepts and techniques of web technology, focusing on interactive applications; real-world web engineering applications including data persistence, web security, hardware/software issues…",
+  "prerequisites": "ECE 311 or ECE 370",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 439",
+  "title": "Battery Technologies and EV Applications",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course introduces the fundamentals of advanced battery technologies for electric vehicle (EV) applications, covering essential topics such as battery basics, testing, management, safety, and…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 443",
+  "title": "Intr to Electric Power Systems",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course will provide students with an in-depth understanding of AC circuits, covering topics such as phasors, complex power, and complex impedance.",
+  "prerequisites": "ECE 210",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4431",
+  "title": "Vehicular Pwr Sys & Loads",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This is an introductory course on power systems and load analysis with focus on automotive applications.",
+  "prerequisites": "ECE 317 or ECE 3171",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4432",
+  "title": "Renewable Elec Pwr Sys",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course is an introduction to solar resources, the electrical characteristics of photovoltaic materials, photovoltaic systems, wind power systems, and other renewable resources including ocean…",
+  "prerequisites": "ECE 3171",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 446",
+  "title": "Electromechanical Energy Conv",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduces fundamental concepts and specifications of electromechanical energy conversion: AC and DC machines drive, electric and magnetic storage and transfer, transformer, and performance…",
+  "prerequisites": "ECE 311 and (ECE 317* or ECE 3171*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 450",
+  "title": "Analog and Digital Comm Sys",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Topics include introduction to communication systems, base band communications, sampling theorem, amplitude and frequency modulation system design, statistical analysis of error and performance,…",
+  "prerequisites": "(ECE 317 or ECE 3171) and IMSE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 451",
+  "title": "Signal Detection",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to signal detection, parameter estimation and information extraction theory and its application to communication systems.",
+  "prerequisites": "ECE 450",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 452",
+  "title": "Probabilistic Meth/Signal Alys",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Introduction to probability, random processes, correlation functions, and spectral density.",
+  "prerequisites": "ECE 300",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 454",
+  "title": "Intr to Modern Wireless Comm",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course provides an introduction to the fundamentals of modern wireless communication.",
+  "prerequisites": "ECE 450 or ECE 471",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 456",
+  "title": "Intro to Electro-optics",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Laser sources, detectors, imaging systems, optical signal processing, illumination and image acquisition, triangulation, and fiber optics.",
+  "prerequisites": "ECE 311 and ECE 321",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 460",
+  "title": "Automatic Control Systems",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Modeling and response of dynamic systems.",
+  "prerequisites": "ECE 317 or ECE 3171; Coreq: ECE 460L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 464",
+  "title": "Robotics",
+  "credits": 4,
+  "department": "ECE",
+  "description": "An overview of robotics systems and current technology.",
+  "prerequisites": "ECE 3731 and ECE 3171",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4641",
+  "title": "Mobile Robots",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This is an upper year course introducing foundational theory and applications of robotics engineering.",
+  "prerequisites": "ECE 3731 and IMSE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 465",
+  "title": "Digital Control Desgn and Imp",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Discrete model of a continuous-time system.",
+  "prerequisites": "ECE 460",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 467",
+  "title": "Network and Mobile Forensics",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Following an overview of essential principles of digital forensics, this course focuses on studying network and mobile forensics.",
+  "prerequisites": "CIS 427* or ECE 471*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 470",
+  "title": "Computer Int and Data Comm",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Hardware and software techniques used in interfacing between computers and other computers or devices.",
+  "prerequisites": "ECE 372",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 471",
+  "title": "Comp Networks/Data Comm",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Hardware and software techniques used in interfacing between computers and other computers or devices.",
+  "prerequisites": "(ECE 372 or ECE 3731) and (IMSE 317 or BENG 364)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 473",
+  "title": "Embedded System Design",
+  "credits": 4,
+  "department": "ECE",
+  "description": "This course studies the issues dealing with real-time embedded system design.",
+  "prerequisites": "ECE 372 or ECE 3731; Coreq: ECE 473L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 474",
+  "title": "Compiler Design",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Principles of language compilation.",
+  "prerequisites": "ECE 370",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4740",
+  "title": "Introduction to Software Engineering Methods",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Topics relating to Software Development for engineering applications will be discussed.",
+  "prerequisites": "ECE 270",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 475",
+  "title": "Comp Hardware Org/Design",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Design methodology, performance analysis using probability and statistic methods, hardwired and microprogramming in CPU design, hardware design languages and memory design.",
+  "prerequisites": "ECE 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 476",
+  "title": "Intro to Parallel Processing",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Advances in computer architecture, parallel structures, performance evaluation, memory bandwidth considerations, processing bandwidth, communication and synchronization.",
+  "prerequisites": "ECE 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 478",
+  "title": "Operating Systems",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Introduction to computer operating systems.",
+  "prerequisites": "(CIS 310 and (CIS 350 or CIS 3501 or IMSE 350) and IMSE 317*) or (ECE 370 and (MATH 276 or ECE 276) and IMSE 317*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 479",
+  "title": "Artificial Intelligence",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Basic concepts and methodology of artificial intelligence from a computer engineering perspective.",
+  "prerequisites": "ECE 370",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 480",
+  "title": "Intro to Dig Signal Processing",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Fundamentals of discrete-time signals and systems.",
+  "prerequisites": "(ECE 317 or ECE 3171) and (MATH 217 or MATH 227 or MATH 228); Coreq: ECE 480L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 488",
+  "title": "Introduction to Machine Vision",
+  "credits": 4,
+  "department": "ECE",
+  "description": "Applications to machine vision.",
+  "prerequisites": "ECE 270",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4881",
+  "title": "Introduction to Robot Vision",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course introduces the theories and modern technologies in robot vision.",
+  "prerequisites": "ECE 270",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 490",
+  "title": "Selected Topics in Elec Engin",
+  "credits": "1-3",
+  "department": "ECE",
+  "description": "Advanced or applied topics in electrical engineering offered according to student's interest and availability of instructors and equipment.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 491",
+  "title": "Directed Studies",
+  "credits": "1-4",
+  "department": "ECE",
+  "description": "Student in consultation with a faculty advisor will prepare a proposal in sufficient detail describing a subject topic to be studied.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 492",
+  "title": "Directed Research",
+  "credits": "1-4",
+  "department": "ECE",
+  "description": "Student, in consultation with a faculty advisor will prepare a proposal in sufficient detail describing a research problem to be studied.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 493",
+  "title": "Design Factors in Eng",
+  "credits": 2,
+  "department": "ECE",
+  "description": "This course is comprised of a series of lectures on the subject of design.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4951",
+  "title": "Sys Desgn and Microcontrollers",
+  "credits": 3,
+  "department": "ECE",
+  "description": "Techniques for interfacing actuators and sensors to computers with emphasis on the use of a variety of microprocessors and a broad range of sensors.",
+  "prerequisites": "ECE 311 and (ECE 372 or ECE 3731); Coreq: ECE 4951R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4951R",
+  "title": "Sys Desgn and Microcontrollers (Recitation)",
+  "credits": 0,
+  "department": "ECE",
+  "description": "Recitation component for ECE 4951.",
+  "prerequisites": "Coreq: ECE 4951",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4981",
+  "title": "Electrical Engineering Des I",
+  "credits": 2,
+  "department": "ECE",
+  "description": "This course is conducted as a guided project design course over a two semester period, with the class divided into teams, each assigned a specific design project.",
+  "prerequisites": "(COMP 270 or COMP 106 or COMP 220 or COMP 280) and (ECE 317 or ECE 3171) and (ECE 372 or ECE 3731) and (ECE 414 or ECE 415 or ECE 450 or ECE 460 or ECE 480 or ECE 4951)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4982",
+  "title": "Computer Engineering Des I",
+  "credits": 2,
+  "department": "ECE",
+  "description": "This course is conducted as a guided project design course over a two semester period, with the class divided into teams, each assigned a specific design project.",
+  "prerequisites": "(COMP 270 or COMP 106 or COMP 220 or COMP 280) and (ECE 372 or ECE 3731) and ECE 375 and (ECE 471 or ECE 473 or ECE 475 or ECE 478)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4983",
+  "title": "Electrical Engin Design II",
+  "credits": 2,
+  "department": "ECE",
+  "description": null,
+  "prerequisites": "ECE 4981",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4984",
+  "title": "Computer Engin Design II",
+  "credits": 2,
+  "department": "ECE",
+  "description": "Second-semester computer engineering design: a guided team design project course over a two-semester period.",
+  "prerequisites": "ECE 4982",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4985",
+  "title": "Electrical Engineering Design",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course is conducted as a guided project design course over a two-semester period, with the class divided into teams, each assigned a specific design project.",
+  "prerequisites": "(COMP 270 or COMP 106 or COMP 220 or Composition Placement Score with a score of 40 or Composition Placement Score with a score of 107) and (ECE 317 or ECE 3171) and ECE 372 and (ECE 414 or ECE 415 or ECE 450 or ECE 460 or ECE 480 or ECE 4951)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4986",
+  "title": "Computer Engineering Design",
+  "credits": 3,
+  "department": "ECE",
+  "description": "This course is conducted as a guided project design course over a two-semester period, with the class divided into teams, each assigned a specific design project.",
+  "prerequisites": "(COMP 270 or Composition Placement Score with a score of 40 or Composition Placement Score with a score of 107 or COMP 106 or COMP 220) and (ECE 317 or ECE 3171) and ECE 372 and ECE 375 and (ECE 471 or ECE 473 or ECE 478 or ECE 475)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4987",
+  "title": "Robotics Engineering Design I",
+  "credits": 2,
+  "department": "ECE",
+  "description": "This course is conducted as a guided project design course over a two-course sequence, with the class divided into teams, each assigned a specific design project.",
+  "prerequisites": "ECE 311 and ECE 3171 and ECE 3731 and (ECE 3641 or ECE 460 or ECE 4641)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 4988",
+  "title": "Robotics Engineering Design II",
+  "credits": 2,
+  "department": "ECE",
+  "description": "Second-semester robotics engineering design: a guided team design project course over a two-course sequence.",
+  "prerequisites": "ECE 4987",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ECE 499",
+  "title": "Internship/Co-op",
+  "credits": 1,
+  "department": "ECE",
+  "description": "A four-month professional work experience period of the Engineering Internship Program, integrated and alternated with the classroom terms.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/ece/"
+ },
+ {
+  "code": "ENGR 100",
+  "title": "Introduction to Engineering and Engineering Design",
+  "credits": 3,
+  "department": "ENGR",
+  "description": "The purpose of this course is to provide a general introduction to the engineering profession, to engineering design, and programming using MATLAB.",
+  "prerequisites": "Coreq: ENGR 100L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/engr/"
+ },
+ {
+  "code": "ENGR 126",
+  "title": "Engineering Computer Graphics",
+  "credits": 2,
+  "department": "ENGR",
+  "description": "Principles of solid modeling and the representation of solid models using both conventional drawing and computer graphics.",
+  "prerequisites": "Coreq: ENGR 126L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/engr/"
+ },
+ {
+  "code": "ENGR 200",
+  "title": "Modern Computer Programming for Engineers",
+  "credits": 4,
+  "department": "ENGR",
+  "description": "This course introduces students to computer programming, numerical methods, and data analysis in the context of engineering applications.",
+  "prerequisites": "MATH 227* or MATH 228* or (MATH 216* and MATH 217*); Coreq: ENGR 200L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/engr/"
+ },
+ {
+  "code": "ENGR 250",
+  "title": "Principles of Engineering Materials",
+  "credits": 3,
+  "department": "ENGR",
+  "description": "An introductory course in engineering materials.",
+  "prerequisites": "(CHEM 144 or CHEM 134) and MATH 115*; Coreq: ENGR 250R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/engr/"
+ },
+ {
+  "code": "ME 230",
+  "title": "Thermodynamics",
+  "credits": 4,
+  "department": "ME",
+  "description": "The course is a general introduction to thermodynamics.",
+  "prerequisites": "PHYS 150 and MATH 116 and (CHEM 134 or CHEM 144); Coreq: ME 230R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 260",
+  "title": "Design Stress Analyses",
+  "credits": 4,
+  "department": "ME",
+  "description": "Vector treatment of static force and moment equilibrium of particles, rigid bodies and plane structures.",
+  "prerequisites": "PHYS 150 and (ENGR 250* or ECE 385*) and (MATH 205* or MATH 215*); Coreq: ME 260R",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 265",
+  "title": "Applied Mechanics",
+  "credits": 4,
+  "department": "ME",
+  "description": "A comprehensive introduction to the science of applied mechanics, encompassing a study of forces and the stresses, deflections, and motions which they produce.",
+  "prerequisites": "PHYS 150 and (MATH 205* or MATH 215*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 320",
+  "title": "Fluid Mechanics",
+  "credits": 4,
+  "department": "ME",
+  "description": "This course introduces the students to the fundamentals and methods of fluid mechanics.",
+  "prerequisites": "ME 230 and ME 260 and (ENGR 200* or ENGR 216*); Coreq: ME 320L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 345",
+  "title": "Engineering Dynamics",
+  "credits": 4,
+  "department": "ME",
+  "description": "Vector treatment of the kinematics and kinetics of particles, systems of particles and rigid bodies.",
+  "prerequisites": "ENGR 216* and ME 260 and (MATH 216 or MATH 228)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 349",
+  "title": "Instrument & Measuremt Systems",
+  "credits": 3,
+  "department": "ME",
+  "description": "Modern instrumentation systems are considered beginning with generic issues such as calibration, error analysis, and dynamic response characteristics of instrumentation.",
+  "prerequisites": "(ME 265 or ME 345) and ECE 305; Coreq: ME 349L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 355",
+  "title": "Modeling and Analysis of Dynamic Systems",
+  "credits": 4,
+  "department": "ME",
+  "description": "This course introduces students to the mathematical modeling of dynamic systems in various energy domains (mechanical, electrical, electromechanical, and hydraulic).",
+  "prerequisites": "ECE 305 and ME 345; Coreq: ME 355L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 3601",
+  "title": "Design and Analysis of Machine Elements",
+  "credits": 4,
+  "department": "ME",
+  "description": "Application of mechanics of materials to analysis and design of elementary mechanical components and systems.",
+  "prerequisites": "(ENGR 216 or ENGR 200 or ME 215) and (ME 260 or ME 265)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 364",
+  "title": "Probability, Statistics, and Relativity in Machine Design",
+  "credits": 3,
+  "department": "ME",
+  "description": "Introduction to probability, statistics, and reliability with emphasis on mechanical engineering applications.",
+  "prerequisites": "ME 260 and (ENGR 216 or ENGR 200)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 371",
+  "title": "Heat Transfer",
+  "credits": 4,
+  "department": "ME",
+  "description": "The course introduces the students to the fundamentals and methods of heat transfer.",
+  "prerequisites": "ME 320 and ECE 305*; Coreq: ME 371L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 381",
+  "title": "Manufacturing Processes I",
+  "credits": 4,
+  "department": "ME",
+  "description": "This course introduces the students to the fundamentals and principles of manufacturing processes for engineering materials.",
+  "prerequisites": "ENGR 250 and (ME 260 or ME 265); Coreq: ME 381L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 442",
+  "title": "Control Systems Analysis and Design",
+  "credits": 4,
+  "department": "ME",
+  "description": "Modeling of mechanical systems and feedback controllers using Laplace transform techniques and block diagram analysis.",
+  "prerequisites": "ECE 305 and (ME 345 or ME 265); Coreq: ME 442L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "ME 4671",
+  "title": "Senior Design I",
+  "credits": 4,
+  "department": "ME",
+  "description": "A guided design project course with emphasis on the decision-making process associated with establishing alternatives and evaluation procedures to synthesize designs.",
+  "prerequisites": "ME 345 and ME 3601 and ME 375 and ME 379*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/me/"
+ },
+ {
+  "code": "IMSE 255",
+  "title": "Computer Programming for Eng",
+  "credits": 3,
+  "department": "IMSE",
+  "description": "Intermediate topics in computer programming: arrays, files, structured data types, pointers, functions.",
+  "prerequisites": "ENGR 100* and (MATH 105 or Math Placement with a score of 113)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 3005",
+  "title": "Intro to Operations Research",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course introduces some basic techniques of operations research used in decision making and system performance evaluation in both deterministic and probabilistic environments.",
+  "prerequisites": "(MATH 217 or MATH 227 or MATH 228) and IMSE 317*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 317",
+  "title": "Eng Probability and Statistics",
+  "credits": 3,
+  "department": "IMSE",
+  "description": "An introduction to statistics and probability for engineers and scientists.",
+  "prerequisites": "MATH 116 or Math Placement with a score of 215 or MATH 114",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 382",
+  "title": "Manufacturing Processes",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course introduces the students to the fundamentals and principles of manufacturing processes for engineering materials.",
+  "prerequisites": "ENGR 250 and (ME 265 or ME 260); Coreq: IMSE 382L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 421",
+  "title": "Eng Economy and Dec Anlys",
+  "credits": 3,
+  "department": "IMSE",
+  "description": "Study of the concepts involved in the analysis of engineering management decisions, both short and long term.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 440",
+  "title": "Applied Statistical Models in Engineering",
+  "credits": 3,
+  "department": "IMSE",
+  "description": "The course provides students with considerable experience to flexibly work with Linear Regression Models and Design of Experiments.",
+  "prerequisites": "IMSE 317 or BENG 364 or ME 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4425",
+  "title": "Human Factors and Ergonomics",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "The course integrates the elements of traditional methods of engineering and time-motion studies with ergonomics and human factors concepts.",
+  "prerequisites": "IMSE 317 or BENG 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4555",
+  "title": "Systems Engineering: Processes, Methods and Practice",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course focuses on the process of bringing systems into being.",
+  "prerequisites": "IMSE 3005; Coreq: IMSE 4425, IMSE 4585",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4585",
+  "title": "Simulation in Systems Design",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course introduces digital simulation as a design and modeling tool.",
+  "prerequisites": "IMSE 317 and IMSE 255 and IMSE 3005*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4675",
+  "title": "Six Sigma & Stat Proc Improv",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "Review of graphical methods, probability theory and statistics (stem-and-leaf plots, histograms, scatter diagrams, counting methods, axioms of probability, common discrete and continuous…",
+  "prerequisites": "IMSE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4745",
+  "title": "Facilities Design",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "Analysis, planning and design of physical facilities utilizing research, engineering and economic principles.",
+  "prerequisites": "IMSE 3005*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4795",
+  "title": "Prod, Inven Control & Lean Mfg",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "Study of concepts involved in forecasting demand, inventory control, MRP, JIT production, lean manufacturing, aggregate scheduling, and project management.",
+  "prerequisites": "IMSE 317 or BENG 364 or ME 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4825",
+  "title": "Industrial Controls",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course introduces the basics of calibration, error analysis, and dynamic response characteristics of instrumentation.",
+  "prerequisites": "ME 265; Coreq: ECE 305",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4835",
+  "title": "Comp.-Aided Prcs Desgn & Mfg",
+  "credits": 4,
+  "department": "IMSE",
+  "description": "This course focuses on the fundamentals of component and system designs through the use of Computer-Aided Design (CAD) tools.",
+  "prerequisites": "IMSE 382 or ME 381",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4951",
+  "title": "Design Project I",
+  "credits": 2,
+  "department": "IMSE",
+  "description": "Design of a system to produce or service using knowledge gained in previous courses in the program.",
+  "prerequisites": "IMSE 421* and (IMSE 4795* or IMSE 4585* or IMSE 4835*) and (COMP 270* or COMP 106* or COMP 220*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "IMSE 4952",
+  "title": "Design Project II",
+  "credits": 2,
+  "department": "IMSE",
+  "description": "Design of a system to produce or service using the knowledge gained in previous courses in the program.",
+  "prerequisites": "IMSE 4951 and IMSE 4425* and IMSE 440* and IMSE 4675*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/imse/"
+ },
+ {
+  "code": "BENG 200",
+  "title": "Anatomy and Physiology for Engineers",
+  "credits": 4,
+  "department": "BENG",
+  "description": "This course introduces undergraduate students in bioengineering to basic concepts in anatomy and physiology.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 300",
+  "title": "Codes, Standards, and Regulations in Biomedical Engineering",
+  "credits": 1,
+  "department": "BENG",
+  "description": "This course provides an overview of the codes, standards, and regulatory frameworks that govern the development and use of biomedical devices, drugs, and laboratory protocols.",
+  "prerequisites": "BENG 200",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 325",
+  "title": "Thermofluids for Bioengineering",
+  "credits": 4,
+  "department": "BENG",
+  "description": "This course is an introduction into mass and heat transport phenomena in biomedical systems.",
+  "prerequisites": "(ENGR 216* or ENGR 200) and ME 230 and (ME 265 or ME 345) and MATH 228*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 351",
+  "title": "Bio-Sensors & Instrumentation",
+  "credits": 4,
+  "department": "BENG",
+  "description": "The course covers measurements in biological materials using a variety of sensor technologies along with electronic instrumentation design and use.",
+  "prerequisites": "(MATH 216 or MATH 228) and BENG 200 and BIOL 140 and ECE 305 and (ENGR 216 or ENGR 200 or ECE 270)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 364",
+  "title": "Prob&Stat in Bioengineering",
+  "credits": 3,
+  "department": "BENG",
+  "description": "Set theory, combinatorial analysis, probability and axioms, random variables, continuous and discrete distribution functions, expectations, Chebyshev's inequality, weak law of large numbers, central…",
+  "prerequisites": "MATH 116 or MATH 114",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 370",
+  "title": "Biomechanics I",
+  "credits": 4,
+  "department": "BENG",
+  "description": "The course provides a basic understanding of how the human body functions as a mechanical system.",
+  "prerequisites": "(ME 265 or ME 345) and (MATH 216 or MATH 228)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 375",
+  "title": "Biomaterial Tissue Engrg",
+  "credits": 4,
+  "department": "BENG",
+  "description": "The course provides a basic understanding of the structure, properties and therapeutic applications of biomaterials, as well as the opportunities and scientific and technological challenges of…",
+  "prerequisites": "ENGR 250 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 381",
+  "title": "Bioprocessing",
+  "credits": 4,
+  "department": "BENG",
+  "description": "This course will introduce the students to the field of bioprocessing where the engineering concepts are applied to convert raw materials to pharmaceuticals, chemicals and food using biological…",
+  "prerequisites": "(ME 325 or ME 320 or BENG 325) and BIOL 140 and (CHEM 136 or CHEM 146)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "BENG 4671",
+  "title": "Senior Design",
+  "credits": 4,
+  "department": "BENG",
+  "description": "A guided design project course where student teams propose design projects, design a device, system or process related to bioengineering and conduct evaluative experiments and/or construct a…",
+  "prerequisites": "BENG 325 and BENG 300 and BENG 351 and BENG 370 and (BENG 375 or BENG 381) and BENG 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ }
+]
