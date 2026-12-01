@@ -1,0 +1,214 @@
+/* "Get Devora on your phone" homepage section (GetDevoraOnYourPhone.tsx) in the rounded poster style.
+   Ink outlines, hard zero-blur shadows, pills, a tilted phone drawing. Every class starts with gd-.
+   Dark is the default; html[data-theme="light"] swaps surfaces. */
+
+/* ===== TOKENS ===== */
+/* Manipulate here: change once and the whole section follows */
+.gd-section {
+  --gd-ink: #0a0a0a;
+  --gd-surface: #16131b;
+  --gd-surface-2: #201a28;
+  --gd-text: #ffffff;
+  --gd-muted: #c9c4d4;
+  --gd-line: rgba(255, 255, 255, 0.55);
+  --gd-shadow: #000000;
+  --gd-brand: linear-gradient(120deg, #ff6b9d 0%, #fb923c 100%);
+  --gd-orchid: linear-gradient(120deg, #a78bfa 0%, #e879f9 100%);
+  --gd-sky: linear-gradient(120deg, #7dd3fc 0%, #a78bfa 100%);
+  --gd-display: var(--font-nb-display), "Arial Black", sans-serif;
+  --gd-mono: var(--font-nb-mono), ui-monospace, monospace;
+
+  position: relative;
+  background: var(--night, #0a0a0a);
+  color: var(--gd-text);
+  padding: 72px 20px;
+}
+html[data-theme="light"] .gd-section {
+  --gd-surface: #ffffff;
+  --gd-surface-2: #f4f2ee;
+  --gd-text: #0a0a0a;
+  --gd-muted: #55554f;
+  --gd-line: #0a0a0a;
+  --gd-shadow: #0a0a0a;
+}
+
+.gd-wrap { max-width: 1120px; margin: 0 auto; }
+
+/* ===== CARD ===== */
+.gd-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 44px 44px 40px;
+  border: 3px solid var(--gd-line);
+  border-radius: 36px;
+  background: var(--gd-surface);
+  box-shadow: 8px 8px 0 var(--gd-shadow);
+}
+
+.gd-sticker {
+  position: absolute;
+  top: -18px;
+  left: 40px;
+  rotate: -3deg;
+  padding: 6px 16px;
+  border: 3px solid var(--gd-ink);
+  border-radius: 999px;
+  background: var(--gd-sky);
+  color: var(--gd-ink);
+  font-family: var(--gd-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--gd-shadow);
+}
+
+.gd-heading {
+  margin: 0;
+  font-family: var(--gd-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.gd-band-word {
+  display: inline-block;
+  padding: 0 0.18em 0.04em;
+  border: 3px solid var(--gd-ink);
+  border-radius: 14px;
+  background: var(--gd-brand);
+  color: var(--gd-ink);
+  box-shadow: 4px 4px 0 var(--gd-shadow);
+  rotate: -1.5deg;
+}
+.gd-sub { margin: 14px 0 0; max-width: 46ch; color: var(--gd-muted); font-size: 16px; line-height: 1.55; }
+
+/* ===== STEPS ===== */
+.gd-steps { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gd-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border: 2.5px solid var(--gd-line);
+  border-radius: 999px;
+  background: var(--gd-surface-2);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.gd-step b { font-weight: 700; }
+.gd-step-number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--gd-ink);
+  border-radius: 50%;
+  background: var(--gd-brand);
+  color: var(--gd-ink);
+  font-family: var(--gd-display);
+  font-size: 13px;
+}
+.gd-step-icon { display: grid; place-items: center; color: var(--gd-muted); flex-shrink: 0; }
+
+.gd-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.gd-btn {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 3px solid var(--gd-line);
+  border-radius: 999px;
+  background: var(--gd-surface);
+  color: var(--gd-text);
+  font-family: var(--gd-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--gd-shadow);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.gd-btn:hover { translate: -2px -2px; box-shadow: 5px 5px 0 var(--gd-shadow); }
+.gd-btn-primary { border-color: var(--gd-ink); background: var(--gd-brand); color: var(--gd-ink); }
+
+/* ===== PHONE DRAWING ===== */
+.gd-phone {
+  position: relative;
+  justify-self: center;
+  width: 230px;
+  height: 420px;
+  padding: 44px 18px 18px;
+  border: 4px solid var(--gd-ink);
+  border-radius: 40px;
+  background: var(--gd-orchid);
+  box-shadow: 8px 8px 0 var(--gd-shadow);
+  rotate: 4deg;
+}
+.gd-phone-notch { position: absolute; top: 12px; left: 50%; translate: -50% 0; width: 76px; height: 20px; border-radius: 999px; background: var(--gd-ink); }
+.gd-phone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gd-app { aspect-ratio: 1; border: 2.5px solid var(--gd-ink); border-radius: 12px; background: rgba(255, 255, 255, 0.55); }
+.gd-app-1 { background: rgba(255, 255, 255, 0.75); }
+.gd-app-2 { background: rgba(125, 211, 252, 0.8); }
+.gd-app-3 { background: rgba(253, 224, 71, 0.75); }
+.gd-app-devora {
+  display: grid;
+  place-items: center;
+  background: var(--gd-ink);
+  box-shadow: 0 0 0 3px #ffffff;
+  animation: gd-bounce 2.4s ease-in-out infinite;
+}
+.gd-app-devora span { font-family: var(--gd-display); font-size: 20px; color: #fb923c; }
+@keyframes gd-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+
+.gd-phone-toast {
+  position: absolute;
+  left: -34px;
+  right: 18px;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 3px solid var(--gd-ink);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--gd-ink);
+  box-shadow: 5px 5px 0 var(--gd-shadow);
+  rotate: -6deg;
+}
+.gd-toast-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--gd-ink);
+  color: #fb923c;
+  font-family: var(--gd-display);
+  font-size: 16px;
+}
+.gd-toast-text { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.3; }
+.gd-toast-text b { font-size: 13px; }
+.gd-toast-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== PHONE / TABLET ===== */
+@media (max-width: 860px) {
+  .gd-card { grid-template-columns: 1fr; padding: 40px 20px 28px; gap: 28px; border-radius: 28px; }
+  .gd-phone { width: 190px; height: 330px; order: -1; }
+  .gd-phone-toast { left: -26px; }
+  .gd-sticker { left: 20px; }
+}
+@media (max-width: 480px) {
+  .gd-section { padding: 56px 14px; }
+  .gd-step { border-radius: 22px; font-size: 14px; }
+  .gd-actions .gd-btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-app-devora { animation: none; }
+  .gd-btn { transition: none; }
+}

@@ -9,6 +9,7 @@ import { useEffect } from "react";
 
 import TopSection from "@/ui/home/hero/TopSection";
 import WhatIsDevora from "@/ui/home/sections/WhatIsDevora";
+import GetDevoraOnYourPhone from "@/ui/home/sections/GetDevoraOnYourPhone";
 import ScrollingTextStrip from "@/ui/home/sections/ScrollingTextStrip";
 import FeatureCards from "@/ui/home/sections/FeatureCards";
 import BestUseCases from "@/ui/home/sections/BestUseCases";
@@ -46,6 +47,9 @@ export default function LandingPage() {
       <NavBar activeItem="Home" />
       {/* Hero: poster layout over the pyramid shader (src/ui/home/hero) */}
       <TopSection />
+
+      {/* Add-to-Home-Screen steps for this device; hides once installed or dismissed */}
+      <GetDevoraOnYourPhone />
       {/* Redesigned sections per DESIGN.md § 5.1 */}
       {/* 1. What is Devora (night) */}
       <WhatIsDevora />
