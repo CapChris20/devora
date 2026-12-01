@@ -6,11 +6,12 @@
 
 import { ArrowUpRight } from "lucide-react";
 
-import { NB_FOCUS } from "@/ui/shared/design-law/nb-parts";
+import { HUB_CHIP_CLASS, HUB_CHIP_IDLE_CLASS } from "../shared/FilterChips";
 
 // ===== NAMED CONSTANTS =====
 
-const LINK_OUT_CLASS = `inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border-2 border-nb-ink bg-nb-white text-nb-ink shadow-nb-sm font-mono text-xs font-black tracking-[0.08em] uppercase no-underline motion-safe:transition-[transform,box-shadow] motion-safe:duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb active:translate-x-0.5 active:translate-y-0.5 active:shadow-nb-sm ${NB_FOCUS}`;
+// Same chip look, size and focus ring as the hub filter chips
+const LINK_OUT_CLASS = `${HUB_CHIP_CLASS} ${HUB_CHIP_IDLE_CLASS}`;
 
 // ===== TYPES =====
 

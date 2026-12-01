@@ -65,7 +65,7 @@ export default function ServiceCard({ service, openStatus }: ServiceCardProps) {
       {/* 1. Open / closed right now */}
       {openStatus ? (
         <div>
-          <Tag tone={toneForStatus(openStatus)} className="!whitespace-normal">
+          <Tag tone={toneForStatus(openStatus)}>
             {openStatus.label}
           </Tag>
         </div>

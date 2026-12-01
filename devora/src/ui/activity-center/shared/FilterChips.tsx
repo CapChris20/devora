@@ -1,8 +1,14 @@
-// Row of single-choice filter chips for a Campus Hub tab (All / CIS / ECE…).
-// Each chip is a toggle button (aria-pressed); the row is a labelled group, like every hub filter.
-// Selected chip = ink fill. Shadows and borders come from the nb theme, so dark and light both work.
+// Row of single-choice filter chips for a Campus Hub tab (All / CIS / ECE…), plus FilterToggleChip,
+// one on/off chip for a yes/no filter. Each chip is a toggle button (aria-pressed); the row is a
+// labelled group, like every hub filter. Selected chip = ink fill. HUB_CHIP_CLASS + HUB_CHIP_IDLE_CLASS
+// give links and buttons on the new hub tabs the same chip look. Shadows and borders come from the
+// nb theme, so dark and light both work; focus uses the shared NB_FOCUS ring.
 
 "use client";
+
+// ===== IMPORTS =====
+
+import { NB_FOCUS } from "@/ui/shared/design-law/nb-parts";
 
 // ===== TYPES =====
 
@@ -26,10 +32,10 @@ type FilterChipsProps<OptionKey extends string> = {
 
 // ===== NAMED CONSTANTS =====
 
-const CHIP_BASE_CLASS =
-  "inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border-2 border-nb-ink font-mono text-xs sm:text-[13px] font-black tracking-[0.08em] uppercase cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb active:translate-x-0.5 active:translate-y-0.5 motion-reduce:transition-none";
+// Shape, type, motion and focus of a hub chip; add HUB_CHIP_IDLE_CLASS (or the selected fill) for colour
+export const HUB_CHIP_CLASS = `inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border-2 border-nb-ink font-mono text-xs sm:text-[13px] font-black tracking-[0.08em] uppercase no-underline cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb active:translate-x-0.5 active:translate-y-0.5 motion-reduce:transition-none ${NB_FOCUS}`;
+export const HUB_CHIP_IDLE_CLASS = "bg-nb-white text-nb-ink shadow-nb-sm";
 const CHIP_SELECTED_CLASS = "bg-nb-ink text-nb-white shadow-nb-sm";
-const CHIP_IDLE_CLASS = "bg-nb-white text-nb-ink shadow-nb-sm";
 
 // ===== MAIN COMPONENT =====
 
@@ -59,7 +65,7 @@ export default function FilterChips<OptionKey extends string>({
             aria-pressed={isSelected}
             title={option.title}
             onClick={() => onSelect(option.key)}
-            className={`${CHIP_BASE_CLASS} ${isSelected ? CHIP_SELECTED_CLASS : CHIP_IDLE_CLASS}`}
+            className={`${HUB_CHIP_CLASS} ${isSelected ? CHIP_SELECTED_CLASS : HUB_CHIP_IDLE_CLASS}`}
           >
             <span>{option.label}</span>
             {option.count !== undefined ? (
@@ -69,5 +75,35 @@ export default function FilterChips<OptionKey extends string>({
         );
       })}
     </div>
+  );
+}
+
+type FilterToggleChipProps = {
+  label: string;
+  isOn: boolean;
+  onToggle: (nextIsOn: boolean) => void;
+  count?: number;
+  title?: string;
+};
+
+/**
+ * One on/off chip for a yes/no filter, e.g. "Free tutoring". Pressed = filter on.
+ * @param props.label - Chip text (also its accessible name)
+ * @param props.isOn - Whether the filter is applied
+ * @param props.onToggle - Called with the new on/off value
+ * @returns The toggle button
+ */
+export function FilterToggleChip({ label, isOn, onToggle, count, title }: FilterToggleChipProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={isOn}
+      title={title}
+      onClick={() => onToggle(!isOn)}
+      className={`${HUB_CHIP_CLASS} ${isOn ? CHIP_SELECTED_CLASS : HUB_CHIP_IDLE_CLASS}`}
+    >
+      <span>{label}</span>
+      {count !== undefined ? <span className="font-nb-mono text-[11px] font-bold opacity-70">{count}</span> : null}
+    </button>
   );
 }

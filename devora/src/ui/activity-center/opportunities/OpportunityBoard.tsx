@@ -8,13 +8,16 @@
 // ===== IMPORTS =====
 
 import { useMemo, useState } from "react";
+import { Briefcase } from "lucide-react";
+
+import { NbButton } from "@/ui/shared/design-law/nb-parts";
 
 import EmptyState from "../shared/EmptyState";
 import FilterChips, { type FilterChipOption } from "../shared/FilterChips";
 import HubSearch, { HubResultCount } from "../shared/HubSearch";
 import HubTabHeader from "../shared/HubTabHeader";
 import { daysBetween, useCampusNow } from "../shared/campus-time";
-import OpportunityCard, { OPPORTUNITY_CHIP_BUTTON_CLASS } from "./OpportunityCard";
+import OpportunityCard from "./OpportunityCard";
 import {
   OPPORTUNITIES,
   OPPORTUNITY_MAJORS,
@@ -45,11 +48,24 @@ const TYPE_FILTER_OPTIONS: FilterChipOption<TypeFilter>[] = [
   })).filter((option) => option.count > 0),
 ];
 
-// "All majors" plus each major by its short key; the full name shows as the chip's tooltip
+// "All majors" plus each major by its short key, with counts; the full name shows as the chip's tooltip
 const MAJOR_FILTER_OPTIONS: FilterChipOption<MajorFilter>[] = [
-  { key: ALL_MAJORS, label: "All majors" },
-  ...OPPORTUNITY_MAJORS.map((major) => ({ key: major.key, label: major.key, title: major.label })),
+  { key: ALL_MAJORS, label: "All majors", count: OPPORTUNITIES.length },
+  ...OPPORTUNITY_MAJORS.map((major) => ({
+    key: major.key,
+    label: major.key,
+    title: major.label,
+    count: OPPORTUNITIES.filter((opportunity) => opportunity.forMajors.includes(major.key)).length,
+  })),
 ];
+
+// Before today's date is known: dated listings by date, then rolling — so cards don't jump after load
+const OPPORTUNITIES_BY_DATE: Opportunity[] = [...OPPORTUNITIES].sort((first, second) => {
+  if (first.deadline && second.deadline) return first.deadline.localeCompare(second.deadline);
+  if (first.deadline) return -1;
+  if (second.deadline) return 1;
+  return 0;
+});
 
 // ===== HELPER FUNCTIONS =====
 
@@ -69,7 +85,7 @@ function readDeadlineGroup(daysUntilDeadline: number | null): DeadlineGroup {
 
 /**
  * Board order: upcoming deadlines soonest first, then rolling (data order), then passed (most recent first).
- * @param opportunities - Listings in data order
+ * @param opportunities - Listings, already in date order
  * @param todayKey - Today's campus date key
  * @returns A new, sorted array
  */
@@ -107,9 +123,9 @@ export default function OpportunityBoard() {
     [],
   );
 
-  // 2. Deadline order needs today's date; until then keep the data order (same HTML on server and client)
+  // 2. Deadline order: by date until today's date is known, then passed deadlines move last
   const orderedOpportunities = useMemo(
-    () => (todayKey ? sortByDeadline(OPPORTUNITIES, todayKey) : OPPORTUNITIES),
+    () => (todayKey ? sortByDeadline(OPPORTUNITIES_BY_DATE, todayKey) : OPPORTUNITIES_BY_DATE),
     [todayKey],
   );
 
@@ -147,7 +163,7 @@ export default function OpportunityBoard() {
         description="Research, internships, campus jobs, scholarships and competitions for CECS students — with deadlines where they're posted."
       />
 
-      {/* 5. Controls: type chips, major chips, search */}
+      {/* 5. Controls: type chips, then major chips + search */}
       <div className="flex flex-col gap-3 mb-5">
         <FilterChips
           label="Filter by type"
@@ -155,13 +171,13 @@ export default function OpportunityBoard() {
           selectedKey={typeFilter}
           onSelect={setTypeFilter}
         />
-        <FilterChips
-          label="Filter by major"
-          options={MAJOR_FILTER_OPTIONS}
-          selectedKey={majorFilter}
-          onSelect={setMajorFilter}
-        />
-        <div className="flex">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <FilterChips
+            label="Filter by major"
+            options={MAJOR_FILTER_OPTIONS}
+            selectedKey={majorFilter}
+            onSelect={setMajorFilter}
+          />
           <HubSearch
             label="Search opportunities"
             placeholder="Research, scholarship, SAE…"
@@ -189,11 +205,8 @@ export default function OpportunityBoard() {
           statusTag="OPPORTUNITIES // 0_MATCH"
           title="Nothing matches"
           description="Try another word, or set type and major back to All."
-          action={
-            <button type="button" className={OPPORTUNITY_CHIP_BUTTON_CLASS} onClick={resetSearchAndFilters}>
-              Reset search &amp; filters
-            </button>
-          }
+          icon={<Briefcase size={28} strokeWidth={2.3} aria-hidden="true" className="text-nb-ink" />}
+          action={<NbButton onClick={resetSearchAndFilters}>Clear filters</NbButton>}
         />
       )}
 

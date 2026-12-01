@@ -7,9 +7,10 @@
 // ===== IMPORTS =====
 
 import Link from "next/link";
-import { ArrowUpRight, Users } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Users } from "lucide-react";
 
 import type { DropInTutoring } from "../campus/campus-data";
+import { HUB_CHIP_CLASS, HUB_CHIP_IDLE_CLASS } from "../shared/FilterChips";
 import Tag from "../shared/Tag";
 import type { Course } from "./courses-data";
 
@@ -19,8 +20,8 @@ import type { Course } from "./courses-data";
 const MAX_INSTRUCTOR_NAMES = 3;
 const STUDY_GROUPS_PATH = "/activity-center/study-groups";
 const CAMPUS_PATH = "/activity-center/campus";
-const CARD_ACTION_CLASS =
-  "inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full border-2 border-nb-ink bg-nb-white font-nb-mono text-xs font-bold tracking-[0.08em] uppercase text-nb-ink shadow-nb-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb motion-reduce:transition-none";
+// Same chip look, size and focus ring as the hub filter chips
+const CARD_ACTION_CLASS = `${HUB_CHIP_CLASS} ${HUB_CHIP_IDLE_CLASS}`;
 
 // ===== HELPER FUNCTIONS =====
 
@@ -56,9 +57,6 @@ export default function CourseCard({
   studyGroupMatch,
   onOpenStudyGroups,
 }: CourseCardProps) {
-  const tutoringLabel = tutoring?.location
-    ? `Free drop-in tutoring · ${tutoring.location}`
-    : "Free drop-in tutoring";
 
   return (
     <article data-in className="flex flex-col gap-3 p-5 min-w-0 bg-nb-white border-nb border-nb-ink rounded-nb shadow-nb-card">
@@ -86,13 +84,20 @@ export default function CourseCard({
         </p>
       ) : null}
 
-      {/* 4. Actions: tutoring, study groups, catalog */}
+      {/* 4. Free tutoring, as text so the location is never cut off */}
+      {tutoring ? (
+        <p className="m-0 text-xs text-nb-muted">
+          <span className="font-bold text-nb-ink">Free drop-in tutoring</span>
+          {tutoring.location ? ` at ${tutoring.location}` : ""}
+        </p>
+      ) : null}
+
+      {/* 5. Actions: tutoring hours, study groups, catalog */}
       <div className="mt-auto pt-2 flex flex-wrap items-center gap-2.5">
         {tutoring ? (
-          <Link href={CAMPUS_PATH} title={tutoring.serviceName} className="inline-flex max-w-full rounded-full">
-            <Tag tone="bg-nb-sky" className="max-w-full">
-              <span className="truncate min-w-0">{tutoringLabel}</span>
-            </Tag>
+          <Link href={CAMPUS_PATH} title={tutoring.serviceName} className={CARD_ACTION_CLASS}>
+            <GraduationCap size={14} strokeWidth={2.8} aria-hidden="true" />
+            Tutoring hours
           </Link>
         ) : null}
 

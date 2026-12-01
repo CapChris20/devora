@@ -6,6 +6,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 
+import { HUB_CHIP_CLASS, HUB_CHIP_IDLE_CLASS } from "../shared/FilterChips";
 import Tag from "../shared/Tag";
 import { daysBetween, formatDateKey, formatDaysAway } from "../shared/campus-time";
 import { OPPORTUNITY_MAJORS, type Opportunity, type OpportunityType } from "./opportunities-data";
@@ -27,13 +28,8 @@ const TYPE_TAG_BY_TYPE: Record<OpportunityType, { label: string; tone: TagTone }
 
 const MAJOR_LABEL_BY_KEY = new Map<string, string>(OPPORTUNITY_MAJORS.map((major) => [major.key, major.label]));
 
-// Chip-shaped button/link for the Opportunities tab (also used by the board's reset button).
-// Hover lifts into a bigger shadow, press sinks back; focus ring stays visible for keyboard users.
-export const OPPORTUNITY_CHIP_BUTTON_CLASS =
-  "inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border-2 border-nb-ink bg-nb-white text-nb-ink shadow-nb-sm font-mono text-xs sm:text-[13px] font-black tracking-[0.08em] uppercase cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb active:translate-x-0.5 active:translate-y-0.5 motion-reduce:transition-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-nb-pink";
-
-// Shrinks the shared Tag for the majors row (! wins over Tag's own size classes)
-const SMALL_TAG_CLASS = "!px-2.5 !py-0.5 !text-[11px]";
+// The link out uses the hub chip look, size and focus ring
+const LINK_OUT_CLASS = `${HUB_CHIP_CLASS} ${HUB_CHIP_IDLE_CLASS}`;
 const ROW_LABEL_CLASS = "font-nb-mono text-[11px] font-bold uppercase tracking-[0.14em] text-nb-muted";
 
 // ===== HELPER FUNCTIONS =====
@@ -98,7 +94,7 @@ export default function OpportunityCard({ opportunity, todayKey }: OpportunityCa
             <ul className="flex flex-wrap gap-1.5 m-0 p-0 list-none">
               {opportunity.forMajors.map((majorKey) => (
                 <li key={majorKey} title={MAJOR_LABEL_BY_KEY.get(majorKey)}>
-                  <Tag className={SMALL_TAG_CLASS}>{majorKey}</Tag>
+                  <Tag>{majorKey}</Tag>
                 </li>
               ))}
             </ul>
@@ -111,10 +107,10 @@ export default function OpportunityCard({ opportunity, todayKey }: OpportunityCa
         href={opportunity.url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`mt-auto self-start ${OPPORTUNITY_CHIP_BUTTON_CLASS}`}
+        className={`mt-auto self-start ${LINK_OUT_CLASS}`}
       >
         Details &amp; how to apply
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only">: {opportunity.title} (opens in a new tab)</span>
         <ArrowUpRight size={15} strokeWidth={2.8} aria-hidden="true" />
       </a>
     </article>

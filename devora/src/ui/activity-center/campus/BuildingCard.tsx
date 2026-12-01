@@ -60,7 +60,7 @@ export default function BuildingCard({ building }: { building: CampusBuilding })
           {hiddenInsideItems.length > 0 ? (
             <details className="group mt-2">
               <summary
-                className={`inline-flex items-center gap-1 min-h-[32px] cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-sm font-nb-mono text-xs font-bold tracking-[0.08em] uppercase text-nb-ink underline decoration-2 underline-offset-2 ${NB_FOCUS}`}
+                className={`inline-flex items-center gap-1 min-h-[44px] cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-sm font-nb-mono text-xs font-bold tracking-[0.08em] uppercase text-nb-ink underline decoration-2 underline-offset-2 ${NB_FOCUS}`}
               >
                 <span className="group-open:hidden">Show all {building.whatsInside.length}</span>
                 <span className="hidden group-open:inline">Show fewer</span>

@@ -124,7 +124,7 @@ export default function ServicesAndHours({ openStatusById, openNowCount }: Servi
           statusTag="SERVICES // 0_MATCH"
           title="Nothing matches"
           description="Try another word or clear the filter."
-          action={<NbButton onClick={resetSearchAndFilter}>Clear search and filter</NbButton>}
+          action={<NbButton onClick={resetSearchAndFilter}>Clear filters</NbButton>}
         />
       )}
     </section>

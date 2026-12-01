@@ -7,6 +7,8 @@
 
 import { Search, X } from "lucide-react";
 
+import { NB_FOCUS } from "@/ui/shared/design-law/nb-parts";
+
 // ===== NAMED CONSTANTS =====
 
 // Manipulate here: cap on typed search length (keeps matching cheap)
@@ -50,7 +52,7 @@ export default function HubSearch({
 }: HubSearchProps) {
   return (
     // min-w (not flex-basis) so the field keeps its pill shape in row and column layouts alike
-    <label className="flex items-center gap-2 flex-1 min-w-[min(100%,260px)] max-w-[420px] min-h-[44px] px-4 rounded-full border-2 border-nb-ink bg-nb-white text-nb-muted shadow-nb-sm focus-within:border-nb-orange">
+    <label className="flex items-center gap-2 flex-1 min-w-[min(100%,260px)] max-w-[420px] min-h-[44px] px-4 rounded-full border-2 border-nb-ink bg-nb-white text-nb-muted shadow-nb-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-nb-pink">
       <Search size={16} aria-hidden="true" className="flex-shrink-0" />
       <span className="sr-only">{label}</span>
       <input
@@ -66,7 +68,7 @@ export default function HubSearch({
           type="button"
           aria-label="Clear search"
           onClick={() => onChange("")}
-          className="grid place-items-center w-6 h-6 flex-shrink-0 rounded-full bg-nb-paper text-nb-ink cursor-pointer"
+          className={`grid place-items-center w-6 h-6 flex-shrink-0 rounded-full bg-nb-paper text-nb-ink cursor-pointer ${NB_FOCUS}`}
         >
           <X size={14} aria-hidden="true" />
         </button>
