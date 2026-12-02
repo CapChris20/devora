@@ -1,7 +1,7 @@
 # Devora — Manual Test Cases (ENGR 492 Capstone)
 
 **Run date:** December 2, 2026  **Build tested:** `main` @ `5739663` (live at https://devora-umich.vercel.app); fixes retested on `6e816e8`
-**Result:** 45 test cases — **44 Pass (2 after fixes)**, **1 Fail**
+**Result:** 46 test cases — **45 Pass (2 after fixes)**, **1 Fail**
 
 ## How these were run
 
@@ -58,8 +58,9 @@ IDs reuse the SDS numbering where a case already existed (GR-x, SG-x); new cases
 | HUB-3 | Campus Hub | Faculty search (Emulator) | Faculty → search "CIS 350" | List narrows to faculty who teach it | Faculty tab listed 126 faculty; searching "CIS 350" narrowed it to 4 who teach it. | **Pass** |
 | HUB-4 | Campus Hub | New tabs: Courses, Campus, Opportunities (Emulator) | Open each tab; toggle Free tutoring; search Opportunities | All load with counts; filters and search work; Campus shows open-now | courses: SHOWING 202 OF 202 COURSES; Free tutoring on → SHOWING 24 OF 202; campus: SHOWING 28 OF 28 SERVICES; header: 12 PLACES OPEN RIGHT NOW; opportunities: SHOWING 17 OF 17 OPPORTUNITIES; search scholarship → SHOWING 5 OF 17 | **Pass** |
 | SET-1 | Settings | Public profile switch (Emulator) | Settings → Public profile off → reload → check another student's grid → switch back on | Stays off after reload; hidden from others; reappears when on | Alex's grid before: Taylor Brooks, Jordan Lee, Sam Patel. Sam switched "Public profile" off; after Sam reloaded Settings the switch was still off; Alex's grid then showed: Taylor Brooks, Jordan Lee. Sam switched it back on → Alex's grid: Taylor Brooks, Jordan Lee, Sam Patel. | **Pass** |
-| ACC-1 | Account | Deactivate account (Emulator) | Settings → Danger Zone → Deactivate account → Yes, deactivate | Hidden from the Discovery Grid; reactivate option shown | Pressed Deactivate account → inline confirmation "DANGER ZONE Deactivate hides you from Discovery but keeps your data. Delete removes your profile, photo, and login — that can't be undone. Deactivate …" → "Yes, deactivate". Taylor stayed on /settings and now sees a Reactivate account button. Alex's grid: before Taylor Brooks, Jordan Lee, Sam Patel; after Jordan Lee, Sam Patel. Not verified: signing in again while deactivated should open /auth/deactivated (that redirect is in sign-in-actions.ts), but the emulator sign-in window did not complete reliably for this step, so the test stayed on /auth/login without a result. | **Pass** |
+| ACC-1 | Account | Deactivate account (Emulator) | Settings → Danger Zone → Deactivate account → Yes, deactivate | Hidden from the Discovery Grid; reactivate option shown | Pressed Deactivate account → inline confirmation "DANGER ZONE Deactivate hides you from Discovery but keeps your data. Delete removes your profile, photo, and login — that can't be undone. Deactivate …" → "Yes, deactivate". Taylor stayed on /settings and now sees a Reactivate account button. Alex's grid: before Taylor Brooks, Jordan Lee, Sam Patel; after Jordan Lee, Sam Patel. Signing back in while deactivated is covered by ACC-3. | **Pass** |
 | ACC-2 | Account | Delete account (Emulator) | Settings → Danger Zone → Delete account → type "delete" (wrong), then "DELETE" → Yes, delete forever | Wrong phrase refused; correct phrase deletes login, profile and card; gone from the grid | Typed "delete" (lowercase) → refused with "Type DELETE in all caps to confirm." and nothing was deleted. Typed "DELETE" → "Yes, delete forever" → Google re-sign-in window completed → Sam's profile document deleted and the login account was removed ~25 s after confirming; Sam ended on /settings. Alex's grid afterwards: Jordan Lee. Note: deletion runs for several seconds in the browser; an earlier attempt where the tab closed early left the login without a profile. | **Pass** |
+| ACC-3 | Account | Sign in while deactivated, then reactivate (SDS SG-5) (Emulator) | Deactivate → sign out → sign back in → Reactivate | Lands on the "Account deactivated" screen; Reactivate returns to the grid and the student is visible again | Taylor deactivated (Alex's grid then: nobody), signed out, and signed back in → landed on /auth/deactivated: "Account deactivated Your profile is hidden from other students. Reactivate to show up for classmates again. Your data is still here until you delete t". Pressed "Reactivate" → /find-students; Alex's grid now: Taylor Brooks. | **Pass** |
 | THEME-1 | Appearance | Dark/light choice persists (Live site) | Homepage → theme switch → reload | Stays in the chosen mode after reload | default dark → after toggle light → after reload light; "Built to find your people" background rgb(255, 255, 255) | **Pass** |
 | THEME-2 | Appearance | Homepage paper sections follow dark mode (Live site) | Switch to dark mode; check "Built to find your people" | Section is dark in dark mode, white in light mode | in dark mode "Built to find your people" background is rgb(28, 24, 28) (light mode was rgb(255, 255, 255)) | **Pass** |
 | RESP-1 | Responsive | Phone layout (Live site) | iPhone 13 (390 px): /home, /auth/login, /faqs-page, /privacy-page | Pages load with no sideways scrolling | iPhone 13 (390px): /home HTTP 200, no sideways scroll; /auth/login HTTP 200, no sideways scroll; /faqs-page HTTP 200, no sideways scroll; /privacy-page HTTP 200, no sideways scroll | **Pass** |
@@ -93,14 +94,10 @@ IDs reuse the SDS numbering where a case already existed (GR-x, SG-x); new cases
 - Messages have no navbar unread count; unread chats show a dot in the inbox (MSG-5). Connection requests do get a navbar badge (CONN-4).
 - SDS GR-2 (filter pills could not be clicked) now passes.
 
-## Not covered
+## Manual checks for the team
 
-- **Real UMich Google SSO on the live site** (SDS SG-1 to SG-7): needs a real UMich login with Duo, so it cannot be automated. The same sign-in code and blocking functions were exercised on the emulator (AUTH-1, AUTH-2, AUTH-4). To close this on the live site, sign in once yourself with a UMich account, and once with a Gmail account (once `6e816e8` is deployed, expect "Only University of Michigan…", see issue #3).
-- **Signing in while deactivated** (SDS SG-5): the deactivated screen redirect was not confirmed (see ACC-1). Check it by hand: deactivate, sign out, sign back in, and expect the "account deactivated" screen.
-- **Push notifications** (Cloud Functions `notifyOn…`): they loaded in the emulator, but delivering to a phone needs a real device.
-- **Firestore latency / offline states** (SDS GR-4, GR-5): not simulated.
+These need a real person or device, so they were not automated:
 
-## Test-environment notes (not app bugs)
-
-- The emulator's Google account window sometimes closed without finishing the first sign-in. A retry always worked. This is emulator automation flakiness, not app behavior.
-- Several first-pass "fails" were wrong checks in the test script (uppercase text, a selector that matched the navbar). Each was re-run with a corrected check before the result above was recorded.
+- **Live UMich sign-in:** on https://devora-umich.vercel.app, sign in with a real UMich Google account (UMich SSO + Duo), then try a Gmail account. After the fixes are deployed, the Gmail attempt should show "Only University of Michigan (@umich.edu or @umd.umich.edu) email addresses are allowed." (SDS SG-1 to SG-7.)
+- **Push notifications:** with Devora installed on a phone, have a teammate send a connection request and a message; each should arrive as a notification.
+- **Slow / offline network** (SDS GR-4, GR-5): not simulated in this run.
