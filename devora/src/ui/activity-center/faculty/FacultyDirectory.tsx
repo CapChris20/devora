@@ -1,4 +1,4 @@
-// Campus Hub "Faculty" tab: every CECS faculty member as a card, with department chips and search.
+// Campus Hub "Faculty" tab: every CECS, math and science faculty member as a card, with department chips and search.
 // Search matches name, course code, research area, or title. Courses that have Devora study groups
 // link into the Study Groups tab with that course pre-selected. Styles: faculty.css (fd- classes).
 
@@ -45,7 +45,7 @@ export default function FacultyDirectory() {
     const textById = new Map<string, string>();
     for (const member of FACULTY_MEMBERS) {
       const courseText = member.coursesTaught.map(normalizeCourseCode).join(" ");
-      const combinedText = [member.fullName, member.title, ...member.researchAreas, ...member.coursesTaught, courseText]
+      const combinedText = [member.fullName, member.title, ...member.researchAreas, ...member.teachingAreas, ...member.coursesTaught, courseText]
         .join(" ")
         .toLowerCase();
       textById.set(member.id, combinedText);
@@ -91,7 +91,7 @@ export default function FacultyDirectory() {
     <div className="fd-root">
       {/* 5. Header */}
       <header className="fd-header">
-        <h2 className="fd-heading">CECS Faculty</h2>
+        <h2 className="fd-heading">Faculty</h2>
         <p className="fd-sub">
           Who teaches what, where their office is, and what they research. Reviews open on Rate My Professors.
         </p>

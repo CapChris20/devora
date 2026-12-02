@@ -1816,5 +1816,3182 @@
   "description": "A guided design project course where student teams propose design projects, design a device, system or process related to bioengineering and conduct evaluative experiments and/or construct a…",
   "prerequisites": "BENG 325 and BENG 300 and BENG 351 and BENG 370 and (BENG 375 or BENG 381) and BENG 364",
   "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/beng/"
+ },
+ {
+  "code": "MATH 080",
+  "title": "Introductory Algebra",
+  "credits": 3,
+  "department": "MATH",
+  "description": "The Developmental Mathematics sequence (MATH 080, MATH 090) is offered as a service to students who need extra preparation in mathematics.",
+  "prerequisites": "Math Placement with a score of 080",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 090",
+  "title": "Intermediate Algebra",
+  "credits": 3,
+  "department": "MATH",
+  "description": "The Developmental Mathematics sequence (MATH 080, MATH 090) is offered as a service to students who need extra preparation in mathematics.",
+  "prerequisites": "MATH 080 or Math Placement with a score of 090",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 100",
+  "title": "College Algebra for Calculus",
+  "credits": 4,
+  "department": "MATH",
+  "description": "College Algebra for Calculus (Math 100) is a semester-long course designed for students who plan on pursuing further science, technology, engineering, and mathematics (STEM) coursework that…",
+  "prerequisites": "MATH 080 or Math Placement with a score of 90 or Math Placement with a score of 100 or Math Placement with a score of 104 or Math Placement with a score of 105",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 1000",
+  "title": "College Algebra for Calculus with Studio",
+  "credits": 4,
+  "department": "MATH",
+  "description": "College Algebra for Calculus with Studio (Math 1000) is a semester-long course designed for students who plan on pursuing further science, technology, engineering, and mathematics (STEM)…",
+  "prerequisites": "Math Placement with a score of 090 or MATH 080; Coreq: MATH 1001",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 1001",
+  "title": "College Algebra for Calculus Studio",
+  "credits": 1,
+  "department": "MATH",
+  "description": "This course provides corequisite support for the companion class MATH 1000.",
+  "prerequisites": "Math Placement with a score of 090 or MATH 080; Coreq: MATH 1000",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 101",
+  "title": "Trigonometry for Calculus",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Trigonometry for Calculus (Math 101) is a semester-long course designed for students who plan on pursuing further science, technology, engineering, and mathematics (STEM) coursework that requires…",
+  "prerequisites": "MATH 100 or MATH 1000 or MATH 104 or MATH 1040",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 104",
+  "title": "College Algebra",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Topics include equations and inequalities; linear, quadratic, polynomial, rational, logarithmic and exponential functions along with their graphs and applications; and systems of linear inequalities.",
+  "prerequisites": "MATH 090 or Math Placement with a score of 100 or Math Placement with a score of 104 or Math Placement with a score of 105",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 1040",
+  "title": "College Algebra with Studio",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Topics include equations and inequalities; linear, quadratic, polynomial, rational, logarithmic and exponential functions along with their graphs and applications; and systems of linear inequalities.",
+  "prerequisites": "MATH 080 or Math Placement with a score of 090; Coreq: MATH 1041",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 1041",
+  "title": "College Algebra Studio",
+  "credits": 1,
+  "department": "MATH",
+  "description": "This course provides corequisite support for the companion class MATH 1040.",
+  "prerequisites": "Math Placement with a score of 090; Coreq: MATH 1040",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 105",
+  "title": "Pre-Calculus",
+  "credits": 4,
+  "department": "MATH",
+  "description": "The primary purpose of this course is to prepare students for success in Calculus.",
+  "prerequisites": "MATH 090 or Math Placement with a score of 105",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 113",
+  "title": "Calc I for Biology & Life Sci",
+  "credits": 4,
+  "department": "MATH",
+  "description": "This course develops basic concepts of Calculus from the perspectives of Biology and Life Sciences.",
+  "prerequisites": "MATH 105 or MATH 104 or MATH 1040 or MATH 100 or MATH 1000 or Math Placement with a score of 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 114",
+  "title": "Calc II for Biology & Life Sci",
+  "credits": 4,
+  "department": "MATH",
+  "description": "The topics of this course include advanced methods of integration (integration by parts, partial fraction), modeling with differential equations, some elementary differential equations, matrix…",
+  "prerequisites": "MATH 113 or MATH 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 115",
+  "title": "Calculus I",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Calculus is the study of change and accumulation in continuously variable quantities.",
+  "prerequisites": "MATH 105 or (MATH 104 and MATH 1045) or (MATH 100 and MATH 1045) or (MATH 1000 and MATH 1045) or (MATH 104 and MATH 101) or (MATH 100 and MATH 101) or (MATH 1000 and MATH 101) or Math Placement with a score of 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 1151",
+  "title": "Calculus I Studio",
+  "credits": 1,
+  "department": "MATH",
+  "description": "This course provides corequisite support for the companion class MATH 115.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 116",
+  "title": "Calculus II",
+  "credits": 4,
+  "department": "MATH",
+  "description": "This course continues the study of Calculus from Math 115, including applications and techniques of integration, improper integrals, parametric equations, polar coordinates, and sequences and…",
+  "prerequisites": "MATH 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 131",
+  "title": "Conceptual Mathematics",
+  "credits": 4,
+  "department": "MATH",
+  "description": "The purpose of Math 131 is to develop an awareness of the use of mathematics in the world around us.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 215",
+  "title": "Calculus III",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Vectors in the plane and space, vector-valued functions and curves, functions of several variables including limits, continuity, partial differentiation and the chain rule, multiple integrals and…",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 227",
+  "title": "Introduction to Linear Algebra",
+  "credits": 3,
+  "department": "MATH",
+  "description": "An introduction to the theory and methods of linear algebra with matrices.",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 228",
+  "title": "Diff Eqns with Linear Algebra",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Differential Equations with Linear Algebra This course provides an introduction to ordinary differential equations.",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 276",
+  "title": "Discrete Math Meth Comptr Engr",
+  "credits": 4,
+  "department": "MATH",
+  "description": "An introduction to fundamental concepts of discrete mathematics for computer engineering.",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 300",
+  "title": "Math Lang Proof & Struct",
+  "credits": 3,
+  "department": "MATH",
+  "description": "A required course for students completing a Mathematics concentration, this course is also a prerequisite for many upper-level Mathematics courses.",
+  "prerequisites": "MATH 217 or MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 325",
+  "title": "Probability",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Brief overview of summary and display of data, probability concepts, discrete and continuous random variables and associated probability models, expectation, independent random variables,…",
+  "prerequisites": "MATH 114 or MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 331",
+  "title": "Survey of Geometry",
+  "credits": 3,
+  "department": "MATH",
+  "description": "A development of Euclidean geometry as a formal axiom system and an introduction to non-Euclidean geometries and to Transformational Geometry.",
+  "prerequisites": "MATH 116 and (MATH 200 or MATH 300)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 335",
+  "title": "Mathematical Interest Theory",
+  "credits": 4,
+  "department": "MATH",
+  "description": "This introductory course is designed to lay the foundation for understanding the mathematical theory of interest, emphasizing both theoretical underpinnings and practical applications.",
+  "prerequisites": "MATH 116",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 381",
+  "title": "Mathematics for Elementary Teachers 1: Attribution, Geometry, and Measurement",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This inquiry-based laboratory course intends to support the learning of elementary educators (birth to grade 6) in foundations of attribute concepts; including sorting, comparing, and representing…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 382",
+  "title": "Mathematics for Elementary Teachers 2: Early Number Concepts",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This inquiry-based laboratory course intends to support the learning of early childhood educators (birth to grade 3) in foundations of number concepts; including counting, quantity comparison,…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 383",
+  "title": "Mathematics for Teachers III: Whole Numbers and Operations",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course is designed to provide future teachers with opportunities to develop the mathematical understandings crucial to the teaching of whole numbers and operations concepts in the elementary…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 384",
+  "title": "Mathematics for Teachers IV: Fractions and Operations",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course is designed to provide future teachers with opportunities to develop the mathematical understandings crucial to the teaching of fractions and operations concepts in the elementary grades.",
+  "prerequisites": "MATH 383",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 387",
+  "title": "Math for Middle Grade Teachers",
+  "credits": 3,
+  "department": "MATH",
+  "description": "The purpose of this course is to provide future middle grades mathematics teachers with foundational knowledge of mathematics they will teach.",
+  "prerequisites": "MATH 384",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 390",
+  "title": "Topics in Mathematics",
+  "credits": "1-3",
+  "department": "MATH",
+  "description": "A course designed to offer selected topics in different areas of mathematics.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 390E",
+  "title": "Topics in Mathematics",
+  "credits": 3,
+  "department": "MATH",
+  "description": "TOPIC TITLE: Preparation for Industrial Careers PIC Math prepares mathematical science students for industrial careers by engaging them in research problems that come directly from industry.",
+  "prerequisites": "MATH 200 or MATH 205 or MATH 215 or MATH 216 or MATH 217 or MATH 227 or MATH 276",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 391",
+  "title": "Topics in Mathematics Edu",
+  "credits": "1-3",
+  "department": "MATH",
+  "description": "A course designed to offer selected topics in mathematics related to K-12 education.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 395",
+  "title": "Elementary Number Theory",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Properties of the integers, the division algorithm, Euclid's algorithm, Fermat's theorems, unique factorization of integers into primes, congruences, arithmetic functions, Diophantine equations,…",
+  "prerequisites": "MATH 215 or MATH 227 or MATH 228 or MATH 276",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 396",
+  "title": "Introduction to Cryptography",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course discusses ways of encrypting information, a function which is vital to economics, defense and the empowerment of society.",
+  "prerequisites": "MATH 215 or MATH 227 or MATH 228 or MATH 276",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 399",
+  "title": "Independent Studies in Math",
+  "credits": "1-4",
+  "department": "MATH",
+  "description": "Independent study in mathematics for topics at the junior level.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 4000",
+  "title": "Capstone in Mathematics",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Math 4000 is the Capstone course in Mathematics, covering an advanced topic in Mathematics determined by the instructor.",
+  "prerequisites": "MATH 300",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 404",
+  "title": "Dynamical Systems",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course is an introduction to nonlinear dynamics and chaos with applications taken from engineering and the sciences.",
+  "prerequisites": "MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 412",
+  "title": "Introduction to Modern Algebra",
+  "credits": 4,
+  "department": "MATH",
+  "description": "This course covers an introduction to group theory, ring theory and field theory.",
+  "prerequisites": "MATH 300 and MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 413",
+  "title": "Linear Algebra",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Vector spaces, linear transformations and matrices, determinants, inner product spaces, bilinear and quadratic forms, Hamilton-Cayley theorem, eigenvalues and eigenvectors, and spectral theorem.",
+  "prerequisites": "MATH 300 and (MATH 217 or MATH 227)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 420",
+  "title": "Stochastic Processes",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Review of distribution theory.",
+  "prerequisites": "MATH 325 or STAT 325 or IMSE 317 or ME 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 423",
+  "title": "Applied Linear Algebra",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Review of elementary linear algebra concepts followed by the study of Gaussian elimination and solutions of systems of equations, matrix factorizations, inverses, vector spaces and subspaces,…",
+  "prerequisites": "MATH 228 and MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 425",
+  "title": "Statistical Inference",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Statistical inference applies probability theory to draw conclusions about a population when given information only from a sample.",
+  "prerequisites": "MATH 325 or STAT 325 or IMSE 317 or ME 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 435",
+  "title": "Mathematics of Finance",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Introduction to Mathematics of Finance This introductory course is designed for students aiming to pursue careers in finance, actuarial science, and economics.",
+  "prerequisites": "MATH 325",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 442",
+  "title": "Geometry for Teachers",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Properties of two and three-dimensional figures are covered, including congruence, symmetry, transformation, and measurement.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 443",
+  "title": "Algebra for Teachers",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Algebraic structure is emphasized, especially as it relates to arithmetic.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 444",
+  "title": "Data Anlsys,Prob&Stat forTchrs",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Concepts of probability using both experimental and theoretical models are considered with an emphasis on the use of probability models to describe physical phenomena and to make and interpret…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 449",
+  "title": "Concepts of Calc for Teachers",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Concepts of Calculus for Teachers focuses on calculus concepts appropriate for middle school mathematics teachers and teacher-candidates.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 451",
+  "title": "Advanced Calculus",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Topics for this course include properties of the real number system, point set theory for the real line and the Bolzano-Weierstrass theorem, sequences, functions of one variable, limits and…",
+  "prerequisites": "MATH 300 and MATH 228 and MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 452",
+  "title": "Advanced Calculus II",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Includes the rigorous study of functions of two and more variables, partial differentiation and multiple integration.",
+  "prerequisites": "MATH 451",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 454",
+  "title": "Fourier Series and Boundary Value Problems",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Fourier series and integrals.",
+  "prerequisites": "MATH 228 and MATH 215",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 455",
+  "title": "Functions of a Complex Variable with Applications",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Complex number system.",
+  "prerequisites": "MATH 228 and MATH 215",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 458",
+  "title": "Introduction to Wavelets",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course will introduce the students to theory and application of wavelets using linear algebra.",
+  "prerequisites": "MATH 217 or MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 462",
+  "title": "Mathematical Modeling",
+  "credits": 3,
+  "department": "MATH",
+  "description": "The processes of constructing, implementing, and evaluating mathematical models of \"real world\" phenomena are investigated.",
+  "prerequisites": "MATH 215 and (MATH 227 or MATH 228)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 472",
+  "title": "Introduction to Computational Mathematics",
+  "credits": 3,
+  "department": "MATH",
+  "description": "This course is an introduction to computational mathematics, a branch of mathematics that focuses on methods and procedures used to solve mathematical problems using computers.",
+  "prerequisites": "MATH 227 or MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 473",
+  "title": "Matrix Computation",
+  "credits": 3,
+  "department": "MATH",
+  "description": "A study of the most effective methods for finding the numerical solution of problems which can be expressed in terms of matrices, including simultaneous linear equations, orthogonal projections…",
+  "prerequisites": "MATH 217 or MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 486",
+  "title": "Sec School Math for Teachers",
+  "credits": 3,
+  "department": "MATH",
+  "description": "Basic concepts, relationships, generalizations, and applications from the secondary school mathematics curriculum are discussed both from an advanced viewpoint and from the standpoint of the learner.",
+  "prerequisites": "MATH 217 or MATH 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 492",
+  "title": "Introduction to Topology",
+  "credits": 4,
+  "department": "MATH",
+  "description": "Metric spaces, topological spaces, continuous maps, connectedness, compactness, separation axioms.",
+  "prerequisites": "MATH 300",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "MATH 499",
+  "title": "Independent Studies in Math",
+  "credits": "1-4",
+  "department": "MATH",
+  "description": "Independent study in mathematics for topics at the senior level.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/math/"
+ },
+ {
+  "code": "STAT 263",
+  "title": "Introduction to Statistics",
+  "credits": 3,
+  "department": "STAT",
+  "description": "This algebra-based introduction to statistics is designed to provide students from various majors with a foundational understanding of statistical concepts and techniques.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 301",
+  "title": "Biostatistics I",
+  "credits": 4,
+  "department": "STAT",
+  "description": "This course focuses on statistical techniques and applications for biological and life sciences, as well as the relevant mathematical aspects of these statistical techniques.",
+  "prerequisites": "MATH 113 or MATH 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 305",
+  "title": "Introduction to Data Science for All",
+  "credits": 3,
+  "department": "STAT",
+  "description": "With the growing availability of data, companies, governments, and nonprofits alike are striving to convert this data into insightful knowledge.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 325",
+  "title": "Applied Statistics I",
+  "credits": 4,
+  "department": "STAT",
+  "description": "This course studies the principles and applications of statistics.",
+  "prerequisites": "MATH 113 or MATH 115",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 327",
+  "title": "Statistical Computing",
+  "credits": 3,
+  "department": "STAT",
+  "description": "This course focuses on computational techniques that are crucial for statistics applications.",
+  "prerequisites": "STAT 325 or (STAT 301 and STAT 305)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 330",
+  "title": "Introduction to Survey Sampling",
+  "credits": 3,
+  "department": "STAT",
+  "description": "An introduction to survey sampling techniques assuming only a limited knowledge of higher-level mathematics.",
+  "prerequisites": "STAT 301 or STAT 325 or MATH 425 or IMSE 317 or ME 364",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 390",
+  "title": "Topics in Applied Statistics",
+  "credits": 3,
+  "department": "STAT",
+  "description": "A course designed to offer selected topics in applied statistics.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 430",
+  "title": "Applied Regression Analysis",
+  "credits": 3,
+  "department": "STAT",
+  "description": "Topics include single variable linear regression, multiple linear regression and polynomial regression.",
+  "prerequisites": "STAT 325 or MATH 425 or IMSE 317 or ME 364 or (STAT 301 and STAT 305)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 431",
+  "title": "Machine Learning and Computational Statistics",
+  "credits": 4,
+  "department": "STAT",
+  "description": "Computational models trained with high dimensional data are increasingly important in industry and many academic disciplines.",
+  "prerequisites": "STAT 325 or MATH 325 or IMSE 317 or ME 364 or (STAT 301 and STAT 305)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 440",
+  "title": "Design and Analysis of Experiments",
+  "credits": 3,
+  "department": "STAT",
+  "description": "An introduction to the basic methods of designed experimentation.",
+  "prerequisites": "STAT 301 or STAT 325 or MATH 425 or IMSE 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 455",
+  "title": "Environmental Statistics",
+  "credits": 3,
+  "department": "STAT",
+  "description": "The primary objective of the course is to teach students majoring in the environmental and biological sciences how to make data-driven decisions with statistics.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 460",
+  "title": "Time Series Analysis",
+  "credits": 3,
+  "department": "STAT",
+  "description": "An introduction to time series, including trend effects and seasonality, while assuming only a limited knowledge of higher-level mathematics.",
+  "prerequisites": "STAT 430",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "STAT 490",
+  "title": "Topics in Applied Statistics",
+  "credits": 3,
+  "department": "STAT",
+  "description": null,
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/stat/"
+ },
+ {
+  "code": "PHYS 125",
+  "title": "Introductory Physics I",
+  "credits": 3,
+  "department": "PHYS",
+  "description": "Part I of a non-calculus, introductory, survey of physics.",
+  "prerequisites": "MATH 105* or MATH 113* or MATH 115* or Math Placement with a score of 113; Coreq: PHYS 125L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 126",
+  "title": "Introductory Physics II",
+  "credits": 3,
+  "department": "PHYS",
+  "description": "A continuation of PHYS 125.",
+  "prerequisites": "PHYS 125 or PHYS 150; Coreq: PHYS 126L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 150",
+  "title": "General Physics I",
+  "credits": 3,
+  "department": "PHYS",
+  "description": "Part I of an integrated, two-semester, calculus-based treatment of physics, with emphasis on the solution of physical problems through the understanding of a few basic concepts.",
+  "prerequisites": "MATH 115* or Math Placement with a score of 116; Coreq: PHYS 150L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 151",
+  "title": "General Physics II",
+  "credits": 3,
+  "department": "PHYS",
+  "description": "A continuation of PHYS 150.",
+  "prerequisites": "(PHYS 125 or PHYS 150) and MATH 116*; Coreq: PHYS 151L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 260",
+  "title": "Instrumentation and Computing for Physicists",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "An introduction to electronic and computational tools used in experimental physics.",
+  "prerequisites": "PHYS 126* or PHYS 151*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 302",
+  "title": "Biomedical Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "An interdisciplinary course that combines the principles of physics with applications in medicine and biology.",
+  "prerequisites": "PHYS 126 or PHYS 151",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 305",
+  "title": "Quantum Mechanics I",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "Reviews experiments demonstrating the atomic nature of matter, wave-particle duality, the uncertainty principle, the Schrödinger wave equation, properties of the electron, the nuclear atom, spin,…",
+  "prerequisites": "(PHYS 126 or PHYS 151) and (MATH 116 or Math Placement with a score of 215)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 314",
+  "title": "Computational Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "An introduction to numerical and computational techniques in physics and astronomy.",
+  "prerequisites": "(PHYS 126 or PHYS 151) and (MATH 205* or MATH 215*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 320",
+  "title": "Environmental Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "A survey of the applications of physical principles to the environment, and to the conversion, transfer, and use of energy.",
+  "prerequisites": "PHYS 126 or PHYS 151",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 360",
+  "title": "Instrumentation for Scientists",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "An introduction to the principles of electronic instrumentation used in scientific research.",
+  "prerequisites": "PHYS 126 or PHYS 151",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 370",
+  "title": "Mathematical Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "As introduction to those mathematical methods that are widely used in understanding the physical phenomena exhibited by nature.",
+  "prerequisites": "(MATH 205 or MATH 215 or Math Placement with a score of 215) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 390",
+  "title": "Current Topics in Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "A lecture course in a topic of current interest in physics.",
+  "prerequisites": "PHYS 305*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 401",
+  "title": "Classical Mechanics and Relativity",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "A study of the classical physics of the motions of single particles, systems of particles, and rigid bodies.",
+  "prerequisites": "(MATH 205 or MATH 215 or Math Placement with a score of 215) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 403",
+  "title": "Electricity and Magnetism",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "This course integrates the study of electricity and magnetism with optics, exploring physical principles, phenomena, and applications.",
+  "prerequisites": "(MATH 205 or MATH 215 or Math Placement with a score of 215) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 405",
+  "title": "Optics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "An upper-level physics course that explores advanced principles and applications of optics, for students in engineering, mathematics, and the physical sciences.",
+  "prerequisites": "(MATH 205 or Math Placement with a score of 215 or MATH 215) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 407",
+  "title": "Thermal and Statistical Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "A study of thermodynamic phenomena using the methods of statistical mechanics.",
+  "prerequisites": "(MATH 205 or MATH 215) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 416",
+  "title": "Biological Physics",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "A course based on the methodology of physics with particular emphasis on the applications of theoretical models and experimental methods to biological objects and systems.",
+  "prerequisites": "MATH 116 and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 421",
+  "title": "Astrophysics",
+  "credits": 3,
+  "department": "PHYS",
+  "description": "A calculus-based introduction to several major areas of modern astrophysics for students concentrating in the physical sciences, mathematics, and engineering.",
+  "prerequisites": "(PHYS 305 or ASTR 301 or ASTR 330) and (MATH 205 or MATH 215)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 422",
+  "title": "Biomedical Imaging",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "Biomedical imaging technologies provide noninvasive ways to capture the structure and function of the human body for the diagnosis and treatment of disease or physiological abnormality.",
+  "prerequisites": "PHYS 126 or PHYS 151",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 453",
+  "title": "Quantum Mechanics II",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "This course explores the fundamental principles and advanced concepts of quantum mechanics.",
+  "prerequisites": "(PHYS 126 or PHYS 151) and PHYS 305 and MATH 228",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 460",
+  "title": "Advanced Physics Laboratory",
+  "credits": 4,
+  "department": "PHYS",
+  "description": "Experiments in both classical and modern physics using contemporary techniques.",
+  "prerequisites": "PHYS 305* and PHYS 260",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 495",
+  "title": "Off-Campus Research",
+  "credits": "1-4",
+  "department": "PHYS",
+  "description": "Participation in ongoing experimental research at an off-campus laboratory.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 498",
+  "title": "Directed Studies in Physics",
+  "credits": "1-4",
+  "department": "PHYS",
+  "description": "Special topics in physics chosen by agreement between student and instructor.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "PHYS 499",
+  "title": "Laboratory Studies in Physics",
+  "credits": "1-4",
+  "department": "PHYS",
+  "description": "Experimental studies in physics selected by agreement between student and instructor.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/phys/"
+ },
+ {
+  "code": "CHEM 090",
+  "title": "Introduction to Chemistry",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "An introductory course in chemistry stressing fundamental principles of chemistry and the application of mathematics to chemistry and problem-solving.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 091",
+  "title": "Introduction to Chemistry II",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "The course is designed for the Chemistry 134/144 student whose background in chemistry is inadequate for success in 134/144.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 100",
+  "title": "Chemistry and Society",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "An introductory course for nonscientists that examines the way chemistry impacts our world.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 134",
+  "title": "General Chemistry IA",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "An introduction to chemical phenomena and principles with an emphasis on developing both an understanding of chemistry.",
+  "prerequisites": "MATH 100* or MATH 101* or MATH 1000* or MATH 1040* or MATH 104* or MATH 105* or MATH 113* or MATH 115* or Math Placement with a score of 105 or Math Placement with a score of 115; Coreq: CHEM 134L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 136",
+  "title": "General Chemistry IIA",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Continuation of CHEM 134.",
+  "prerequisites": "CHEM 134; Coreq: CHEM 136L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 225",
+  "title": "Organic Chemistry I",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "The initial course in organic chemistry.",
+  "prerequisites": "CHEM 136 or CHEM 146",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 226",
+  "title": "Organic Chemistry II",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A continuation of CHEM 225.",
+  "prerequisites": "CHEM 225",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 227",
+  "title": "Organic Chemistry Laboratory",
+  "credits": 2,
+  "department": "CHEM",
+  "description": "Development of the basic laboratory techniques of organic chemistry.",
+  "prerequisites": "CHEM 226*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 228",
+  "title": "Org Chem Lab for Chem/Bchm",
+  "credits": 2,
+  "department": "CHEM",
+  "description": "CHEM 228 incorporates chemical reactions and techniques for the synthesis, purification, and characterization of organic molecules.",
+  "prerequisites": "((CHEM 134 and CHEM 136) or (CHEM 144 and CHEM 146)) and CHEM 225 and CHEM 226*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 285",
+  "title": "Introduction to Glass Blowing",
+  "credits": 1,
+  "department": "CHEM",
+  "description": "A study of the nature, properties, and manufacture of glass.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 303",
+  "title": "Inorganic Chemistry I",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A study of the chemistry of the elements and their periodic relationship.",
+  "prerequisites": "CHEM 136 or CHEM 146",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 325",
+  "title": "Principles of Organic Chem",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "A one-semester introduction to the compounds of carbon, with an emphasis on structure, preparation, reactivity and characterization of different functional groups.",
+  "prerequisites": "CHEM 124 and (CHEM 136 or CHEM 146)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 343",
+  "title": "Analytical Chemistry for Life Sciences",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Analytical chemistry is a branch of chemistry focused on identification and quantitation of the chemical substances in a sample.",
+  "prerequisites": "CHEM 136",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 344",
+  "title": "Quantitative Analysis",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A survey of theory and practice of volumetric, gravimetric, electrometric and colorimetric analysis.",
+  "prerequisites": "CHEM 136 or CHEM 146; Coreq: CHEM 344L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 348",
+  "title": "Environmental Chemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Description of the concepts, principles, practices, and current problems in the chemistry of natural waters, the soil, and the atmosphere.",
+  "prerequisites": "CHEM 134 and CHEM 136",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 349",
+  "title": "Environmental Chem Laboratory",
+  "credits": 1,
+  "department": "CHEM",
+  "description": "Collection and analysis of air, water, soil, and organisms for pollutants such as noxious gases, heavy metals, and trace organics.",
+  "prerequisites": "CHEM 348* or ESCI 348*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 350",
+  "title": "Physical Chemistry for Life Sciences",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "CHEM 350 introduces the principles of physical chemistry most relevant to the life sciences and pre-health fields.",
+  "prerequisites": "BIOL 140 and CHEM 134 and CHEM 136 and (MATH 101 or MATH 105 or MATH 115)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 352",
+  "title": "Introduction to Toxicology",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "An introduction to the principles of toxicology with an emphasis on environmental toxicology.",
+  "prerequisites": "CHEM 225",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 368",
+  "title": "Physical Chemistry I",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Nature of the gaseous state, chemical thermodynamics, biochemical and chemical equilibria, Chemical kinetics, Chemical equilibrium, and statistical thermodynamics.",
+  "prerequisites": "CHEM 225 and MATH 115 and (PHYS 125 or PHYS 150)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 370",
+  "title": "Principles of Biochemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A concise yet comprehensive survey of biochemistry designed for non-biochemistry majors.",
+  "prerequisites": "BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 390",
+  "title": "Current Topics in Chemistry",
+  "credits": "1-3",
+  "department": "CHEM",
+  "description": "A course in special topics current to the field of chemistry.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 397",
+  "title": "Current Topics in Chemistry",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "A course for non-science majors which focuses on the interaction of chemistry and society.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 403",
+  "title": "Inorganic Chemistry II",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A study of coordination and organometallic compounds through the use of current theories.",
+  "prerequisites": "CHEM 303 and (CHEM 368* or CHEM 468)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 426",
+  "title": "Advanced Organic Chemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Spectral analysis, structure determination, reaction mechanisms, synthesis, stereochemistry, and other selected topics are discussed.",
+  "prerequisites": "CHEM 226 and CHEM 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 430",
+  "title": "Bioinorganic Chemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "This course examines the roles that metals play in biological systems, including the chemical principles that make metal ions well-suited for roles in protein structure, in redox catalysis and in…",
+  "prerequisites": "CHEM 136 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 435",
+  "title": "Green Chemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "An examination of green chemistry principles and methods used to assess and improve chemical processes with respect to environmental impact.",
+  "prerequisites": "CHEM 226 or CHEM 325",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 436",
+  "title": "Polymer Chemistry",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "The macromolecular concept is introduced and polymerization mechanisms are discussed.",
+  "prerequisites": "CHEM 226 and (CHEM 368* or CHEM 468)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 437",
+  "title": "Nano-Biotechnology",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "An introduction to the fundamentals of nanotechnology, nano-fabrication processes and its application in different fields with special attention to the life sciences.",
+  "prerequisites": "(CHEM 136 or CHEM 146) and (PHYS 126 or PHYS 151) and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 438",
+  "title": "Medicinal Chemistry: Drug Design & Development",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Medicinal chemistry concerns the discovery, the development, the identification and the interpretation of the mode of action of biologically active compounds at the molecular level.",
+  "prerequisites": "CHEM 225 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 447",
+  "title": "Instrumental Methods of Analys",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "A study of the theory, operation, and application of instrumental methods of chemical analysis including optical, magnetic, electrochemical, and separation techniques.",
+  "prerequisites": "CHEM 344",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 453",
+  "title": "Advanced Synthesis and Characterization Laboratory – Research Experience",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Synthesis of compounds that would illustrate recent developments in different organic and inorganic chemistry areas.",
+  "prerequisites": "CHEM 227 and CHEM 226 and CHEM 447",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 469",
+  "title": "Physical Chemistry II",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "From classical to quantum mechanics, quantum theory, using quantum mechanics on a simple system, particles in a box and the real world, the quantum mechanical model for the vibration and rotation…",
+  "prerequisites": "CHEM 368",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 470",
+  "title": "Biochemistry I",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "Biochemistry I explores the structure/function relationships of the four major types of biomolecules, including carbohydrates, nucleic acids, and lipids, with an emphasis on proteins and enzyme…",
+  "prerequisites": "BIOL 130 and BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 471",
+  "title": "Biochemistry II",
+  "credits": 4,
+  "department": "CHEM",
+  "description": "BCHM 471 delves into advanced biochemical processes vital to life.",
+  "prerequisites": "BCHM 470 or CHEM 470 or BIOL 470",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 472",
+  "title": "Biochemistry Laboratory I",
+  "credits": 2,
+  "department": "CHEM",
+  "description": "Biochemistry Laboratory I combines a blend of theoretical knowledge and hands-on experience.",
+  "prerequisites": "(BIOL 470* or BCHM 470* or CHEM 470*) and BCHM 210",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 473",
+  "title": "Biochemistry Laboratory II",
+  "credits": 2,
+  "department": "CHEM",
+  "description": "This advanced laboratory class further develops experimental skills to examine receptors, ligands, and signal cascades.",
+  "prerequisites": "(BCHM 471* or BIOL 471* or CHEM 471*) and (BCHM 472 or BIOL 472 or CHEM 472)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 481",
+  "title": "Physicochemical Measurements",
+  "credits": 2,
+  "department": "CHEM",
+  "description": "This course requires laboratory work including measurements of properties of pure liquids and solutions, studies of phase equilibria, thermochemical measurements, and analysis of atomic and…",
+  "prerequisites": "CHEM 469*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 490",
+  "title": "Topics in Chemistry",
+  "credits": "1-3",
+  "department": "CHEM",
+  "description": "Examination of problems and issues in selected areas of chemistry.",
+  "prerequisites": "CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 490D",
+  "title": "Topics in Chemistry",
+  "credits": 3,
+  "department": "CHEM",
+  "description": "Topic: Bioinorganic Chemistry.",
+  "prerequisites": "CHEM 226 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 495",
+  "title": "Off-Campus Research Participat",
+  "credits": "1-3",
+  "department": "CHEM",
+  "description": "Participation in ongoing experimental research at an off-campus laboratory.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 497",
+  "title": "Seminar in Chemistry",
+  "credits": 1,
+  "department": "CHEM",
+  "description": "Weekly seminars on topics of current chemical interest presented by faculty members, guest lecturers or students.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 498",
+  "title": "Readings in Chemistry",
+  "credits": "1-3",
+  "department": "CHEM",
+  "description": "Library research in a specific area of chemistry performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "CHEM 499",
+  "title": "Laboratory Research in Chem",
+  "credits": "1-3",
+  "department": "CHEM",
+  "description": "Directed laboratory research performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/chem/"
+ },
+ {
+  "code": "BIOL 100",
+  "title": "Principles of Biology",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "A lecture course introducing non-science concentrators to major areas of biology, including cell biology, genetics, human physiology, plant biology, ecology, and evolution.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 103",
+  "title": "Anatomy and Physiology I",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The structural and functional relationships of the human body at the cellular, tissue, organ, and system levels are analyzed.",
+  "prerequisites": "Coreq: BIOL 103L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 105",
+  "title": "Anatomy and Physiology II",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The major anatomical parts of the cardiovascular, respiratory, reproductive, endocrine, nervous, and urinary systems of the human body are identified and related to the physiological activities of…",
+  "prerequisites": "BIOL 103; Coreq: BIOL 105L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 120",
+  "title": "The Science of Life",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "BIOL/NSCI 120 allows students to develop the skills, understanding and knowledge necessary to become citizen scientists.",
+  "prerequisites": "Coreq: BIOL 120L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 130",
+  "title": "Intro Org and Environ Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An introduction to organismal and environmental biology, with emphasis on plant and animal diversity, structure, physiology, and development; ecology; and evolution.",
+  "prerequisites": "Coreq: BIOL 130L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 140",
+  "title": "Intro Molec & Cellular Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An introduction to molecular and cellular aspects of biology with emphasis on cell structure and function, biochemistry, genetics, cell growth, and the origin of life.",
+  "prerequisites": "CHEM 134* or CHEM 144*; Coreq: BIOL 140L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 203",
+  "title": "Anatomy and Physiology I",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The structural and functional relationships of the human body at the cellular, tissue, organ, and system levels are analyzed.",
+  "prerequisites": "Coreq: BIOL 203L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 205",
+  "title": "Anatomy and Physiology II",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The major anatomical parts of the cardiovascular, respiratory, reproductive, endocrine, nervous, and urinary systems of the human body are identified and related to the physiological activities of…",
+  "prerequisites": "BIOL 103; Coreq: BIOL 205L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 285",
+  "title": "Microbiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The biology of microorganisms is considered through study of the properties of bacteria, fungi, algae, protozoa, and viruses.",
+  "prerequisites": "BIOL 140 and (CHEM 134* or CHEM 144*); Coreq: BIOL 285L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 301",
+  "title": "Cell Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Functional and structural features of cells, organelles, and macromolecules.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 302",
+  "title": "Cell Biology and Cellular Physiology laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This course provides comprehensive training in the cell biology laboratory, equipping students with the skills to address emerging questions in the biomedical field.",
+  "prerequisites": "BIOL 140 or BIOL 301*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 303",
+  "title": "Comparative Animal Physiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Physiological processes and their control in animals, particularly vertebrates.",
+  "prerequisites": "BIOL 130 and BIOL 140 and (CHEM 124 or CHEM 134 or CHEM 144)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 304",
+  "title": "Ecology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Relationships between organisms and their environments.",
+  "prerequisites": "BIOL 130 and (MATH 104 or MATH 105 or MATH 113 or MATH 115 or Math Placement with a score of 116)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 306",
+  "title": "General Genetics",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An intermediate course in classical, molecular and evolutionary genetics.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 307",
+  "title": "Genetics Laboratory Techniques",
+  "credits": 1,
+  "department": "BIOL",
+  "description": "A semester-long independent study course dealing with investigation and analysis in genetics.",
+  "prerequisites": "BIOL 306*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 308",
+  "title": "Principles of Ecology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "A stand-alone laboratory experience designed to give student hands-on practice with ecological field methods and scientific communication using project-based learning as a theme.",
+  "prerequisites": "BIOL 304* or BIOL 315* or BIOL 320* or BIOL 456*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 310",
+  "title": "Histology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Histology is a 4 hour lecture course.",
+  "prerequisites": "BIOL 130 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 311",
+  "title": "Embryology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Embryology is a 4-hour lecture course.",
+  "prerequisites": "BIOL 130 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 314",
+  "title": "Laboratory in Embryology and Histology",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "The aim of this course is to provide students with the skills and knowledge required to accurately identify the primary tissues in the animal body and understand how they arise in the developing…",
+  "prerequisites": "BIOL 310* or BIOL 311*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 315",
+  "title": "Aquatic Ecosystems",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An introduction to aquatic ecosystem ecology.",
+  "prerequisites": "BIOL 130 and (CHEM 134 or GEOL 118 or ESCI 118)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 317",
+  "title": "Advanced Human Anatomy & Physiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course explores the fundamental concepts of human anatomy and physiology in depth, with a strong focus on their applications in health sciences.",
+  "prerequisites": "BIOL 103 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 318",
+  "title": "Advanced Human Anatomy & Physiology Lab",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This in-depth course explores the concepts of human anatomy and physiology in relation to health sciences.",
+  "prerequisites": "BIOL 317*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 320",
+  "title": "Field Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Adaptations, taxonomy, systematics, ecology, and behavior of southeastern Michigan flora and fauna.",
+  "prerequisites": "NSCI 120 or NSCI 233 or BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 333",
+  "title": "Plant Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "A thorough survey of the evolutionary trends in plant reproduction and morphology will be considered.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 335",
+  "title": "Plant Physiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Physiological principles as they apply to the major plant groups.",
+  "prerequisites": "BIOL 130 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 336",
+  "title": "Plant Anatomy and Physiology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This course is a stand-alone laboratory experience designed to introduce students to the basic anatomical and physiological features of higher plants.",
+  "prerequisites": "BIOL 333* or BIOL 335*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 337",
+  "title": "Plant Ecology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course focuses on different aspects of the relationship between plants and their environment.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 350",
+  "title": "Principles of Neurobiology and Neuroendocrinology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course examines the nervous systems and endocrine systems in depth, seeking out general principles governing their functions.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 355",
+  "title": "Integrative Neurobiology, Physiology and Endocrinology Lab",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This project-based laboratory course will expose students to techniques used by neurobiologists, physiologists, and endocrinologists, including electrophysiology, imaging, and molecular biology.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 357",
+  "title": "Human Physiology",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "Systems of the human body and their function are investigated individually and as part of an integrated natural living system.",
+  "prerequisites": "(BIOL 130 and BIOL 140) or (BIOL 103 and BIOL 105)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 360",
+  "title": "Population Genetics & Evolution",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Processes which change the genetic composition of populations: mutation, gene flow, genetic drift, and natural selection.",
+  "prerequisites": "BIOL 130 and BIOL 140 and (MATH 104 or MATH 105 or MATH 113 or MATH 115 or Math Placement with a score of 116)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 370",
+  "title": "Principles of Biochemistry",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "A concise yet comprehensive survey of biochemistry designed for non-biochemistry majors.",
+  "prerequisites": "BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 380",
+  "title": "Epidemiology",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "Introduces the methods for infectious disease epidemiology (occurence and spread in population) and case studies of important disease syndromes and entities.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 385",
+  "title": "Microbiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The biology of microorganisms is considered through study of the properties of bacteria, fungi, algae, protozoa, and viruses.",
+  "prerequisites": "BIOL 140 and (CHEM 134* or CHEM 144*); Coreq: BIOL 385L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 390",
+  "title": "Topics in Biology",
+  "credits": "1-4",
+  "department": "BIOL",
+  "description": "Examination of problems and issues in selected areas of biology.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 402",
+  "title": "Physiology of Excitable Cells",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An in-depth analysis of the mechanisms underlying electrical communication within and between mammalian cells.",
+  "prerequisites": "BIOL 130 and BIOL 140 and (BIOL 303 or BIOL 305 or BIOL 350 or BIOL 357)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 404",
+  "title": "Mechanisms of Chronic Human Disease",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course focuses on the biochemical, molecular and cellular mechanisms underlying the progression of chronic diseases, such as diabetes mellitus and atherosclerosis.",
+  "prerequisites": "BIOL 301 or BIOL 306 or BIOL 357 or BCHM 370 or BIOL 370 or CHEM 370 or BCHM 471 or BIOL 471 or CHEM 471",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 405",
+  "title": "Environmental and Public Health Microbiology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course provides an understanding of microorganisms within all habitats (soil, water, and air) and their beneficial and detrimental impacts on human health and welfare.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 407",
+  "title": "Environmental and Public Health Microbiology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "The Environmental and Public Health Microbiology Laboratory course provides students with hands-on experience in exploring the intricate relationships between microorganisms, the environment, and…",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 410",
+  "title": "Diversity, Equity and Inclusion in Health Care: Research and Treatment",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course will address the effect of race, age, gender, religion, and economic status on medical research and health care.",
+  "prerequisites": "BIOL 130 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 412",
+  "title": "Vertebrates",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "A comparative study of the functional anatomy of vertebrates, including an analysis of structural and functional features, diversity, history, and macroevolution.",
+  "prerequisites": "BIOL 303 or BIOL 317 or BIOL 360",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 413",
+  "title": "Comparative Animal Anatomy and Physiology Lab",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "A hands-on investigation of animal physiology and anatomy, with a focus on vertebrates.",
+  "prerequisites": "BIOL 303* or BIOL 317* or BIOL 412*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 419",
+  "title": "Behavior and Evolution",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An in depth examination of how evolutionary processes shape behavior, focusing on the influence of natural, sexual, and kin selection.",
+  "prerequisites": "BIOL 140 and BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 420",
+  "title": "Advanced Field Ecology",
+  "credits": "1-4",
+  "department": "BIOL",
+  "description": "An intense study of organisms and ecosystems at an advanced level, utilizing ecological habitats in a local or remote setting.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 422",
+  "title": "Conservation Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course is a study of the historical and current preservation of global biodiversity.",
+  "prerequisites": "BIOL 304 or ESCI 304",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 424",
+  "title": "Integrative and Comparative Zoology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Study of the organismal biology, evolution, and natural history of a representative focal animal group designated for the semester.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 440",
+  "title": "Microbial Genetics & Physiology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "Microbial Genetics and Physiology Laboratory emphasizes the use of advanced microbiological techniques for understanding the genetics and physiology of microorganisms.",
+  "prerequisites": "BIOL 140*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 450",
+  "title": "Virology (BIOL)",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "The first half of this course deals with bacterial viruses, with emphasis on classical events in this field.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 451",
+  "title": "Virology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This course is a stand-alone laboratory experience designed to enhance the detailed study of virology.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 452",
+  "title": "Med & Env Toxicology",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "Mechanistic concepts of toxicology at the cellular and molecular levels.",
+  "prerequisites": "BIOL 140 and CHEM 225 and (BIOL 370 or BIOL 470 or BIOL 301)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 455",
+  "title": "Immunology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "A detailed study of the field of immunology.",
+  "prerequisites": "BIOL 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 456",
+  "title": "Behavioral Ecology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An in depth examination of what processes shape behavior, focusing on the influence of ecology and evolution.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 457",
+  "title": "Behavioral Ecology Lab",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "An experimental approach to examining behavior in a scientific and objective way, focusing on the influence of ecology and evolution.",
+  "prerequisites": "BIOL 456*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 458",
+  "title": "Pathogenic Microbiology and Immunology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This course is a stand-alone laboratory experience designed to enhance the detailed study of pathogenic microbiology and immunology.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 459",
+  "title": "Pathogenic Microbiology (BIOL)",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "An introduction to pathogenic microorganisms and mechanisms of microbial pathogenicity.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 460",
+  "title": "Sequence Analysis and Bioinformatics",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Use of computer resources to access and analyze nucleic acid and protein sequences.",
+  "prerequisites": "BIOL 306 or BIOL 360",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 470",
+  "title": "Biochemistry I",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Biochemistry I explores the structure/function relationships of the four major types of biomolecules, including carbohydrates, nucleic acids, and lipids, with an emphasis on proteins and enzyme…",
+  "prerequisites": "BIOL 130 and BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 471",
+  "title": "Biochemistry II",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "BCHM 471 delves into advanced biochemical processes vital to life.",
+  "prerequisites": "BCHM 470 or CHEM 470 or BIOL 470",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 472",
+  "title": "Biochemistry Lab I",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "Biochemistry Laboratory I combines a blend of theoretical knowledge and hands-on experience.",
+  "prerequisites": "(BIOL 470* or BCHM 470* or CHEM 470*) and BCHM 210",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 473",
+  "title": "Biochemistry Laboratory II",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This advanced laboratory class further develops experimental skills to examine receptors, ligands, and signal cascades.",
+  "prerequisites": "(BCHM 471* or BIOL 471* or CHEM 471*) and (BCHM 472 or BIOL 472 or CHEM 472)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 474",
+  "title": "Molecular Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course emphasizes the cellular mechanisms of information flow and regulation from DNA to RNA to proteins in eukaryotes.",
+  "prerequisites": "(BCHM 470 or BIOL 470 or CHEM 470 or BCHM 370 or BIOL 370 or CHEM 370) and CHEM 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 475",
+  "title": "Molecular Biology Laboratory",
+  "credits": 2,
+  "department": "BIOL",
+  "description": "This laboratory provides instruction and experience in a variety of molecular biology techniques while performing a semester long project to address a question regarding molecular mechanism.",
+  "prerequisites": "BCHM 210 or CHEM 227 and (BCHM 474* or BIOL 474*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 476",
+  "title": "Cancer Cell Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Cancer is a disease of anti-social cell behavior.",
+  "prerequisites": "BIOL 130 and BIOL 140 and (BIOL 301 or BIOL 306 or BIOL 370 or BCHM 370 or CHEM 370 or BIOL 385 or MICR 385)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 480",
+  "title": "Neurobiology of Brain Disorders",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "This course aims to provide a foundation in the underlying mechanisms of neurological and psychiatric disorders.",
+  "prerequisites": "BIOL 350 or BIOL 357 or BIOL 306 or BIOL 317",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 485",
+  "title": "Physiology and Biochemistry of Microorganisms",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "Physiology of Microorganisms (BIOL/MICR 485) is a lecture-based course that delves deeply into the intricacies of microbial physiology and biochemistry.",
+  "prerequisites": "BIOL 140 and CHEM 225*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 490",
+  "title": "Sem in Biology/Microbiology",
+  "credits": "1-6",
+  "department": "BIOL",
+  "description": "Directed research on a problem culminating in the preparation of a paper and presentation of a public seminar.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 491",
+  "title": "Capstone Course in Biology",
+  "credits": 4,
+  "department": "BIOL",
+  "description": "A culminating course for biology majors which focuses on an area of current biological research and integrates material from different subdisciplines of biology.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 492",
+  "title": "Capstone Research Experience",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "An approved research experience with a UM-D biology faculty member which integrates material from different sub disciplines of biology.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 493",
+  "title": "Capstone Teaching Experience",
+  "credits": 3,
+  "department": "BIOL",
+  "description": "An approved teaching experience which integrates material from different subdisciplines of biology.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 494",
+  "title": "Emergency Medicine Research Associates Program (EMRAP)",
+  "credits": "2-3",
+  "department": "BIOL",
+  "description": "Emergency Medicine Research Associates Program (EMRAP) at St.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 495",
+  "title": "Off-Campus Research Participat",
+  "credits": "1-3",
+  "department": "BIOL",
+  "description": "Participation in ongoing experimental research at an off-campus laboratory (or in the field).",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 497",
+  "title": "Seminar in Biology",
+  "credits": 1,
+  "department": "BIOL",
+  "description": "Topics of current interest in Biology will be presented by guest lecturers, faculty members or students.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 498",
+  "title": "Independent Study in Biology",
+  "credits": "1-3",
+  "department": "BIOL",
+  "description": "Library research and independent study performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "BIOL 499",
+  "title": "Laboratory in Biological Resrh",
+  "credits": "1-3",
+  "department": "BIOL",
+  "description": "Directed laboratory research performed under the guidance of faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/biol/"
+ },
+ {
+  "code": "ASTR 130",
+  "title": "Introduction to Astronomy",
+  "credits": 3,
+  "department": "ASTR",
+  "description": "A one-term introduction for those interested in learning about the present state of knowledge of the Universe, its origin, evolution, organization, and ultimate fate.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 131",
+  "title": "Introductory Astronomy Lab",
+  "credits": 1,
+  "department": "ASTR",
+  "description": "An introduction to some of the important observational techniques and analytical methods used by astronomers.",
+  "prerequisites": "ASTR 130* or PHYS 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 133",
+  "title": "The Search for Life in the Universe",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "A one-semester course on the scientific search for life throughout the Universe.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 301",
+  "title": "Astrophysical Concepts",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "A one-semester course introducing the Physical concepts used in Modern Astrophysics, with an emphasis on the application of these ideas to Astrophysical objects.",
+  "prerequisites": "(MATH 114 or MATH 116) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 330",
+  "title": "The Cosmic Distance Scale",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "An exploration of the cosmic distance ladder focusing on the systems and techniques that astronomers use in establishing the distances to celestial objects, from the very close (the size of the…",
+  "prerequisites": "(MATH 113 or MATH 115) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 361",
+  "title": "Observational Techniques",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "This course is designed to provide students with an understanding of some of the basic observational techniques use by astronomers in gathering and analyzing data from celestial objects.",
+  "prerequisites": "(ASTR 130 or PHYS 130) and (PHYS 126 or PHYS 151)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 390",
+  "title": "Topics in Astronomy",
+  "credits": "1-4",
+  "department": "ASTR",
+  "description": "A lecture in a topic of current interest in astronomy.",
+  "prerequisites": "ASTR 130 or PHYS 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 421",
+  "title": "Stellar Astrophysics",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "An application of important physical principles to stars and star clusters.",
+  "prerequisites": "(PHYS 305 or ASTR 301 or ASTR 330) and (MATH 205 or MATH 215)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 445",
+  "title": "Galaxies and Cosmology",
+  "credits": 4,
+  "department": "ASTR",
+  "description": "A course devoted to our current understanding of the composition, structure, and evolution of the universe based on general relativistic theory and astronomical observations of remote galaxies…",
+  "prerequisites": "(PHYS 305 or ASTR 301 or ASTR 330) and (MATH 114 or MATH 116)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 495",
+  "title": "Off-Campus Research in Astronomy",
+  "credits": "1-4",
+  "department": "ASTR",
+  "description": "Participation in ongoing original research at an off-campus laboratory.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 498",
+  "title": "Directed Studies in Astronomy",
+  "credits": "1-4",
+  "department": "ASTR",
+  "description": "Special topics in astronomy chosen by mutual agreement between the student and the instructor.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "ASTR 499",
+  "title": "Research in Astronomy",
+  "credits": "1-4",
+  "department": "ASTR",
+  "description": "Original research in astronomy, implementing a research plan developed by the student and instructor, supervised by the instructor.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/astr/"
+ },
+ {
+  "code": "BCHM 113",
+  "title": "Medicinal and Aromatic Plants in Culture and Practice",
+  "credits": 3,
+  "department": "BCHM",
+  "description": "Medicinal and aromatic plants have been used for thousands of years to treat illness, create aromatic atmospheres, enhance food flavors, and in ritual ceremonies.",
+  "prerequisites": "BIOL 130 or BIOL 140 or CHEM 134",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 210",
+  "title": "Biochemistry Laboratory Techniques",
+  "credits": 2,
+  "department": "BCHM",
+  "description": "Biochemical Laboratory Techniques in an introduction to the equipment, procedures, and concepts used in the biochemistry laboratory.",
+  "prerequisites": "(CHEM 134 or CHEM 144) and (CHEM 136 or CHEM 146) and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 352",
+  "title": "Introduction to Toxicology",
+  "credits": 3,
+  "department": "BCHM",
+  "description": "An introduction to the principles of toxicology with an emphasis on environmental toxicology.",
+  "prerequisites": "CHEM 225",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 370",
+  "title": "Principles of Biochemistry",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "A concise yet comprehensive survey of biochemistry designed for non-biochemistry majors.",
+  "prerequisites": "BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 390",
+  "title": "Current Topics in Biochemistry",
+  "credits": "1-3",
+  "department": "BCHM",
+  "description": "Special topics current to the field of biochemistry.",
+  "prerequisites": "(BCHM 370* or BIOL 370* or CHEM 370*) or (BCHM 470* or BIOL 470* or CHEM 470*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 404",
+  "title": "Mechanisms of Chronic Human Disease",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "This course focuses on the biochemical, molecular and cellular mechanisms underlying the progression of chronic diseases, such as diabetes mellitus and atherosclerosis.",
+  "prerequisites": "BIOL 301 or BIOL 306 or BIOL 357 or BCHM 370 or BIOL 370 or CHEM 370 or BCHM 471 or BIOL 471 or CHEM 471",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 413",
+  "title": "Extraction, purification, and characterization of Medicinal and Aromatic Plants",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "Students will learn the techniques behind essential oil extraction and the biological uses of medicinal plants.",
+  "prerequisites": "CHEM 227 and (BCHM 370 or BIOL 370 or CHEM 370 or BCHM 470 or BIOL 470 or CHEM 470)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 430",
+  "title": "Bioinorganic Chemistry",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "This course examines the roles that metals play in biological systems, including the chemical principles that make metal ions well-suited for roles in protein structure, in redox catalysis and in…",
+  "prerequisites": "CHEM 136 and BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 470",
+  "title": "Biochemistry I",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "Biochemistry I explores the structure/function relationships of the four major types of biomolecules, including carbohydrates, nucleic acids, and lipids, with an emphasis on proteins and enzyme…",
+  "prerequisites": "BIOL 130 and BIOL 140 and CHEM 226",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 471",
+  "title": "Biochemistry II",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "BCHM 471 delves into advanced biochemical processes vital to life.",
+  "prerequisites": "BCHM 470 or CHEM 470 or BIOL 470",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 472",
+  "title": "Biochemistry Laboratory I",
+  "credits": 2,
+  "department": "BCHM",
+  "description": "Biochemistry Laboratory I combines a blend of theoretical knowledge and hands-on experience.",
+  "prerequisites": "(BIOL 470* or BCHM 470* or CHEM 470*) and BCHM 210",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 473",
+  "title": "Biochemistry Laboratory II",
+  "credits": 2,
+  "department": "BCHM",
+  "description": "This advanced laboratory class further develops experimental skills to examine receptors, ligands, and signal cascades.",
+  "prerequisites": "(BCHM 471* or BIOL 471* or CHEM 471*) and (BCHM 472 or BIOL 472 or CHEM 472)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 474",
+  "title": "Molecular Biology",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "This course emphasizes the cellular mechanisms of information flow and regulation from DNA to RNA to proteins in eukaryotes.",
+  "prerequisites": "(BCHM 470 or BIOL 470 or CHEM 470 or BCHM 370 or BIOL 370 or CHEM 370) and CHEM 227",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 475",
+  "title": "Molecular Biology Laboratory",
+  "credits": 2,
+  "department": "BCHM",
+  "description": "This laboratory provides instruction and experience in a variety of molecular biology techniques while performing a semester long project to address a question regarding molecular mechanism.",
+  "prerequisites": "BCHM 210 or CHEM 227 and (BCHM 474* or BIOL 474*)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 480",
+  "title": "Biochemical Pharmacology",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "Pharmacology is a study of drugs and medications, and the biochemical and molecular basis of drug action.",
+  "prerequisites": "CHEM 370 or BCHM 370 or BIOL 370 or BCHM 470 or CHEM 470 or BIOL 470",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 485",
+  "title": "Nutrition and Metabolism",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "The Biochemistry of Human Nutrition and Metabolism Human Nutrition and Metabolism is an introduction to the relationship between food and nutrients, and their integration in the metabolic pathways.",
+  "prerequisites": "(BCHM 471 or BIOL 471 or CHEM 471) or (BCHM 370 or BIOL 370 or CHEM 370)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 490",
+  "title": "Topics in Biochemistry",
+  "credits": "1-3",
+  "department": "BCHM",
+  "description": "A course in special topics that examines research problems of current interest in biochemistry.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 495",
+  "title": "Off-Campus Research in Biochem",
+  "credits": "1-3",
+  "department": "BCHM",
+  "description": "Participation in ongoing research at an off-campus laboratory.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 496",
+  "title": "Complex Systems",
+  "credits": 4,
+  "department": "BCHM",
+  "description": "In this course, we delve into the intricate world of biochemistry, exploring how large-scale interactions and nonlinear dynamics lead to self-organization in biological systems.",
+  "prerequisites": "(BCHM 470 or BIOL 470 or CHEM 470) and (BCHM 471 or BIOL 471 or CHEM 471) and (BCHM 474 or BIOL 474)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 497",
+  "title": "Seminar in Biochemistry",
+  "credits": 1,
+  "department": "BCHM",
+  "description": "A seminar course that examines research problems of current interest in biochemistry.",
+  "prerequisites": "(BCHM 470 or BIOL 470 or CHEM 470) and (BCHM 474 or BIOL 474)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 498",
+  "title": "Directed Reading in Biochem",
+  "credits": "1-3",
+  "department": "BCHM",
+  "description": "Library research in a specific area of biochemistry performed under the direction of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "BCHM 499",
+  "title": "Laboratory Research in Biochem",
+  "credits": "1-3",
+  "department": "BCHM",
+  "description": "Directed laboratory research performed under the supervision of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/bchm/"
+ },
+ {
+  "code": "MICR 285",
+  "title": "Microbiology",
+  "credits": 4,
+  "department": "MICR",
+  "description": "The biology of microorganisms is considered through study of the properties of bacteria, fungi, algae, protozoa, and viruses.",
+  "prerequisites": "BIOL 140 and (CHEM 134* or CHEM 144*); Coreq: MICR 285L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 380",
+  "title": "Epidemiology",
+  "credits": 3,
+  "department": "MICR",
+  "description": "Introduces the methods for infectious disease epidemiology (occurence and spread in population) and case studies of important disease syndromes and entities.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 385",
+  "title": "Microbiology",
+  "credits": 4,
+  "department": "MICR",
+  "description": "The biology of microorganisms is considered through study of the properties of bacteria, fungi, algae, protozoa, and viruses.",
+  "prerequisites": "BIOL 140 and (CHEM 134* or CHEM 144*); Coreq: MICR 385L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 390",
+  "title": "Topics in Microbiology",
+  "credits": "1-6",
+  "department": "MICR",
+  "description": "Current topics in microbiology will be presented through a lecture, discussion and/or laboratory format.",
+  "prerequisites": "BIOL 385 or MICR 385",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 405",
+  "title": "Environmental and Public Health Microbiology",
+  "credits": 4,
+  "department": "MICR",
+  "description": "The study of the diversity, structure and function of microorganisms as they interact with their environment.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 407",
+  "title": "Environmental and Public Health Microbiology Laboratory",
+  "credits": 2,
+  "department": "MICR",
+  "description": "The Environmental and Public Health Microbiology Laboratory course provides students with hands-on experience in exploring the intricate relationships between microorganisms, the environment, and…",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 440",
+  "title": "Microbial Genetics & Physiology Laboratory",
+  "credits": 2,
+  "department": "MICR",
+  "description": "Microbial Genetics and Physiology Laboratory emphasizes the use of advanced microbiological techniques for understanding the genetics and physiology of microorganisms.",
+  "prerequisites": "BIOL 140*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 450",
+  "title": "Virology (MICR)",
+  "credits": 4,
+  "department": "MICR",
+  "description": "The first half of this course deals with bacterial viruses, with emphasis on classical events in this field.",
+  "prerequisites": "BIOL 140; Coreq: MICR 450L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 451",
+  "title": "Virology Laboratory",
+  "credits": 2,
+  "department": "MICR",
+  "description": "This course is a stand-alone laboratory experience designed to enhance the detailed study of virology.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 455",
+  "title": "Immunology",
+  "credits": 4,
+  "department": "MICR",
+  "description": "A detailed study of the field of immunology.",
+  "prerequisites": "BIOL 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 458",
+  "title": "Pathogenic Microbiology and Immunology Laboratory",
+  "credits": 2,
+  "department": "MICR",
+  "description": "This course is a stand-alone laboratory experience designed to enhance the detailed study of pathogenic microbiology and immunology.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 459",
+  "title": "Pathogenic Microbiology (MICR)",
+  "credits": 4,
+  "department": "MICR",
+  "description": "An introduction to pathogenic microorganisms and mechanisms of microbial pathogenicity.",
+  "prerequisites": "BIOL 140",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 485",
+  "title": "Phys & Bchm of Microorg (MICR)",
+  "credits": 4,
+  "department": "MICR",
+  "description": "Physiology of Microorganisms (BIOL/MICR 485) is a lecture-based course that delves deeply into the intricacies of microbial physiology and biochemistry.",
+  "prerequisites": "BIOL 140 and CHEM 225*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 495",
+  "title": "Off-Campus Research",
+  "credits": "1-3",
+  "department": "MICR",
+  "description": "Participation in ongoing experimental research at an off-campus laboratory (or in the field).",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 497",
+  "title": "Seminar in Microbiology",
+  "credits": 1,
+  "department": "MICR",
+  "description": "Topics of current interest in microbiology will be presented by guest lecturers, faculty members or students.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 498",
+  "title": "Ind Study in Microbiology",
+  "credits": "1-3",
+  "department": "MICR",
+  "description": "Library research and independent study performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "MICR 499",
+  "title": "Lab in Micro Research",
+  "credits": "1-3",
+  "department": "MICR",
+  "description": "Directed laboratory research performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/micr/"
+ },
+ {
+  "code": "ESCI 101",
+  "title": "Environmental Science I",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "The course is an introduction to environmental science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 118",
+  "title": "Geology I",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "An introduction to the study of geologic processes at work in the earth's interior and on its surface.",
+  "prerequisites": "Coreq: ESCI 118L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 201",
+  "title": "Environmentalism",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "The course is an introduction to environmental science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 218",
+  "title": "Geology II",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "A generalized study of the history of the earth, with emphasis on the fossil record of life development, the stratigraphic sequence of deposits and paleogeography.",
+  "prerequisites": "Coreq: ESCI 218L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 275",
+  "title": "Intro to Environmental Science",
+  "credits": 3,
+  "department": "ESCI",
+  "description": "A distribution course which surveys major environmental problems.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 301",
+  "title": "Environmental Science",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "A survey of historical and current environmental problems, with emphasis on understanding causes, consequences, and control.",
+  "prerequisites": "(CHEM 124 or CHEM 134 or CHEM 144) and GEOL 118 and BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 304",
+  "title": "Ecology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Relationships between organisms and their environments.",
+  "prerequisites": "BIOL 130 and (MATH 104 or MATH 105 or MATH 113 or MATH 115 or Math Placement with a score of 116)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 305",
+  "title": "Intro to GIS",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "An introductory course that examines the digital representation, manipulation, and analysis of geographic data, with the emphasis on the analytical capabilities that GIS brings solutions to…",
+  "prerequisites": "Coreq: ESCI 305L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 308",
+  "title": "Principles of Ecology Laboratory",
+  "credits": 2,
+  "department": "ESCI",
+  "description": "A stand-alone laboratory experience designed to give student hands-on practice with ecological field methods and scientific communication using project-based learning as a theme.",
+  "prerequisites": "BIOL 304* or BIOL 315* or BIOL 320* or BIOL 456*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 312",
+  "title": "Environmental Ethics",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "The relationship of human beings to the non-human environment raises pressing moral and political issues.",
+  "prerequisites": "PHIL 100 or PHIL 233 or PHIL 240 or PHIL 301 or PHIL 302 or PHIL 306 or PHIL 335 or PHIL 365 or PHIL 375 or PHIL 441 or PHIL 442 or ENST 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 313",
+  "title": "Earth Materials",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course provides an overview of Earth materials.",
+  "prerequisites": "CHEM 134 and (GEOL 118 or ESCI 118)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 315",
+  "title": "Aquatic Ecosystems",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "An introduction to aquatic ecosystem ecology.",
+  "prerequisites": "BIOL 130 and (CHEM 134 or GEOL 118 or ESCI 118)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 320",
+  "title": "Field Biology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Adaptations, taxonomy, systematics, ecology, and behavior of southeastern Michigan flora and fauna.",
+  "prerequisites": "NSCI 120 or NSCI 233 or BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 321",
+  "title": "Global Climate Change",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course explores concepts and current thinking on global climate change and environmental impacts.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 325",
+  "title": "Anth of Health and Environment",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Many of the major threats to human health are linked to environmental changes around the world.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 330",
+  "title": "Land Use Planning and Mgmt",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Environmental aspects of land use planning, park planning, and site planning.",
+  "prerequisites": "(BIOL 130 and GEOL 118) or ESCI 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 332",
+  "title": "Hazardous Waste Management",
+  "credits": 3,
+  "department": "ESCI",
+  "description": "Environmental problems associated with solid and hazardous waste.",
+  "prerequisites": "GEOL 118 or ESCI 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 337",
+  "title": "Plant Ecology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course focuses on different aspects of the relationship between plants and their environment.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 340",
+  "title": "Remote Sensing",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course introduces students to the basics of remote sensing, characteristics of remote sensors, and remote sensing applications in academic disciplines and professional industries.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 348",
+  "title": "Environmental Chemistry",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Description of the concepts, principles, practices, and current problems in the chemistry of natural waters, the soil, and the atmosphere.",
+  "prerequisites": "CHEM 134 and CHEM 136",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 349",
+  "title": "Environmental Chemistry Lab",
+  "credits": 1,
+  "department": "ESCI",
+  "description": "Collection and analysis of air, water, soil, and organisms for pollutants such as noxious gases, heavy metals, and trace organics.",
+  "prerequisites": "ESCI 348* or CHEM 348*",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 350",
+  "title": "Geomorphology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This introductory course is designed to familiarize students with the fundamentals of river behavior and the general principles in fluvial morphology, sedimentation, and hydraulics and stream bank…",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 351",
+  "title": "Environmental Economics",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course looks at environmental and resource problems from an economic perspective.",
+  "prerequisites": "ECON 202",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 352",
+  "title": "Introduction to Toxicology",
+  "credits": 3,
+  "department": "ESCI",
+  "description": "An introduction to the principles of toxicology with an emphasis on environmental toxicology.",
+  "prerequisites": "CHEM 225",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 370",
+  "title": "Environmental Hazards",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course is designed in the context of geosystems sciences.",
+  "prerequisites": "ESCI 118 or GEOL 118 or ESCI 101 or ESCI 201",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 372",
+  "title": "Energy and the Environment",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course examines renewable and non-renewable energy sources: crude oil, gas, coal, radioactive ores, hydro, solar, wind, biomass, geothermal, and others.",
+  "prerequisites": "ESCI 118 or ESCI 101 or ESCI 201 or ESCI 275 or ESCI 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 375",
+  "title": "Groundwater Hydrology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Sources, occurrence, and movement of groundwater.",
+  "prerequisites": "GEOL 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 377",
+  "title": "Environmental Field Methods",
+  "credits": "1-4",
+  "department": "ESCI",
+  "description": "An intensive, off-campus field course that provides students an opportunity to observe and critically study different natural and human environments.",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 385",
+  "title": "Environmental Internship",
+  "credits": "1-9",
+  "department": "ESCI",
+  "description": "A field assignment relating to the student's environmental interests.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 390",
+  "title": "Topics in Environmental Science",
+  "credits": "1-4",
+  "department": "ESCI",
+  "description": "A course in special topics current to environmental science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 395",
+  "title": "Seminar on Environmental Issues",
+  "credits": 1,
+  "department": "ESCI",
+  "description": "Readings, discussions, and presentations which examine current environmental issues.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 401",
+  "title": "Sustainable Cities",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "In 2007, for the first time in human history, the world became an urban one with more than 50 percent of its population living in cities.",
+  "prerequisites": "ESCI 118 or GEOL 118 or ESCI 101 or ESCI 201 or ESCI 275 or ESCI 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 410",
+  "title": "Future Cities Live",
+  "credits": "1-4",
+  "department": "ESCI",
+  "description": "This field course explores sustainability and resilience in cities around the world.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 420",
+  "title": "Advanced Field Ecology",
+  "credits": "1-4",
+  "department": "ESCI",
+  "description": "An intense study of organisms and ecosystems at an advanced level, utilizing ecological habitats in a local or remote setting.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 422",
+  "title": "Conservation Biology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course is a study of the historical and current preservation of global biodiversity.",
+  "prerequisites": "BIOL 304 or ESCI 304",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 440",
+  "title": "Advanced GIS",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course offers an opportunity for students with a background in the fundamentals of geographic information systems (GIS) to apply the analytical capabilities of geospatial technology to model…",
+  "prerequisites": "GEOL 305 or ESCI 305 or GEOG 305",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 467",
+  "title": "Food Politics and Policy",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "How do politics affect our food at the global, national and urban/local scale?",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 478",
+  "title": "Field Geology",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "Introduction to geological field methods; detailed rock descriptions, how 3-dimensional structures are visualized, described, and how maps and cross sections are constructed from field data.",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 483",
+  "title": "Justice, Crime and Environment",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This service-learning course focuses on environmental justice and law.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 485",
+  "title": "Spatial Analysis and GIS",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "The statistical methods behind analyzing spatial datasets is covered in detail, with a strong emphasis on environmental sciences and human populations.",
+  "prerequisites": "GEOL 305 or ESCI 305 or GEOL 340 or ENST 340 or GEOG 302 or GEOG 202 or GEOG 305",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 486",
+  "title": "Environmental Interpretation",
+  "credits": "2-3",
+  "department": "ESCI",
+  "description": "Course deals with the interpretation of the environment, its characteristics, and its presentation to school groups as well as to the general public.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 487",
+  "title": "Comparative Environmental Policy",
+  "credits": 4,
+  "department": "ESCI",
+  "description": "This course explores environmental policy decisions around the world, applying major comparative politics frameworks to understand similarities and differences across countries and governments.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 490",
+  "title": "Topics in Environmental Science",
+  "credits": "1-4",
+  "department": "ESCI",
+  "description": "A course in special topics of current interest in environmental science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 490A",
+  "title": "Topics in Environmental Sci",
+  "credits": 3,
+  "department": "ESCI",
+  "description": "Topic: Conservation Biology.",
+  "prerequisites": "BIOL 130",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 492",
+  "title": "Capstone Research Experience",
+  "credits": 3,
+  "department": "ESCI",
+  "description": "An approved research experience with a full-time Environmental Science faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 497",
+  "title": "Seminar in Environmental Science",
+  "credits": 1,
+  "department": "ESCI",
+  "description": "Readings, discussion, and presentation of research in selected areas of study.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 498",
+  "title": "Indep Study in Environ Sci",
+  "credits": "1-3",
+  "department": "ESCI",
+  "description": "Library research and independent study performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "ESCI 499",
+  "title": "Lab Research in Environ Sci",
+  "credits": "1-3",
+  "department": "ESCI",
+  "description": "Directed laboratory or field research performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/esci/"
+ },
+ {
+  "code": "GEOL 118",
+  "title": "Physical Geology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "An introduction to the study of geologic processes at work in the earth's interior and on its surface.",
+  "prerequisites": "Coreq: GEOL 118L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 218",
+  "title": "Historical Geology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "A generalized study of the history of the earth, with emphasis on the fossil record of life development, the stratigraphic sequence of deposits and paleogeography.",
+  "prerequisites": "Coreq: GEOL 218L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 303",
+  "title": "Geodesy & Cartog. Principles",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "Understanding the shape, texture, and structure of the Earth's surface and interior is of critical importance for studying and visualizing the physical world around us.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 305",
+  "title": "Intro to GIS",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "An introductory course that examines the digital representation, manipulation, and analysis of geographic data, with the emphasis on the analytical capabilities that GIS brings solutions to…",
+  "prerequisites": "Coreq: GEOL 305L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 305D",
+  "title": "Intro to GIS",
+  "credits": 0,
+  "department": "GEOL",
+  "description": "Required discussion session for GEOL 305.",
+  "prerequisites": "Coreq: GEOL 305",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 313",
+  "title": "Earth Materials",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This course provides an overview of Earth materials.",
+  "prerequisites": "CHEM 134 and (GEOL 118 or ESCI 118)",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 332",
+  "title": "Hazardous Waste Management",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "Environmental problems associated with solid and hazardous waste.",
+  "prerequisites": "GEOL 118 or ESCI 275",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 340",
+  "title": "Remote Sensing",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This course introduces students to the basics of remote sensing, characteristics of remote sensors, and remote sensing applications in academic disciplines and professional industries.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 342",
+  "title": "Physical Oceanography",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "An introduction to physical and chemical oceanography, fundamental marine processes and plate tectonics.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 350",
+  "title": "Geomorphology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This introductory course is designed to familiarize students with the fundamentals of river behavior and the general principles in fluvial morphology, sedimentation, and hydraulics and stream bank…",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 370",
+  "title": "Environmental Hazards",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This course is designed in the context of geosystems sciences.",
+  "prerequisites": "ESCI 118 or GEOL 118 or ESCI 101 or ESCI 201",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 372",
+  "title": "Energy and the Environment",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This course examines renewable and non-renewable energy sources: crude oil, gas, coal, radioactive ores, hydro, solar, wind, biomass, geothermal, and others.",
+  "prerequisites": "ESCI 118 or ESCI 101 or ESCI 201 or ESCI 275 or ESCI 301",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 375",
+  "title": "Groundwater Hydrology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "Sources, occurrence, and movement of groundwater.",
+  "prerequisites": "GEOL 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 377",
+  "title": "Environmental Field Methods",
+  "credits": "1-4",
+  "department": "GEOL",
+  "description": "An intensive, off-campus field course that provides students an opportunity to observe and critically study different natural and human environments.",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 390",
+  "title": "Current Topics in Geology",
+  "credits": "1-3",
+  "department": "GEOL",
+  "description": "A course in special topics current to the field of geology.",
+  "prerequisites": "GEOL 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 440",
+  "title": "Advanced GIS",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "This course offers an opportunity for students with a background in the fundamentals of geographic information systems (GIS) to apply the analytical capabilities of geospatial technology to model…",
+  "prerequisites": "GEOL 305 or ESCI 305 or GEOG 305",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 460",
+  "title": "Structural and Engineering Geology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "GEOL 460/560 is the application of structural geology and stratigraphy to the practice of geology and civil engineering.",
+  "prerequisites": "GEOL 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 475",
+  "title": "Contaminant Hydrogeology",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "Advanced lecture treatment of selected topics in subsurface hydrology including contaminant transport and fate of organic and inorganic constituents, aquifer test analysis, and the use of modeling…",
+  "prerequisites": "GEOL 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 478",
+  "title": "Field Geology",
+  "credits": 4,
+  "department": "GEOL",
+  "description": "Introduction to geological field methods; detailed rock descriptions, how 3-dimensional structures are visualized, described, and how maps and cross sections are constructed from field data.",
+  "prerequisites": "GEOL 118 or ESCI 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 487",
+  "title": "Groundwater Modeling",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "Lecture and laboratory applications of two- and three- dimensional groundwater flow and contaminant transport problems.",
+  "prerequisites": "GEOL 375",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 490",
+  "title": "Advanced Topics in Geology",
+  "credits": 3,
+  "department": "GEOL",
+  "description": "Current topics from various areas in pure and applied geosciences will be reported upon by students, faculty and guest speakers.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 498",
+  "title": "Independent Study in Geology",
+  "credits": "1-3",
+  "department": "GEOL",
+  "description": "Library research and independent study performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "GEOL 499",
+  "title": "Laboratory and Field Research",
+  "credits": "1-3",
+  "department": "GEOL",
+  "description": "Directed laboratory or field research performed under the guidance of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/geol/"
+ },
+ {
+  "code": "NSCI 102",
+  "title": "Pre-Health Careers: Introduction and Preparation",
+  "credits": 2,
+  "department": "NSCI",
+  "description": "This course provides a comprehensive introduction to a wide range of healthcare professions and pre-health academic tracks, including medicine, dentistry, pharmacy, physician assistant, and other…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 120",
+  "title": "The Science of Life",
+  "credits": 4,
+  "department": "NSCI",
+  "description": "NSCI/BIOL 120 allows students to develop the skills, understanding and knowledge necessary to become citizen scientists.",
+  "prerequisites": "Coreq: NSCI 120L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 121",
+  "title": "Matter, Energy, and Life II",
+  "credits": 4,
+  "department": "NSCI",
+  "description": "A general science course with emphasis on basic principles and their applications.",
+  "prerequisites": "Coreq: NSCI 121L",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 231",
+  "title": "Inquiry: Physical Science",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "This course develops a strong conceptual understanding of physical science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 232",
+  "title": "Inquiry:Earth/Planet Science",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "This course develops a strong conceptual understanding of earth and planetary science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 233",
+  "title": "Inquiry: Life Science",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "This course develops a strong conceptual understanding of Life Science.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 290",
+  "title": "Projects in Natural Sciences",
+  "credits": "1-2",
+  "department": "NSCI",
+  "description": "An opportunity for non-science and lower-division science students to carry out independent projects in the natural sciences under the supervision of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 295",
+  "title": "Topics in Natural Sciences",
+  "credits": "1-3",
+  "department": "NSCI",
+  "description": "An introduction to the themes of the natural sciences reflecting their interactions with one another and society.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 325",
+  "title": "Gender, Science & Engineering",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "Explores some of the history of women in science and engineering, the current status of women in science and engineering, and feminist theory in research.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 331",
+  "title": "Physical Science and Everyday Thinking",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "An inquiry-based physical science course suitable for prospective or practicing elementary teachers majoring or minoring in science studies.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 332",
+  "title": "Inquiry: Mich Earth Science",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "This course develops a strong conceptual understanding of earth science as it applies to the state of Michigan.",
+  "prerequisites": "NSCI 232 or GEOL 118",
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 333",
+  "title": "Inquiry: PBL in Life Science",
+  "credits": 3,
+  "department": "NSCI",
+  "description": "A problem-based learning course suitable for prospective or practicing elementary and middle-school teachers who major or minor in integrated science studies.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 390",
+  "title": "Topics in Natural Sciences",
+  "credits": "1-3",
+  "department": "NSCI",
+  "description": "A course in special topics current to natural sciences.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 390C",
+  "title": "Topics in Natural Sciences",
+  "credits": 1,
+  "department": "NSCI",
+  "description": "Topic Title: Applied Restoration and Conservation Ecology Laboratory- This is a field based lab course that will take place in the field where students will conduct restoration, stewardship and…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 490",
+  "title": "Topics in Natural Sciences",
+  "credits": "1-3",
+  "department": "NSCI",
+  "description": "A course in special topics current to natural sciences.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 490A",
+  "title": "Topics in Natural Science",
+  "credits": 1,
+  "department": "NSCI",
+  "description": "Topic: Workshop Science Teaching in Elementary/Middle School, This course will help you identify and correct weaknesses in your scientific knowledge so that your will be prepared to successfully…",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 497",
+  "title": "Natural Sciences Colloquium",
+  "credits": 1,
+  "department": "NSCI",
+  "description": "A series of colloquia on selected topics representing frontier areas of current research in the natural sciences.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 498",
+  "title": "Independent Study in NSCI",
+  "credits": "1-3",
+  "department": "NSCI",
+  "description": "Provides an opportunity for students to pursue independent library-based research or readings under the direction of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
+ },
+ {
+  "code": "NSCI 499",
+  "title": "Laboratory Research in NSCI",
+  "credits": "1-3",
+  "department": "NSCI",
+  "description": "Provides an opportunity for students to pursue independent laboratory-based research under the direction of a faculty member.",
+  "prerequisites": null,
+  "url": "https://catalog.umd.umich.edu/undergraduate/coursesaz/nsci/"
  }
 ]

@@ -7,7 +7,7 @@
 
 // ===== IMPORTS =====
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 // vocab: onAuthStateChanged = Firebase listener; fires when the user signs in or out
 import { onAuthStateChanged, type User } from "firebase/auth";
@@ -37,6 +37,8 @@ import {
   STEP_TITLES,
 } from "./onboarding-options";
 import PillGroup from "@/ui/shared/pills/PillGroup";
+import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import "./onboarding-poster.css";
 
 // ===== NAMED CONSTANTS =====
 
@@ -59,6 +61,8 @@ const SAVING_BUTTON_LABEL = "Saving…";
 const FINISH_BUTTON_LABEL = "Finish";
 const CONTINUE_BUTTON_LABEL = "Continue";
 const BACK_BUTTON_LABEL = "Back";
+// Manipulate here: the sticker on the top edge of the onboarding card
+const ONBOARDING_STICKER_TEXT = "Set up your profile";
 const EXPERIENCE_YES_LABEL = "Yes";
 const EXPERIENCE_NO_LABEL = "No";
 const EXPERIENCE_CHOICES = [EXPERIENCE_YES_LABEL, EXPERIENCE_NO_LABEL] as const;
@@ -182,6 +186,26 @@ function readPrimaryButtonLabel(isSaving: boolean, currentStep: number): string 
     return FINISH_BUTTON_LABEL;
   }
   return CONTINUE_BUTTON_LABEL;
+}
+
+// "Career path & major" → lead "Career path &" + banded last word "major"
+function splitStepTitle(stepTitle: string): { leadWords: string; bandWord: string } {
+  const words = stepTitle.trim().split(" ");
+  const bandWord = words.pop() ?? "";
+  return { leadWords: words.join(" "), bandWord };
+}
+
+// Poster card shell shared by the loading state and the wizard
+function OnboardingPosterCard({ children }: { children: ReactNode }) {
+  return (
+    <div className={`ob-stage ${NB_FONT_CLASS_NAME}`}>
+      <div className="ob-backer" aria-hidden="true" />
+      <div className="ob-card">
+        <span className="ob-sticker">{ONBOARDING_STICKER_TEXT}</span>
+        {children}
+      </div>
+    </div>
+  );
 }
 
 function readFirstSelectedFile(fileList: FileList | null): File | null {
@@ -425,7 +449,7 @@ function OnboardingInterestsStep({
   const selectedCountHint = interestPickCount > 0 ? ` (${interestPickCount} selected)` : "";
 
   return (
-    <div className="flex max-h-[min(58vh,520px)] flex-col gap-5 overflow-y-auto pr-1">
+    <div className="ob-scroll-area flex max-h-[min(58vh,520px)] flex-col gap-5 overflow-y-auto pr-1">
       {/* Manipulate here: PERSONAL_INTEREST_GROUPS / ABOUT_YOU / RELIGIONS in onboarding-options.ts */}
       <p className="text-xs theme-muted">
         Pick whatever fits you — no need to fill every category. All of this is optional.
@@ -690,25 +714,41 @@ export default function OnboardingForm() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center gap-4 py-8 text-center">
-        <span className="sign-in-spinner" />
-        <p className="theme-muted text-sm">{LOADING_PROFILE_MESSAGE}</p>
-      </div>
+      <OnboardingPosterCard>
+        <div className="ob-loading">
+          <span className="sign-in-spinner" />
+          <p className="m-0 text-sm">{LOADING_PROFILE_MESSAGE}</p>
+        </div>
+      </OnboardingPosterCard>
     );
   }
 
+  const { leadWords, bandWord } = splitStepTitle(stepTitle);
+  const stepNumbers = Array.from({ length: ONBOARDING_STEPS }, (_, index) => index + 1);
+
   return (
+    <OnboardingPosterCard>
     <form className="flex flex-col gap-6" onSubmit={submitCurrentStep}>
       <div>
-        <h2 className="onboarding-step-heading">{stepTitle}</h2>
-        <div className="mt-3 flex items-center justify-between text-xs theme-muted">
-          <span className="mono font-bold tracking-wider uppercase">
-            Step {String(currentStep).padStart(2, "0")} / {String(ONBOARDING_STEPS).padStart(2, "0")}
+        {/* 1. Sticker-lettered step title, last word on a gradient band */}
+        <h2 className="ob-headline">
+          {leadWords ? <span className="ob-word">{leadWords}</span> : null}{" "}
+          <span className="ob-band-word">
+            <span className="ob-band" aria-hidden="true" />
+            <span className="ob-word">{bandWord}</span>
           </span>
-          <span className="mono font-bold text-white">{Math.round(progressPercent)}%</span>
+        </h2>
+        {/* 2. Step counter + one chunky pill per step */}
+        <div className="ob-progress-row">
+          <span>
+            Step <b>{String(currentStep).padStart(2, "0")}</b> / {String(ONBOARDING_STEPS).padStart(2, "0")}
+          </span>
+          <b>{Math.round(progressPercent)}%</b>
         </div>
-        <div className="onboarding-progress-track mt-2">
-          <div className="onboarding-progress-fill" style={{ width: `${progressPercent}%` }} />
+        <div className="ob-segments" aria-hidden="true">
+          {stepNumbers.map((stepNumber) => (
+            <span key={stepNumber} className={`ob-segment ${stepNumber <= currentStep ? "ob-segment-done" : ""}`} />
+          ))}
         </div>
       </div>
 
@@ -763,11 +803,11 @@ export default function OnboardingForm() {
         />
       ) : null}
 
-      <div className="flex gap-4 pt-3">
+      <div className="ob-actions">
         {currentStep > IDENTITY_STEP ? (
           <button
             type="button"
-            className="btn-ghost onboarding-nav-btn flex-1"
+            className="ob-btn ob-btn-back"
             onClick={() => setCurrentStep((previousStep) => previousStep - 1)}
             disabled={isSaving}
           >
@@ -776,40 +816,14 @@ export default function OnboardingForm() {
         ) : null}
         <button
           type="submit"
-          className="btn-primary onboarding-nav-btn flex-1"
+          className="ob-btn ob-btn-primary"
           disabled={isSaving || !canContinue}
         >
           {readPrimaryButtonLabel(isSaving, currentStep)}
         </button>
       </div>
 
-      <style jsx>{`
-        .onboarding-step-heading {
-          font-family: var(--font-display), "Arial Black", sans-serif;
-          font-weight: 800;
-          font-size: clamp(20px, 2.5vw, 26px);
-          text-transform: uppercase;
-          color: white;
-          letter-spacing: -0.01em;
-          margin: 0;
-        }
-
-        :global(.onboarding-nav-btn) {
-          min-height: 52px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 9999px;
-          font-size: 15px;
-          font-weight: 700;
-          cursor: pointer;
-        }
-
-        :global(.onboarding-nav-btn:disabled) {
-          opacity: 0.45;
-          cursor: not-allowed;
-        }
-      `}</style>
     </form>
+    </OnboardingPosterCard>
   );
 }

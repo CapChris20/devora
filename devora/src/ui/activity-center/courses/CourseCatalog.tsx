@@ -1,4 +1,4 @@
-// Campus Hub "Courses" tab: every CECS course in the catalog as a card, with department, level and
+// Campus Hub "Courses" tab: every CECS, math and science course in the catalog as a card, with department, level and
 // tutoring chips plus search. Search matches course code (any spacing), title, or description.
 // Cards show who teaches each course (faculty directory), free ELC drop-in tutoring (campus data),
 // and Devora study groups, which link into the Study Groups tab with that course pre-selected.
@@ -149,8 +149,8 @@ export default function CourseCatalog() {
       {/* 6. Header */}
       <HubTabHeader
         eyebrow={`${COURSES.length} courses in the catalog`}
-        title="CECS courses"
-        description="Every undergraduate CIS and ECE course, plus the core courses from the rest of CECS — with free tutoring and study groups where they exist."
+        title="Courses"
+        description="Every undergraduate CIS and ECE course, the rest of the CECS core, and the math and science courses CECS majors take — with free tutoring and study groups where they exist."
       />
 
       {/* 7. Controls: department chips, level chips, then the free-tutoring toggle + search */}

@@ -1,0 +1,311 @@
+/* Onboarding wizard + Welcome screen in the same rounded poster style as the Google login card (auth-poster.css).
+   Ink outlines, hard zero-blur shadows, pills, a tilted dotted backer, sticker lettering.
+   Every rule is scoped under .ob-stage so the shared pills/inputs elsewhere (Account editor) keep their look.
+   Dark is the default; html[data-theme="light"] swaps surfaces. */
+
+/* ===== TOKENS ===== */
+/* Manipulate here: change once and the whole wizard follows */
+.ob-stage {
+  --ob-ink: #0a0a0a;
+  --ob-surface: #16131b;
+  --ob-surface-2: #211b2a;
+  --ob-text: #ffffff;
+  --ob-muted: #c9c4d4;
+  --ob-line: rgba(255, 255, 255, 0.6);
+  --ob-soft-line: rgba(255, 255, 255, 0.28);
+  --ob-shadow: #000000;
+  --ob-brand: linear-gradient(120deg, #ff6b9d 0%, #fb923c 100%);
+  --ob-orchid: linear-gradient(120deg, #a78bfa 0%, #e879f9 100%);
+  --ob-sky: linear-gradient(120deg, #7dd3fc 0%, #a78bfa 100%);
+  --ob-display: var(--font-nb-display), "Arial Black", sans-serif;
+  --ob-body: var(--font-nb-body), system-ui, sans-serif;
+  --ob-mono: var(--font-nb-mono), ui-monospace, monospace;
+
+  position: relative;
+  padding: 18px 8px 8px;
+  color: var(--ob-text);
+  font-family: var(--ob-body);
+}
+html[data-theme="light"] .ob-stage {
+  --ob-surface: #ffffff;
+  --ob-surface-2: #f4f2ee;
+  --ob-text: #0a0a0a;
+  --ob-muted: #55554f;
+  --ob-line: #0a0a0a;
+  --ob-soft-line: rgba(10, 10, 10, 0.35);
+  --ob-shadow: #0a0a0a;
+}
+
+/* ===== BACKER + CARD ===== */
+.ob-backer {
+  position: absolute;
+  inset: 34px -6px -6px 18px;
+  border: 3px solid var(--ob-ink);
+  border-radius: 36px;
+  background: var(--ob-orchid);
+  transform: rotate(-2deg);
+}
+.ob-backer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(10, 10, 10, 0.18) 2px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+.ob-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 40px 32px 28px;
+  border: 3px solid var(--ob-line);
+  border-radius: 32px;
+  background: var(--ob-surface);
+  box-shadow: 8px 8px 0 var(--ob-shadow);
+}
+.ob-sticker {
+  position: absolute;
+  top: -18px;
+  left: 32px;
+  rotate: -3deg;
+  padding: 6px 16px;
+  border: 3px solid var(--ob-ink);
+  border-radius: 999px;
+  background: var(--ob-sky);
+  color: var(--ob-ink);
+  font-family: var(--ob-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ob-shadow);
+}
+
+/* ===== HEADING + PROGRESS ===== */
+.ob-headline {
+  margin: 0;
+  font-family: var(--ob-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+/* Sticker lettering: white letters, thick ink outline, hard ink drop */
+.ob-word {
+  display: inline-block;
+  color: #ffffff;
+  -webkit-text-stroke: 0.1em var(--ob-ink);
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.06em 0 var(--ob-ink);
+}
+.ob-band-word { position: relative; z-index: 0; display: inline-block; padding: 0 0.18em 0.04em; }
+.ob-band {
+  position: absolute;
+  inset: 0.02em -0.02em -0.04em;
+  z-index: -1;
+  border: 3px solid var(--ob-ink);
+  border-radius: 14px;
+  background: var(--ob-brand);
+  box-shadow: 4px 4px 0 var(--ob-shadow);
+  transform: rotate(-2deg);
+}
+.ob-band-word .ob-word { color: var(--ob-ink); -webkit-text-stroke: 0; text-shadow: none; }
+
+.ob-progress-row {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ob-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ob-muted);
+}
+.ob-progress-row b { color: var(--ob-text); }
+/* One chunky pill per step */
+.ob-segments { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ob-segment { height: 12px; border: 2.5px solid var(--ob-line); border-radius: 999px; background: transparent; }
+.ob-segment-done { border-color: var(--ob-ink); background: var(--ob-brand); box-shadow: 2px 2px 0 var(--ob-shadow); }
+
+/* ===== FIELDS (shared classes, restyled only inside .ob-stage) ===== */
+.ob-stage .onboarding-field-label {
+  margin: 0;
+  font-family: var(--ob-display);
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--ob-text);
+}
+.ob-stage .theme-muted { color: var(--ob-muted); }
+
+.ob-stage .onboarding-pill {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2.5px solid var(--ob-soft-line);
+  border-radius: 999px;
+  background: var(--ob-surface-2);
+  color: var(--ob-text);
+  font-family: var(--ob-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: translate 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.ob-stage .onboarding-pill:hover { border-color: var(--ob-line); translate: -1px -1px; box-shadow: 2px 2px 0 var(--ob-shadow); }
+.ob-stage .onboarding-pill.onboarding-pill-active {
+  border-color: var(--ob-ink);
+  background: var(--ob-brand);
+  color: var(--ob-ink);
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--ob-shadow);
+  translate: -1px -1px;
+}
+
+.ob-stage .sign-in-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 2.5px solid var(--ob-line);
+  border-radius: 18px;
+  background: var(--ob-surface-2);
+  color: var(--ob-text);
+  font-family: var(--ob-body);
+  font-size: 15px;
+  box-shadow: 3px 3px 0 var(--ob-shadow);
+  outline: none;
+}
+.ob-stage .sign-in-input::placeholder { color: var(--ob-muted); opacity: 0.85; }
+.ob-stage .sign-in-input:focus { border-color: #ff6b9d; box-shadow: 4px 4px 0 #ff6b9d; }
+.ob-stage select.sign-in-input { appearance: auto; cursor: pointer; }
+.ob-stage textarea.sign-in-input { border-radius: 20px; }
+
+.ob-stage .sign-in-file-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 2.5px dashed var(--ob-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ob-stage .sign-in-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ob-stage .sign-in-file-btn {
+  padding: 8px 18px;
+  border: 2.5px solid var(--ob-ink);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ob-ink);
+  font-family: var(--ob-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ob-shadow);
+}
+.ob-stage .sign-in-file-name { color: var(--ob-muted); font-size: 13px; }
+
+.ob-stage .onboarding-link-group { display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; box-shadow: none; }
+.ob-stage .onboarding-link-field { display: flex; align-items: center; gap: 10px; }
+.ob-stage .onboarding-link-tag {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--ob-ink);
+  border-radius: 50%;
+  background: var(--ob-sky);
+  color: var(--ob-ink);
+  font-family: var(--ob-display);
+  font-size: 13px;
+  box-shadow: 2px 2px 0 var(--ob-shadow);
+}
+.ob-stage .onboarding-char-count { margin: 0; text-align: right; font-family: var(--ob-mono); font-size: 12px; color: var(--ob-muted); }
+.ob-stage .onboarding-char-count--valid { color: #4ade80; }
+
+.ob-stage .sign-in-error {
+  padding: 12px 16px;
+  border: 3px solid var(--ob-ink);
+  border-radius: 18px;
+  background: #fecaca;
+  color: var(--ob-ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--ob-shadow);
+}
+
+/* Long interest list scrolls inside the card; keep the scrollbar calm */
+.ob-stage .ob-scroll-area { scrollbar-width: thin; scrollbar-color: var(--ob-soft-line) transparent; }
+
+/* ===== BUTTONS ===== */
+.ob-actions { display: flex; gap: 12px; padding-top: 4px; }
+.ob-btn {
+  flex: 1;
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 3px solid var(--ob-line);
+  border-radius: 999px;
+  background: var(--ob-surface);
+  color: var(--ob-text);
+  font-family: var(--ob-display);
+  font-size: 15px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ob-shadow);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.ob-btn:hover:not(:disabled) { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ob-shadow); }
+.ob-btn:active:not(:disabled) { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ob-shadow); }
+.ob-btn:focus-visible { outline: 3px solid #ff6b9d; outline-offset: 3px; }
+.ob-btn-primary { flex: 2; border-color: var(--ob-ink); background: var(--ob-brand); color: var(--ob-ink); }
+/* "Not yet" look: dashed outline instead of a dim brown button that looks broken */
+.ob-btn-primary:disabled {
+  border: 3px dashed var(--ob-soft-line);
+  background: transparent;
+  color: var(--ob-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.ob-btn-back:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== LOADING ===== */
+.ob-loading { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 0; text-align: center; color: var(--ob-muted); }
+
+/* ===== WELCOME SCREEN ===== */
+.ob-welcome { align-items: center; text-align: center; gap: 18px; padding-top: 48px; }
+.ob-welcome-burst {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ob-ink);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 var(--ob-shadow);
+  rotate: 6deg;
+  font-size: 40px;
+}
+.ob-welcome-body { margin: 0; max-width: 40ch; color: var(--ob-muted); font-size: 16px; line-height: 1.55; }
+.ob-welcome .ob-btn { flex: none; width: 100%; max-width: 360px; }
+
+/* ===== PHONE ===== */
+@media (max-width: 520px) {
+  .ob-card { padding: 38px 18px 22px; gap: 18px; border-radius: 26px; }
+  .ob-sticker { left: 18px; }
+  .ob-stage .onboarding-pill { min-height: 38px; padding: 0 13px; font-size: 13px; }
+  .ob-btn { min-height: 52px; font-size: 14px; padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-btn, .ob-stage .onboarding-pill { transition: none; }
+}
