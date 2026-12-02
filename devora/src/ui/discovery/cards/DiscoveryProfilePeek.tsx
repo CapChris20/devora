@@ -9,6 +9,7 @@
 // ===== IMPORTS =====
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, MessageSquare, Send, UserPlus, X } from "lucide-react";
 
@@ -24,12 +25,16 @@ type DiscoveryProfilePeekProps = {
   profile: DiscoveryProfile;
   onClose: () => void;
   requested?: boolean;
+  // Accepted connection (either direction): show a Message button instead of Connect / Request sent
+  connected?: boolean;
   onConnect: (note: string) => void;
 };
 
 // ===== NAMED CONSTANTS =====
 
 const MAX_NOTE_LENGTH = 280;
+// ?with= tells /messages which classmate's chat to open (or start)
+const MESSAGES_PATH = "/messages";
 
 const SOCIAL_LINK_META: Array<{
   key: "github" | "linkedin" | "instagram" | "discord";
@@ -48,6 +53,7 @@ export default function DiscoveryProfilePeek({
   profile,
   onClose,
   requested = false,
+  connected = false,
   onConnect,
 }: DiscoveryProfilePeekProps) {
   const { theme } = useTheme();
@@ -309,7 +315,21 @@ export default function DiscoveryProfilePeek({
 
         {/* ── 4. Action Buttons Footer ── */}
         <div className="px-6 sm:px-8 py-5 border-t-[3px] border-[#0a0a0a] dark:border-white/20 bg-[#f2f2f0] dark:bg-[#181124]">
-          {requested ? (
+          {connected ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href={`${MESSAGES_PATH}?with=${encodeURIComponent(profile.id)}`}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-[8px] border-[2.5px] border-[#0a0a0a] bg-gradient-to-r from-[#ff6b9d] to-[#fb923c] text-[#0a0a0a] font-bold text-xs uppercase tracking-wider shadow-[3px_3px_0px_#0a0a0a] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 cursor-pointer select-none no-underline"
+              >
+                <MessageSquare size={16} />
+                <span>Message {firstName}</span>
+              </Link>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#575757] dark:text-neutral-400">
+                <Check size={14} strokeWidth={3} aria-hidden="true" />
+                Connected
+              </span>
+            </div>
+          ) : requested ? (
             <div
               className="flex items-center gap-2.5 p-3 rounded-lg border-2 border-[#0a0a0a] bg-gradient-to-r from-[#ff6b9d] to-[#fb923c] text-[#0a0a0a] font-bold text-xs uppercase tracking-wider shadow-[2px_2px_0px_#0a0a0a]"
               role="status"

@@ -18,6 +18,10 @@ const FIRESTORE_NOT_READY_MESSAGE =
 const FIRESTORE_SETUP_MESSAGE =
   "Firestore isn't set up yet. In Firebase Console, open Firestore and click Create database.";
 
+// The blockNonUmich* Cloud Functions reject with this sentence, but Firebase delivers it wrapped
+// inside an auth/internal-error message, so match the phrase instead of the whole message.
+const UMICH_ONLY_ERROR_PHRASE = "Only University of Michigan";
+
 // One friendly sentence per Firebase code the forms actually hit.
 // Manipulate here: add a key when a new code shows up in the console during testing.
 const FIREBASE_ERROR_MESSAGE_BY_CODE: Record<string, string> = {
@@ -47,7 +51,7 @@ const FIREBASE_ERROR_MESSAGE_BY_CODE: Record<string, string> = {
 // ===== HELPER FUNCTIONS =====
 
 function isUmichOnlyError(error: unknown): boolean {
-  return error instanceof Error && error.message === UMICH_ONLY_ERROR;
+  return error instanceof Error && error.message.includes(UMICH_ONLY_ERROR_PHRASE);
 }
 
 // Unknown Firebase codes still mention Firestore sometimes. Prefer that hint over the raw code.
@@ -83,8 +87,9 @@ function getMessageForFirebaseError(firebaseError: FirebaseError): string {
 export function getAuthErrorMessage(error: unknown): string {
   // vocab: unknown = TypeScript's "could be anything" type, which is what catch gives us
   // vocab: instanceof = "is this object a kind of Error / FirebaseError?"
+  // Return the clean sentence, not the wrapped Firebase text around it
   if (isUmichOnlyError(error)) {
-    return (error as Error).message;
+    return UMICH_ONLY_ERROR;
   }
 
   // vocab: FirebaseError = Firebase's error object with .code and .message

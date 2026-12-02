@@ -17,6 +17,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import {
   auth,
   getUserProfile,
+  listIncomingConnectionRequests,
   listOutgoingConnectionRequests,
   listPublicProfiles,
   sendConnectionRequest,
@@ -120,7 +121,10 @@ export default function DiscoveryGridContent() {
 
   // Selection & Interactions
   const [selectedProfileId, setSelectedProfileId] = useState("");
+  // Pending requests this viewer sent ("Request sent")
   const [requestedProfileIds, setRequestedProfileIds] = useState<string[]>([]);
+  // Students with an accepted request in either direction (peek shows Message instead of Connect)
+  const [connectedIds, setConnectedIds] = useState<Set<string>>(() => new Set());
   const [toastText, setToastText] = useState("");
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -225,10 +229,24 @@ export default function DiscoveryGridContent() {
       }
       setViewerProfile(viewer);
 
-      // Students this viewer already sent requests to keep their "Requested" state after a refresh
+      // Only PENDING requests this viewer sent keep the "Request sent" state after a refresh;
+      // ACCEPTED requests in either direction mean the two students are connected.
       try {
-        const outgoingRequests = await listOutgoingConnectionRequests(signedInUser.uid);
-        if (!isCancelled) setRequestedProfileIds(outgoingRequests.map((request) => request.toUid));
+        const [outgoingRequests, incomingRequests] = await Promise.all([
+          listOutgoingConnectionRequests(signedInUser.uid),
+          listIncomingConnectionRequests(signedInUser.uid),
+        ]);
+        if (!isCancelled) {
+          setRequestedProfileIds(
+            outgoingRequests.filter((request) => request.status === "pending").map((request) => request.toUid)
+          );
+          setConnectedIds(
+            new Set([
+              ...outgoingRequests.filter((request) => request.status === "accepted").map((request) => request.toUid),
+              ...incomingRequests.filter((request) => request.status === "accepted").map((request) => request.fromUid),
+            ])
+          );
+        }
       } catch {
         // Not fatal: the grid still loads, buttons just start as "Connect"
       }
@@ -496,6 +514,7 @@ export default function DiscoveryGridContent() {
               key={selectedProfile.id}
               profile={selectedProfile}
               requested={requestedProfileIds.includes(selectedProfile.id)}
+              connected={connectedIds.has(selectedProfile.id)}
               onClose={() => setSelectedProfileId("")}
               onConnect={(note) => void handleConnect(selectedProfile, note)}
             />
