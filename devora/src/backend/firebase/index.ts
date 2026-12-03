@@ -21,6 +21,13 @@ export {
 } from "./account-lifecycle";
 export { uploadProfilePhoto } from "./storage-upload";
 export {
+  sendContactMessage,
+  CONTACT_TOPICS,
+  MIN_CONTACT_MESSAGE_LENGTH,
+  MAX_CONTACT_MESSAGE_LENGTH,
+  type ContactTopic,
+} from "./contact-messages";
+export {
   readPushStatus,
   turnOffPushNotifications,
   turnOnPushNotifications,

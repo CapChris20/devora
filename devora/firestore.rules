@@ -248,6 +248,22 @@ service cloud.firestore {
       }
     }
 
+    // Contact form (/contact-page). Michigan students can send; nobody reads them from the app.
+    // The Devora team reads them in the Firebase console.
+    match /contactMessages/{messageId} {
+      allow create: if isUmichUser()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'topic', 'message', 'userAgent', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.topic in ['bug', 'idea', 'account', 'report', 'other']
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.userAgent is string && request.resource.data.userAgent.size() <= 200;
+      allow read, update, delete: if false;
+    }
+
     // Campus and student-posted events.
     match /events/{eventId} {
       allow read: if isUmichUser();

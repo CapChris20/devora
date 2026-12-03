@@ -7,13 +7,13 @@
 "use client";
 
 import Link from "next/link";
-import { BUSINESS_CONTACT_EMAIL } from "@/ui/legal/legal-document-copy";
 
 const FOOTER_LINKS = [
   { label: "FAQs", href: "/faqs-page" },
   { label: "Privacy", href: "/privacy-page" },
   { label: "Terms", href: "/terms-page" },
-  { label: "Contact", href: `mailto:${BUSINESS_CONTACT_EMAIL}` },
+  // A real page (form + copy/Gmail buttons); a bare mailto: did nothing on devices without a mail app
+  { label: "Contact", href: "/contact-page" },
 ];
 
 export default function Footer() {
