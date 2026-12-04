@@ -9794,8 +9794,11 @@ html[data-theme="light"],
   grid-template-columns: 1fr;
   overflow-y: auto;
   max-height: calc(100vh - 160px);
-  padding-right: 14px;
-  padding-bottom: 24px;
+  /* A scrolling box clips anything outside it. Each card's outline sits 2px outside the card
+     (and lifts 2px more on hover), so the top and left need room or the corners look cut off.
+     The negative margin pulls the grid back so cards still line up with the toolbar above. */
+  padding: 8px 14px 24px 8px;
+  margin: -8px 0 0 -8px;
 }
 
 @media (min-width: 600px) {
