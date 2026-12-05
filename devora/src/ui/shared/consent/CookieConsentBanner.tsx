@@ -1,7 +1,7 @@
 // Fixed cookie consent bar — disclose essential storage and gate optional analytics.
 // Flow: mount → read consent → show bar until Accept or Reject → persist choice.
 // Used from AppWrapper so every route can honor the choice. Analytics stay off until Accept.
-// Neo-brutalist styling matching Devora design law: solid opaque surface, crisp borders, zero transparent bleed.
+// Rounded poster style (cookie-banner.css, cb- classes): floating card, sticker title, two equal pill buttons.
 
 "use client";
 
@@ -9,7 +9,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useTheme } from "@/ui/shared/theme/DarkLightMode";
+import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import "./cookie-banner.css";
 
 import {
   COOKIE_CONSENT_ACCEPTED,
@@ -46,8 +47,6 @@ function readInitialConsent(): CookieConsentValue {
  */
 export default function CookieConsentBanner() {
   const [consentValue, setConsentValue] = useState<CookieConsentValue | "pending">(null);
-  const { theme } = useTheme();
-  const isLight = theme === "light";
 
   useEffect(() => {
     setConsentValue(readInitialConsent() ?? "pending");
@@ -73,72 +72,27 @@ export default function CookieConsentBanner() {
   }
 
   return (
-    <aside
-      className={`fixed inset-x-0 bottom-0 z-[100] px-4 py-4 sm:px-8 transition-colors duration-200 ${
-        isLight
-          ? "bg-white border-t-[2.5px] border-[#0a0a0a] shadow-[0_-8px_30px_rgba(0,0,0,0.15)] text-[#0a0a0a]"
-          : "bg-[#0c0814] border-t-[2px] border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.85)] text-white"
-      }`}
-      role="dialog"
-      aria-label={BANNER_TITLE}
-      aria-live="polite"
-    >
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-        <div className="flex max-w-3xl flex-col gap-1 text-left">
-          <p
-            className={`font-mono text-sm font-extrabold uppercase tracking-[0.08em] ${
-              isLight ? "text-[#0a0a0a]" : "text-white"
-            }`}
-          >
-            {BANNER_TITLE}
-          </p>
-          <p
-            className={`font-mono text-xs sm:text-[13px] leading-relaxed ${
-              isLight ? "text-[#374151]" : "text-[#d1c7d8]"
-            }`}
-          >
-            {BANNER_BODY}{" "}
-            <Link
-              href={COOKIES_POLICY_PATH}
-              className={`font-bold underline underline-offset-2 ${
-                isLight
-                  ? "text-[#0a0a0a] hover:text-[#fb923c]"
-                  : "text-white hover:text-[#fb923c]"
-              }`}
-            >
-              {LEARN_MORE_LABEL}
-            </Link>
+    // Light/dark comes from html[data-theme] in the CSS, so there is no flash on first paint
+    <aside className={`cb-wrap ${NB_FONT_CLASS_NAME}`} role="dialog" aria-label={BANNER_TITLE} aria-live="polite">
+      <div className="cb-card">
+        {/* 1. Sticker title on the top edge */}
+        <span className="cb-sticker">{BANNER_TITLE}</span>
+
+        {/* 2. What we store, with policy links */}
+        <div className="cb-copy">
+          <p className="cb-body">
+            {BANNER_BODY} <Link href={COOKIES_POLICY_PATH}>{LEARN_MORE_LABEL}</Link>
             {" · "}
-            <Link
-              href={PRIVACY_POLICY_PATH}
-              className={`font-bold underline underline-offset-2 ${
-                isLight
-                  ? "text-[#0a0a0a] hover:text-[#fb923c]"
-                  : "text-white hover:text-[#fb923c]"
-              }`}
-            >
-              {PRIVACY_LINK_LABEL}
-            </Link>
+            <Link href={PRIVACY_POLICY_PATH}>{PRIVACY_LINK_LABEL}</Link>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <button
-            type="button"
-            className={`h-10 px-4.5 rounded-lg font-mono text-xs font-bold uppercase tracking-[0.08em] cursor-pointer transition-all duration-150 select-none ${
-              isLight
-                ? "bg-[#f4f4f2] text-[#0a0a0a] border-2 border-[#0a0a0a] shadow-[2px_2px_0px_#0a0a0a] hover:bg-[#e5e5e0] active:translate-x-0.5 active:translate-y-0.5"
-                : "bg-[#18121d] text-white border-2 border-[rgba(255,255,255,0.3)] shadow-[2px_2px_0px_#000000] hover:border-white active:translate-x-0.5 active:translate-y-0.5"
-            }`}
-            onClick={() => saveConsent(COOKIE_CONSENT_REJECTED)}
-          >
+        {/* 3. Two equal choices (stacked full-width on phones, Accept on top) */}
+        <div className="cb-actions">
+          <button type="button" className="cb-btn" onClick={() => saveConsent(COOKIE_CONSENT_REJECTED)}>
             {REJECT_LABEL}
           </button>
-          <button
-            type="button"
-            className="h-10 px-5 rounded-lg font-mono text-xs font-extrabold uppercase tracking-[0.08em] cursor-pointer transition-all duration-150 select-none bg-gradient-to-r from-[#FF6B9D] to-[#FB923C] text-[#0a0a0a] border-2 border-[#0a0a0a] shadow-[2px_2px_0px_#0a0a0a] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#0a0a0a] active:translate-x-0.5 active:translate-y-0.5"
-            onClick={() => saveConsent(COOKIE_CONSENT_ACCEPTED)}
-          >
+          <button type="button" className="cb-btn cb-btn-primary" onClick={() => saveConsent(COOKIE_CONSENT_ACCEPTED)}>
             {ACCEPT_LABEL}
           </button>
         </div>
