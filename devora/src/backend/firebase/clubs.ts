@@ -27,6 +27,20 @@ const CLUBS_COLLECTION = "clubs";
 const POSTS_SUBCOLLECTION = "posts";
 const USERS_COLLECTION = "users";
 const FOLLOWED_CLUBS_SUBCOLLECTION = "followedClubs";
+// The first club seed saved links on umdearborn.campuslabs.com, which no longer exists (every page 404s).
+// UM-Dearborn's real club pages live on VictorsLink (victorslink.hellorubric.com/?s=<id>).
+const DEAD_CLUB_LINK_HOST = "campuslabs.com";
+
+/**
+ * Prefer the link saved in Firestore (officers can edit it), unless it is one of the old dead
+ * campuslabs links — then use the corrected link from the built-in directory.
+ */
+function pickWorkingClubLink(savedLink: unknown, directoryLink: string | undefined): string | undefined {
+  const cleanedSavedLink = typeof savedLink === "string" ? savedLink.trim() : "";
+  const isDeadLink = cleanedSavedLink.includes(DEAD_CLUB_LINK_HOST);
+  if (cleanedSavedLink && !isDeadLink) return cleanedSavedLink;
+  return directoryLink || undefined;
+}
 
 /**
  * Fetch all clubs from Firestore.
@@ -57,7 +71,7 @@ export async function fetchClubsFromFirestore(): Promise<Club[]> {
         description: data.description || seeded?.description || "",
         category: data.category || seeded?.category || "Academic",
         meetingFrequency: data.meetingFrequency || seeded?.meetingFrequency || "Bi-weekly",
-        link: data.link || seeded?.link || undefined,
+        link: pickWorkingClubLink(data.link, seeded?.link),
         logoUrl: data.logoUrl || seeded?.logoUrl || `/clubs/logos/${docSnap.id}.png`,
         followerCount: typeof data.followerCount === "number" ? data.followerCount : (seeded?.followerCount || 0),
         memberCount: typeof data.memberCount === "number" ? data.memberCount : (seeded?.memberCount || 0),
@@ -182,7 +196,7 @@ export async function fetchClubById(clubId: string): Promise<Club | null> {
         description: data.description || seeded?.description || "",
         category: data.category || seeded?.category || "Academic",
         meetingFrequency: data.meetingFrequency || seeded?.meetingFrequency || "Bi-weekly",
-        link: data.link || seeded?.link || undefined,
+        link: pickWorkingClubLink(data.link, seeded?.link),
         logoUrl: data.logoUrl || seeded?.logoUrl || `/clubs/logos/${snap.id}.png`,
         followerCount: typeof data.followerCount === "number" ? data.followerCount : (seeded?.followerCount || 0),
         memberCount: typeof data.memberCount === "number" ? data.memberCount : (seeded?.memberCount || 0),

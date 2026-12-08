@@ -31,11 +31,11 @@ import {
 } from "@/backend/firebase/clubs";
 import { deleteClubFeedPost, fetchPostsForClub } from "@/backend/firebase/club-posts";
 import { isClubClaimed, isClubManager } from "@/backend/firebase/club-registration";
-import { sanitizeSafeHttpsUrl } from "@/backend/firebase/safe-http-url";
 import type { Club, ClubFeedPost, ClubPost } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
 import ClubFormModal from "@/ui/activity-center/clubs/ClubFormModal";
 import ClubPostCard from "@/ui/activity-center/clubs/ClubPostCard";
+import { readClubOfficialLink } from "@/ui/activity-center/clubs/club-official-link";
 import ClubPostComposer from "@/ui/activity-center/clubs/ClubPostComposer";
 import "@/ui/activity-center/clubs/club-hub.css";
 
@@ -198,7 +198,7 @@ export default function ClubDetailClient() {
   const badgeGradient = getCategoryGradient(club.category);
   const amManager = isClubManager(club, currentUid);
   const isClaimed = isClubClaimed(club);
-  const safeClubLink = sanitizeSafeHttpsUrl(club.link);
+  const officialLink = readClubOfficialLink(club);
   const instagramHandle = (club.instagram ?? "").replace(/[^A-Za-z0-9._]/g, "");
   const totalPostCount = posts.length + clubFeedPosts.length;
 
@@ -303,14 +303,14 @@ export default function ClubDetailClient() {
               </span>
             </div>
 
-            {safeClubLink && (
+            {officialLink && (
               <a
-                href={safeClubLink}
+                href={officialLink.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#1f1630] px-3.5 py-2 font-mono text-xs font-bold text-[#0a0a0a] dark:text-white shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000] hover:underline"
               >
-                <span>View Official Page</span>
+                <span>{officialLink.label}</span>
                 <ExternalLink size={12} />
               </a>
             )}

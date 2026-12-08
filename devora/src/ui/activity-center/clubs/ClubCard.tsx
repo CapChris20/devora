@@ -10,6 +10,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Club } from "@/types/clubs";
+import { readClubOfficialLink } from "./club-official-link";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
 
 interface ClubCardProps {
@@ -49,6 +50,7 @@ export default function ClubCard({
   const stickerRef = useRef<HTMLSpanElement>(null);
   const [logoFailed, setLogoFailed] = useState(false);
   const logoSrc = club.logoUrl || `/clubs/logos/${club.id}.png`;
+  const officialLink = readClubOfficialLink(club);
 
   const handleFollowClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -192,9 +194,9 @@ export default function ClubCard({
             />
           </Link>
 
-          {(club.link || club.id) && (
+          {officialLink && (
             <a
-              href={club.link || `https://umdearborn.campuslabs.com/engage/organization/${club.id}`}
+              href={officialLink.href}
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-[9px] border-2 font-mono text-xs sm:text-[13px] font-black uppercase tracking-wider transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 ${
@@ -203,7 +205,7 @@ export default function ClubCard({
                   : "border-white/30 bg-[#1f1630] text-white shadow-[3px_3px_0px_0px_#000000] hover:bg-[#281d3d]"
               }`}
             >
-              <span>View Official Page</span>
+              <span>{officialLink.label}</span>
               <ExternalLink size={13} aria-hidden="true" />
             </a>
           )}

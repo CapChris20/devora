@@ -364,7 +364,7 @@ export default function ClubFormModal({
                   value={clubInfo.link}
                   maxLength={CLUB_LINK_MAX_LENGTH}
                   onChange={(event) => updateField("link", event.target.value)}
-                  placeholder="https://umdearborn.campuslabs.com/engage/…"
+                  placeholder="https://victorslink.hellorubric.com/?s=…"
                 />
               </label>
               <label className="ch-field">
