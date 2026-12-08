@@ -188,12 +188,12 @@ export default function PostEventModal() {
       onClick={(e) => {
         if (e.target === backdropRef.current) handleClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-[5px] overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center px-3 pb-4 pt-[92px] sm:px-5 sm:pb-6 sm:pt-[100px] bg-black/80 backdrop-blur-[5px] overflow-y-auto"
     >
       <form
         ref={modalRef}
         onSubmit={handleSubmit}
-        className={`relative w-[94vw] max-w-[980px] max-h-[92vh] overflow-y-auto rounded-[22px] border-[3px] p-5 sm:p-9 flex flex-col gap-6 text-left will-change-transform transition-all shadow-[8px_8px_0px_#0a0a0a] ${isLight
+        className={`relative w-[94vw] max-w-[980px] max-h-[calc(100dvh-124px)] overflow-y-auto rounded-[22px] border-[3px] p-5 sm:p-9 flex flex-col gap-6 text-left will-change-transform transition-all shadow-[8px_8px_0px_#0a0a0a] ${isLight
             ? "bg-white border-[#0a0a0a] text-[#0a0a0a]"
             : "bg-[#0d0914] border-white/40 shadow-[8px_8px_0px_#000000] text-white"
           }`}

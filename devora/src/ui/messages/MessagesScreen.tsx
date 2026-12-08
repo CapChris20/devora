@@ -1,4 +1,6 @@
-// Messages page content (/messages): 1:1 DMs. Conversation list on the left, open chat on the right.
+// Messages page content (/messages): 1:1 DMs laid out like a normal chat app (iMessage / Messenger):
+// chat list with search on the left, open chat on the right (one pane at a time on phones),
+// grouped bubbles with day/time dividers, and a pill composer where Enter sends. Styles: messages.css (ms-).
 // Live Firestore data (conversations.ts). /messages?with={uid} opens — or starts — the chat with that
 // connected classmate, which is where the Connections "Message" button sends you.
 // Flow: sign-in → listen to my inbox → (optional) open the ?with= chat → listen to the open chat → send.
@@ -8,7 +10,8 @@
 
 // ===== IMPORTS =====
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowUp, ChevronLeft, Search } from "lucide-react";
 import { onAuthStateChanged } from "firebase/auth";
 
 import {
@@ -29,15 +32,9 @@ import {
   type ConversationRecord,
   type DirectMessageRecord,
 } from "@/backend/firebase";
-import {
-  NB_FOCUS,
-  NB_TONE_CYCLE,
-  InitialsAvatar,
-  NbButton,
-  NbCard,
-  NbLinkButton,
-} from "@/ui/shared/design-law/nb-parts";
+import { NbCard, NbLinkButton } from "@/ui/shared/design-law/nb-parts";
 import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
+import "./messages.css";
 
 // ===== NAMED CONSTANTS =====
 
@@ -48,12 +45,13 @@ const NOT_CONNECTED_MESSAGE =
 const OPEN_CHAT_ERROR_MESSAGE = "Couldn't open that chat. Try again from Connections.";
 const LOAD_ERROR_MESSAGE = "Couldn't load your messages. Refresh to try again.";
 const SEND_ERROR_MESSAGE = "Message didn't send. Try again.";
-// Plain black-and-white bubbles (grey for mine in dark mode) — no gradient on messages.
-// Manipulate here: bubble colors for each side of the chat
-const MY_BUBBLE_CLASS_NAME = "border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white/25 dark:bg-[#3b3644]";
-const THEIR_BUBBLE_CLASS_NAME = "border-nb-ink bg-nb-white text-nb-ink";
-const MY_TIME_CLASS_NAME = "text-white/65";
-const THEIR_TIME_CLASS_NAME = "text-nb-ink/65";
+// Manipulate here: messages closer together than this (same sender) share one bubble group
+const GROUP_GAP_MS = 5 * 60 * 1000;
+// Manipulate here: a gap this long gets a centered time divider, like "Today 6:07 PM"
+const TIME_DIVIDER_GAP_MS = 30 * 60 * 1000;
+const AVATAR_TONE_COUNT = 4;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_SEARCH_LENGTH = 60;
 const UNKNOWN_PERSON: ConversationPerson = { name: "CECS student", major: "", year: "", photoUrl: "" };
 // Manipulate here: how often a typing student re-pings, and how long a ping counts as "still typing"
 const TYPING_PING_INTERVAL_MS = 3000;
@@ -63,17 +61,92 @@ const TYPING_RECHECK_MS = 2000;
 
 // ===== HELPER FUNCTIONS =====
 
-function formatShortDate(milliseconds: number): string {
-  if (!milliseconds) return "";
-  return new Date(milliseconds).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-}
-
 function formatTime(milliseconds: number): string {
   return new Date(milliseconds).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
 
-function avatarToneFor(conversationIndex: number) {
-  return NB_TONE_CYCLE[conversationIndex % NB_TONE_CYCLE.length];
+function isSameCalendarDay(firstMs: number, secondMs: number): boolean {
+  return new Date(firstMs).toDateString() === new Date(secondMs).toDateString();
+}
+
+// Chat list time: "6:07 PM" today, "Yesterday", "Mon" this week, else "Dec 8"
+function formatListTime(milliseconds: number): string {
+  if (!milliseconds) return "";
+  const nowMs = Date.now();
+  if (isSameCalendarDay(milliseconds, nowMs)) return formatTime(milliseconds);
+  if (isSameCalendarDay(milliseconds, nowMs - ONE_DAY_MS)) return "Yesterday";
+  const isThisWeek = nowMs - milliseconds < 6 * ONE_DAY_MS;
+  if (isThisWeek) return new Date(milliseconds).toLocaleDateString("en-US", { weekday: "short" });
+  return new Date(milliseconds).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+// Divider in the chat: "Today 6:07 PM", "Yesterday 4:19 PM", "Mon, Dec 8 4:19 PM"
+function formatDividerLabel(milliseconds: number): string {
+  const nowMs = Date.now();
+  const time = formatTime(milliseconds);
+  if (isSameCalendarDay(milliseconds, nowMs)) return `Today ${time}`;
+  if (isSameCalendarDay(milliseconds, nowMs - ONE_DAY_MS)) return `Yesterday ${time}`;
+  const day = new Date(milliseconds).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  return `${day} ${time}`;
+}
+
+// Same colour for the same person every time (based on their name)
+function avatarToneFor(personName: string): number {
+  let letterSum = 0;
+  for (const letter of personName) letterSum += letter.charCodeAt(0);
+  return letterSum % AVATAR_TONE_COUNT;
+}
+
+function readInitials(personName: string): string {
+  return personName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase())
+    .join("");
+}
+
+function readFirstName(personName: string): string {
+  return personName.split(" ")[0] || personName;
+}
+
+// Should this message start a new group / get a time divider above it?
+function readMessagePlacement(messages: DirectMessageRecord[], index: number) {
+  const message = messages[index];
+  const previous = messages[index - 1];
+  const next = messages[index + 1];
+  const needsDivider = !previous
+    || !isSameCalendarDay(previous.sentAtMs, message.sentAtMs)
+    || message.sentAtMs - previous.sentAtMs > TIME_DIVIDER_GAP_MS;
+  const joinsPrevious = Boolean(previous) && !needsDivider
+    && previous.senderId === message.senderId
+    && message.sentAtMs - previous.sentAtMs < GROUP_GAP_MS;
+  const nextNeedsDivider = !next
+    || !isSameCalendarDay(message.sentAtMs, next.sentAtMs)
+    || next.sentAtMs - message.sentAtMs > TIME_DIVIDER_GAP_MS;
+  const joinsNext = Boolean(next) && !nextNeedsDivider
+    && next.senderId === message.senderId
+    && next.sentAtMs - message.sentAtMs < GROUP_GAP_MS;
+  return { needsDivider, isGroupStart: !joinsPrevious, isGroupEnd: !joinsNext };
+}
+
+// Round avatar: their photo, or initials on a Devora gradient
+function PersonAvatar({ person, size = "list" }: { person: ConversationPerson; size?: "list" | "header" | "small" }) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const photoUrl = person.photoUrl?.trim();
+  const showPhoto = Boolean(photoUrl) && !photoFailed;
+  const sizeClassName = size === "list" ? "" : `is-${size}`;
+
+  return (
+    <span aria-hidden="true" className={`ms-avatar ${sizeClassName} ms-tone-${avatarToneFor(person.name)}`}>
+      {showPhoto ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photoUrl} alt="" onError={() => setPhotoFailed(true)} />
+      ) : (
+        readInitials(person.name)
+      )}
+    </span>
+  );
 }
 
 // The other student in a 1:1 conversation
@@ -135,7 +208,9 @@ export default function MessagesScreen() {
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [chatSearch, setChatSearch] = useState("");
   const threadRef = useRef<HTMLOListElement>(null);
+  const draftBoxRef = useRef<HTMLTextAreaElement>(null);
   // Typing bookkeeping: when I last pinged, and which chat I told I'm typing in
   const lastTypingPingMsRef = useRef(0);
   const typingConversationIdRef = useRef("");
@@ -219,6 +294,14 @@ export default function MessagesScreen() {
     if (thread) thread.scrollTop = thread.scrollHeight;
   }, [selectedId, messages.length]);
 
+  // The message box grows with what you type (up to its max height)
+  useEffect(() => {
+    const draftBox = draftBoxRef.current;
+    if (!draftBox) return;
+    draftBox.style.height = "auto";
+    draftBox.style.height = `${draftBox.scrollHeight}px`;
+  }, [draft]);
+
   const openConversation = (conversationId: string) => {
     setSelectedId(conversationId);
     setIsChatOpenOnPhone(true);
@@ -250,9 +333,20 @@ export default function MessagesScreen() {
     setTypingStatus(selectedId, myUid, true).catch(() => undefined);
   };
 
-  // 4. Send
+  // 4. Send (the Send button, or Enter — Shift+Enter makes a new line)
   const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    await sendDraft();
+  };
+
+  const sendOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    const isPlainEnter = event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing;
+    if (!isPlainEnter) return;
+    event.preventDefault();
+    void sendDraft();
+  };
+
+  const sendDraft = async () => {
     const text = draft.trim();
     if (!text || !selectedId || !myUid || isSending) return;
     setIsSending(true);
@@ -293,8 +387,8 @@ export default function MessagesScreen() {
     );
   }
 
-  const selectedIndex = conversations.findIndex((conversation) => conversation.id === selectedId);
   const otherPerson = selectedConversation ? readOtherPerson(selectedConversation, myUid) : UNKNOWN_PERSON;
+  const otherFirstName = readFirstName(otherPerson.name);
   const hasNoConversations = conversations.length === 0 && !selectedId;
   const otherUid = selectedConversation ? readOtherUid(selectedConversation, myUid) : "";
   const isOtherTyping = selectedConversation
@@ -304,9 +398,14 @@ export default function MessagesScreen() {
   const myLastMessage = [...messages].reverse().find((message) => message.senderId === myUid);
   const otherReadAtMs = selectedConversation?.readAtMsByUid[otherUid] ?? 0;
   const isMyLastMessageSeen = Boolean(myLastMessage) && otherReadAtMs >= (myLastMessage?.sentAtMs ?? 0);
+  const cleanedChatSearch = chatSearch.trim().toLowerCase();
+  const visibleConversations = conversations.filter((conversation) =>
+    readOtherPerson(conversation, myUid).name.toLowerCase().includes(cleanedChatSearch)
+  );
+  const headerSubtitle = [otherPerson.major, otherPerson.year].filter(Boolean).join(" · ");
 
   return (
-    <section aria-label="Messages" className="flex flex-col gap-4">
+    <section aria-label="Messages" className="ms-root flex flex-col gap-4">
       {/* "Get notified" card — hides itself once on, dismissed, or not possible */}
       <PushNotificationPrompt variant="card" />
       {errorMessage ? (
@@ -326,151 +425,152 @@ export default function MessagesScreen() {
           </NbLinkButton>
         </NbCard>
       ) : (
-        <div className="grid gap-6 md:grid-cols-[340px_1fr]">
-          {/* Conversation list */}
-          <NbCard className={`overflow-hidden motion-safe:animate-nb-rise ${isChatOpenOnPhone ? "hidden md:block" : ""}`}>
-            <div className="flex items-center justify-between border-b-nb border-nb-ink px-5 py-4">
-              <h2 className="text-lg font-bold">Inbox</h2>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-nb-muted">
-                {conversations.length} chats
-              </span>
+        <div className={`ms-panel motion-safe:animate-nb-rise ${isChatOpenOnPhone ? "is-chat-open" : ""}`}>
+          {/* 5. Chat list */}
+          <aside className="ms-side" aria-label="Chats">
+            <div className="ms-side-head">
+              <h2 className="ms-side-title">Chats</h2>
+              <label className="ms-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search chats</span>
+                <input
+                  type="search"
+                  value={chatSearch}
+                  maxLength={MAX_SEARCH_LENGTH}
+                  onChange={(event) => setChatSearch(event.target.value)}
+                  placeholder="Search"
+                />
+              </label>
             </div>
-            <ul className="p-2">
-              {conversations.map((conversation, index) => {
-                const isSelected = conversation.id === selectedId;
+            <ul className="ms-list">
+              {visibleConversations.map((conversation) => {
                 const person = readOtherPerson(conversation, myUid);
                 const isUnread = isConversationUnread(conversation, myUid);
                 const isTypingHere = isTypingPingFresh(
                   conversation.typingAtMsByUid[readOtherUid(conversation, myUid)],
                   nowMs
                 );
-                const preview = isTypingHere ? "typing…" : conversation.lastMessageText || "No messages yet";
+                const iSentLast = conversation.lastSenderId === myUid;
+                const lastText = conversation.lastMessageText || "No messages yet";
+                const preview = iSentLast ? `You: ${lastText}` : lastText;
                 return (
                   <li key={conversation.id}>
                     <button
                       type="button"
                       onClick={() => openConversation(conversation.id)}
-                      aria-current={isSelected ? "true" : undefined}
-                      className={`relative flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition-colors duration-150 ${NB_FOCUS} ${
-                        isSelected ? "bg-nb-soft" : "hover:bg-nb-paper"
-                      }`}
+                      aria-current={conversation.id === selectedId ? "true" : undefined}
+                      className={`ms-row ${isUnread ? "is-unread" : ""}`}
                     >
-                      <InitialsAvatar name={person.name} tone={avatarToneFor(index)} />
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-2">
-                          <span className="truncate font-semibold">{person.name}</span>
-                          <span className="shrink-0 font-mono text-[11px] text-nb-muted">
-                            {formatShortDate(conversation.lastMessageAtMs)}
-                          </span>
+                      <PersonAvatar person={person} />
+                      <span className="ms-row-main">
+                        <span className="ms-row-top">
+                          <span className="ms-row-name">{person.name}</span>
+                          <span className="ms-row-time">{formatListTime(conversation.lastMessageAtMs)}</span>
                         </span>
-                        <span className={`block truncate text-sm ${isUnread ? "font-semibold text-nb-ink" : "text-nb-muted"}`}>
-                          {preview}
+                        <span className={`ms-row-preview ${isTypingHere ? "is-typing" : ""}`}>
+                          {isTypingHere ? "typing…" : preview}
                         </span>
                       </span>
-                      {isUnread ? (
-                        <span aria-label="Unread" className="h-3 w-3 shrink-0 rounded-full border-2 border-nb-ink bg-nb-brand" />
-                      ) : null}
+                      {isUnread ? <span className="ms-unread-dot" aria-label="Unread" /> : null}
                     </button>
                   </li>
                 );
               })}
+              {visibleConversations.length === 0 ? <li className="ms-list-empty">No chats match “{chatSearch}”.</li> : null}
             </ul>
-          </NbCard>
+          </aside>
 
-          {/* Active chat */}
-          <NbCard
-            className={`flex h-[min(70vh,600px)] min-h-[440px] flex-col overflow-hidden motion-safe:animate-nb-rise [animation-delay:90ms] ${
-              isChatOpenOnPhone ? "" : "hidden md:flex"
-            }`}
-          >
+          {/* 6. Open chat */}
+          <div className="ms-chat">
             {selectedConversation ? (
               <>
-                <div className="flex items-center gap-3 border-b-nb border-nb-ink px-4 py-3 sm:px-5">
-                  <button
-                    type="button"
-                    onClick={() => setIsChatOpenOnPhone(false)}
-                    className={`rounded-full border-2 border-nb-ink bg-nb-white px-3 py-1 text-sm font-bold md:hidden ${NB_FOCUS}`}
-                  >
-                    ← Back
+                <header className="ms-chat-head">
+                  <button type="button" className="ms-back" aria-label="Back to chats" onClick={() => setIsChatOpenOnPhone(false)}>
+                    <ChevronLeft size={24} strokeWidth={2.6} />
                   </button>
-                  <InitialsAvatar name={otherPerson.name} tone={avatarToneFor(Math.max(selectedIndex, 0))} />
+                  <PersonAvatar person={otherPerson} size="header" />
                   <div className="min-w-0">
-                    <p className="truncate font-bold">{otherPerson.name}</p>
-                    <p className="truncate text-sm text-nb-muted">{otherPerson.major}</p>
+                    <p className="ms-chat-name">{otherPerson.name}</p>
+                    <p className={`ms-chat-sub ${isOtherTyping ? "is-typing" : ""}`}>
+                      {isOtherTyping ? "typing…" : headerSubtitle}
+                    </p>
                   </div>
-                </div>
+                </header>
 
-                <ol ref={threadRef} className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5" aria-label="Messages">
+                <ol ref={threadRef} className="ms-thread" aria-label={`Chat with ${otherPerson.name}`}>
                   {messages.length === 0 ? (
-                    <li className="pt-10 text-center text-nb-muted">
-                      No messages yet. Say hi to {otherPerson.name.split(" ")[0]}.
+                    <li className="ms-thread-empty">
+                      <PersonAvatar person={otherPerson} />
+                      <p className="ms-thread-empty-name">{otherPerson.name}</p>
+                      <p>You&apos;re connected. Say hi to {otherFirstName}!</p>
                     </li>
                   ) : null}
-                  {messages.map((message) => {
+                  {messages.map((message, index) => {
                     const isMine = message.senderId === myUid;
+                    const placement = readMessagePlacement(messages, index);
+                    const showTheirAvatar = !isMine && placement.isGroupEnd;
                     const showReceipt = isMine && message.id === myLastMessage?.id;
+                    const sideClassName = isMine ? "is-mine" : "is-theirs";
                     return (
-                      <li key={message.id} className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}>
-                        <div
-                          className={`max-w-[78%] rounded-nb border-nb px-4 py-2.5 text-[15px] shadow-nb-sm ${
-                            isMine ? MY_BUBBLE_CLASS_NAME : THEIR_BUBBLE_CLASS_NAME
-                          }`}
-                        >
-                          <p className="whitespace-pre-wrap break-words">{message.text}</p>
-                          <span
-                            className={`mt-1 block text-right font-mono text-[10px] uppercase tracking-wider ${
-                              isMine ? MY_TIME_CLASS_NAME : THEIR_TIME_CLASS_NAME
-                            }`}
+                      <li key={message.id} className="contents">
+                        {placement.needsDivider ? <span className="ms-divider">{formatDividerLabel(message.sentAtMs)}</span> : null}
+                        <div className={`ms-line ${isMine ? "is-mine" : ""} ${placement.isGroupStart ? "is-group-start" : ""}`}>
+                          {!isMine ? (
+                            <span className="ms-avatar-slot">{showTheirAvatar ? <PersonAvatar person={otherPerson} size="small" /> : null}</span>
+                          ) : null}
+                          <p
+                            title={formatTime(message.sentAtMs)}
+                            className={`ms-bubble ${sideClassName} ${placement.isGroupStart ? "is-group-start" : ""} ${placement.isGroupEnd ? "is-group-end" : ""}`}
                           >
-                            {formatTime(message.sentAtMs)}
-                          </span>
+                            {message.text}
+                          </p>
                         </div>
-                        {showReceipt ? (
-                          <span className="mt-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-nb-muted">
-                            {isMyLastMessageSeen ? "Seen" : "Sent"}
-                          </span>
-                        ) : null}
+                        {showReceipt ? <span className="ms-receipt">{isMyLastMessageSeen ? "Seen" : "Delivered"}</span> : null}
                       </li>
                     );
                   })}
                   {isOtherTyping ? (
-                    <li className="flex justify-start" aria-live="polite">
-                      <div className="flex items-center gap-2 rounded-nb border-nb border-nb-ink bg-nb-white px-4 py-2.5 shadow-nb-sm">
-                        <span className="sr-only">{otherPerson.name} is typing</span>
-                        <span aria-hidden="true" className="flex gap-1">
-                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce" />
-                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce [animation-delay:150ms]" />
-                          <span className="h-2 w-2 rounded-full bg-nb-ink/60 motion-safe:animate-bounce [animation-delay:300ms]" />
-                        </span>
-                        <span className="text-sm text-nb-muted">{otherPerson.name.split(" ")[0]} is typing…</span>
-                      </div>
+                    <li className="ms-line is-group-start" aria-live="polite">
+                      <span className="ms-avatar-slot"><PersonAvatar person={otherPerson} size="small" /></span>
+                      <span className="ms-bubble is-theirs is-group-start is-group-end ms-typing">
+                        <span className="sr-only">{otherFirstName} is typing</span>
+                        <span aria-hidden="true" />
+                        <span aria-hidden="true" />
+                        <span aria-hidden="true" />
+                      </span>
                     </li>
                   ) : null}
                 </ol>
 
-                <form onSubmit={(event) => void sendMessage(event)} className="flex gap-2 border-t-nb border-nb-ink p-3 sm:p-4">
+                <form onSubmit={(event) => void sendMessage(event)} className="ms-composer">
                   <label htmlFor="message-draft" className="sr-only">
-                    Message
+                    Message {otherFirstName}
                   </label>
-                  <input
+                  <textarea
                     id="message-draft"
+                    ref={draftBoxRef}
+                    rows={1}
                     value={draft}
                     maxLength={MAX_MESSAGE_LENGTH}
                     onChange={(event) => changeDraft(event.target.value)}
+                    onKeyDown={sendOnEnter}
                     onBlur={stopTyping}
-                    placeholder={`Message ${otherPerson.name.split(" ")[0]}…`}
+                    placeholder={`Message ${otherFirstName}`}
                     autoComplete="off"
-                    className="min-w-0 flex-1 rounded-nb border-nb border-nb-ink bg-nb-white px-4 text-[15px] placeholder:text-nb-muted/70 transition-shadow focus:shadow-nb-sm focus:outline-none"
+                    className="ms-field"
                   />
-                  <NbButton type="submit" tone="ink" disabled={!draft.trim() || isSending}>
-                    Send
-                  </NbButton>
+                  <button type="submit" className="ms-send" aria-label="Send" disabled={!draft.trim() || isSending}>
+                    <ArrowUp size={20} strokeWidth={3} />
+                  </button>
                 </form>
               </>
             ) : (
-              <p className="m-auto p-6 text-nb-muted">{selectedId ? "Opening chat…" : "Pick a conversation"}</p>
+              <div className="ms-pick">
+                <p className="ms-pick-title">{selectedId ? "Opening chat…" : "Your messages"}</p>
+                <p>{selectedId ? "" : "Pick a chat on the left to start talking."}</p>
+              </div>
             )}
-          </NbCard>
+          </div>
         </div>
       )}
     </section>
