@@ -35,6 +35,12 @@ type DiscoveryProfilePeekProps = {
 const MAX_NOTE_LENGTH = 280;
 // ?with= tells /messages which classmate's chat to open (or start)
 const MESSAGES_PATH = "/messages";
+// Manipulate here: how many interests show before the "+N more" button
+const INTERESTS_SHOWN_BEFORE_MORE = 12;
+const PILL_CLASS_NAME =
+  "inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] dark:border-white/30 bg-[#f2f2f0] dark:bg-[#1f1630] font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white shadow-[1px_1px_0px_#0a0a0a]";
+const SQUARE_PILL_CLASS_NAME =
+  "inline-flex items-center px-2.5 py-1 rounded-[6px] border-2 border-[#0a0a0a] dark:border-white/30 bg-[#faf8f5] dark:bg-[#1a1328] font-mono text-[11px] font-black text-[#0a0a0a] dark:text-white shadow-[1.5px_1.5px_0px_#0a0a0a] dark:shadow-[1.5px_1.5px_0px_#000000]";
 
 const SOCIAL_LINK_META: Array<{
   key: "github" | "linkedin" | "instagram" | "discord";
@@ -46,6 +52,50 @@ const SOCIAL_LINK_META: Array<{
   { key: "instagram", label: "Instagram", Icon: InstagramIcon },
   { key: "discord", label: "Discord", Icon: DiscordIcon },
 ];
+
+// ===== HELPER COMPONENTS =====
+
+type TagGroupProps = {
+  label: string;
+  items: string[];
+  isSquare?: boolean;
+  // Show only this many pills, then a "+N more" button
+  visibleLimit?: number;
+  onShowMore?: () => void;
+};
+
+// One labelled row of pills (Career path, Interests, ...). Renders nothing when the list is empty.
+function TagGroup({ label, items, isSquare = false, visibleLimit, onShowMore }: TagGroupProps) {
+  if (items.length === 0) return null;
+
+  const visibleItems = visibleLimit === undefined ? items : items.slice(0, visibleLimit);
+  const hiddenCount = items.length - visibleItems.length;
+  const pillClassName = isSquare ? SQUARE_PILL_CLASS_NAME : PILL_CLASS_NAME;
+
+  return (
+    <div>
+      <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-2">
+        {label}
+      </span>
+      <div className="flex flex-wrap gap-1.5">
+        {visibleItems.map((item, index) => (
+          <span key={`${item}-${index}`} className={pillClassName}>
+            {item}
+          </span>
+        ))}
+        {hiddenCount > 0 && onShowMore ? (
+          <button
+            type="button"
+            onClick={onShowMore}
+            className="inline-flex items-center px-2.5 py-1 rounded-full border-2 border-dashed border-[#0a0a0a] dark:border-white/50 bg-transparent font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white cursor-pointer hover:bg-[#f2f2f0] dark:hover:bg-[#1f1630]"
+          >
+            +{hiddenCount} more
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 // ===== MAIN COMPONENT =====
 
@@ -63,6 +113,7 @@ export default function DiscoveryProfilePeek({
   const [photoFailed, setPhotoFailed] = useState(false);
   const [isComposing, setIsComposing] = useState(false);
   const [noteText, setNoteText] = useState("");
+  const [showAllInterests, setShowAllInterests] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const firstName = profile.displayName.split(" ")[0];
@@ -72,6 +123,13 @@ export default function DiscoveryProfilePeek({
   const initials = getMockInitials(profile.displayName);
   const trimmedPhoto = profile.photoUrl?.trim();
   const showPhoto = Boolean(trimmedPhoto) && !photoFailed;
+
+  // Short lists sit side by side; empty ones are dropped so the row never has holes
+  const shortTagGroups = [
+    { label: "Career path", items: profile.careerNiche ?? [] },
+    { label: "Looking for", items: profile.lookingFor ?? [] },
+    { label: "Clubs & orgs", items: profile.clubs ?? [] },
+  ].filter((group) => group.items.length > 0);
 
   const availableSocials = SOCIAL_LINK_META.filter((item) =>
     Boolean(sanitizeSocialProfileUrl(profile.links[item.key], item.key))
@@ -143,27 +201,26 @@ export default function DiscoveryProfilePeek({
             : { opacity: 0, y: 20, scale: 0.98 }
         }
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative w-full max-w-[620px] rounded-[16px] overflow-hidden my-auto border-[3px] transition-all ${
+        className={`relative w-full max-w-[880px] max-h-[calc(100dvh-32px)] flex flex-col rounded-[16px] overflow-hidden my-auto border-[3px] transition-all ${
           isLight
             ? "bg-white border-[#0a0a0a] shadow-[8px_8px_0px_#0a0a0a] text-[#0a0a0a]"
             : "bg-[#140e22] border-2 border-white/30 shadow-[8px_8px_0px_#000000] text-white"
         }`}
       >
-        {/* ── 1. Top Brand Banner + Close Button ── */}
-        <div className="relative h-24 sm:h-28 w-full bg-gradient-to-r from-[#ff6b9d] via-[#fb923c] to-[#ff5ca8] border-b-[3px] border-[#0a0a0a] dark:border-white/30">
-          <button
-            type="button"
-            aria-label="Close profile"
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full border-2 border-[#0a0a0a] bg-white text-[#0a0a0a] flex items-center justify-center shadow-[2px_2px_0px_#0a0a0a] transition-all hover:scale-105 active:translate-x-0.5 active:translate-y-0.5 cursor-pointer z-10"
-          >
-            <X size={18} strokeWidth={2.5} />
-          </button>
-        </div>
+        {/* ── 1. Close Button (pinned to the card, so it stays put while the middle scrolls) ── */}
+        <button
+          type="button"
+          aria-label="Close profile"
+          onClick={onClose}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full border-2 border-[#0a0a0a] bg-white text-[#0a0a0a] flex items-center justify-center shadow-[2px_2px_0px_#0a0a0a] transition-all hover:scale-105 active:translate-x-0.5 active:translate-y-0.5 cursor-pointer z-20"
+        >
+          <X size={18} strokeWidth={2.5} />
+        </button>
 
-        {/* ── 2. Hero: Avatar + Name + Major ── */}
-        <div className="px-6 sm:px-8 pb-4">
-          <div className="flex flex-col sm:flex-row sm:items-start gap-4 -mt-12 sm:-mt-14 mb-4">
+        {/* ── 2. Banner + Hero + Tags: this middle part scrolls; the action buttons stay at the bottom ── */}
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 pb-6">
+          <div className="-mx-6 sm:-mx-10 h-20 sm:h-24 bg-gradient-to-r from-[#ff6b9d] via-[#fb923c] to-[#ff5ca8] border-b-[3px] border-[#0a0a0a] dark:border-white/30" />
+          <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 -mt-12 sm:-mt-14 mb-4">
             {/* Avatar */}
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-[3.5px] border-[#0a0a0a] dark:border-white bg-[#faf8f5] dark:bg-[#201730] flex items-center justify-center font-display text-3xl font-normal shadow-[3px_3px_0px_#0a0a0a] overflow-hidden shrink-0 z-10 text-[#0a0a0a] dark:text-white">
               {showPhoto ? (
@@ -180,8 +237,8 @@ export default function DiscoveryProfilePeek({
             </div>
 
             {/* Name + Meta */}
-            {/* sm:pt-[68px] starts the name below the color band (the row is pulled up 56px over the band) */}
-            <div className="flex-1 min-w-0 sm:pt-[68px]">
+            {/* sm:pt-[64px] starts the name below the color band (the row is pulled up 56px over the band) */}
+            <div className="flex-1 min-w-0 sm:pt-[64px]">
               <h2 className="font-display uppercase font-normal text-2xl sm:text-3xl tracking-tight leading-none text-[#0a0a0a] dark:text-white m-0">
                 {profile.displayName}
               </h2>
@@ -214,107 +271,32 @@ export default function DiscoveryProfilePeek({
 
           {/* Bio text */}
           {profile.bio && (
-            <p className="font-body text-[15px] sm:text-base leading-[1.6] text-[#262626] dark:text-neutral-200 mb-5">
+            <p className="max-w-[68ch] font-body text-[15px] sm:text-base leading-[1.6] text-[#262626] dark:text-neutral-200 mb-5">
               {profile.bio}
             </p>
           )}
 
-          {/* ── 3. Tags Grid ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t-2 border-[#e3e3df] dark:border-white/10">
-            {profile.courses && profile.courses.length > 0 && (
-              <div className="sm:col-span-2">
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-1.5">
-                  Current Courses
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {profile.courses.map((course, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center px-2.5 py-1 rounded-[6px] border-2 border-[#0a0a0a] dark:border-white/30 bg-[#faf8f5] dark:bg-[#1a1328] font-mono text-[11px] font-black text-[#0a0a0a] dark:text-white shadow-[1.5px_1.5px_0px_#0a0a0a] dark:shadow-[1.5px_1.5px_0px_#000000]"
-                    >
-                      {course}
-                    </span>
-                  ))}
-                </div>
+          {/* ── 3. Tags: short lists side by side, long interests full width (collapsed) ── */}
+          <div className="flex flex-col gap-5 pt-5 border-t-2 border-[#e3e3df] dark:border-white/10">
+            <TagGroup label="Current courses" items={profile.courses ?? []} isSquare />
+            {shortTagGroups.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                {shortTagGroups.map((group) => (
+                  <TagGroup key={group.label} label={group.label} items={group.items} />
+                ))}
               </div>
             )}
-
-            {profile.careerNiche?.length > 0 && (
-              <div>
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-1.5">
-                  Career path
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {profile.careerNiche.map((niche, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] dark:border-white/30 bg-[#f2f2f0] dark:bg-[#1f1630] font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white shadow-[1px_1px_0px_#0a0a0a]"
-                    >
-                      {niche}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {profile.casualInterests?.length > 0 && (
-              <div>
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-1.5">
-                  Interests
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {profile.casualInterests.map((interest, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] dark:border-white/30 bg-[#f2f2f0] dark:bg-[#1f1630] font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white shadow-[1px_1px_0px_#0a0a0a]"
-                    >
-                      {interest}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {profile.lookingFor?.length > 0 && (
-              <div>
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-1.5">
-                  Looking for
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {profile.lookingFor.map((item, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] dark:border-white/30 bg-[#f2f2f0] dark:bg-[#1f1630] font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white shadow-[1px_1px_0px_#0a0a0a]"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {profile.clubs?.length > 0 && (
-              <div>
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#575757] dark:text-neutral-400 mb-1.5">
-                  Clubs &amp; orgs
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {profile.clubs.map((club, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] dark:border-white/30 bg-[#f2f2f0] dark:bg-[#1f1630] font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white shadow-[1px_1px_0px_#0a0a0a]"
-                    >
-                      {club}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TagGroup
+              label="Interests"
+              items={profile.casualInterests ?? []}
+              visibleLimit={showAllInterests ? undefined : INTERESTS_SHOWN_BEFORE_MORE}
+              onShowMore={() => setShowAllInterests(true)}
+            />
           </div>
         </div>
 
         {/* ── 4. Action Buttons Footer ── */}
-        <div className="px-6 sm:px-8 py-5 border-t-[3px] border-[#0a0a0a] dark:border-white/20 bg-[#f2f2f0] dark:bg-[#181124]">
+        <div className="shrink-0 px-6 sm:px-10 py-4 sm:py-5 border-t-[3px] border-[#0a0a0a] dark:border-white/20 bg-[#f2f2f0] dark:bg-[#181124]">
           {connected ? (
             <div className="flex flex-wrap items-center gap-3">
               <Link

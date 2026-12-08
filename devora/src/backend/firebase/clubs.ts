@@ -63,6 +63,8 @@ export async function fetchClubsFromFirestore(): Promise<Club[]> {
         memberCount: typeof data.memberCount === "number" ? data.memberCount : (seeded?.memberCount || 0),
         latestPost: data.latestPost || null,
         createdAt: data.createdAt || null,
+        managerUids: Array.isArray(data.managerUids) ? data.managerUids : [],
+        instagram: data.instagram || undefined,
       });
     });
 
@@ -186,6 +188,8 @@ export async function fetchClubById(clubId: string): Promise<Club | null> {
         memberCount: typeof data.memberCount === "number" ? data.memberCount : (seeded?.memberCount || 0),
         latestPost: data.latestPost || null,
         createdAt: data.createdAt || null,
+        managerUids: Array.isArray(data.managerUids) ? data.managerUids : [],
+        instagram: data.instagram || undefined,
       };
     }
   } catch (err) {

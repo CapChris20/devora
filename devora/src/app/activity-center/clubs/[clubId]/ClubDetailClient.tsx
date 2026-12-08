@@ -18,18 +18,28 @@ import {
   Calendar,
   ExternalLink,
   MessageSquare,
-  Send,
+  PenSquare,
   Users,
 } from "lucide-react";
+import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/backend/firebase/start-firebase";
 import {
   fetchClubById,
   fetchClubPosts,
-  createClubPost,
   fetchUserFollowedClubIds,
   toggleFollowClubInFirestore,
 } from "@/backend/firebase/clubs";
-import type { Club, ClubPost } from "@/types/clubs";
+import { deleteClubFeedPost, fetchPostsForClub } from "@/backend/firebase/club-posts";
+import { isClubClaimed, isClubManager } from "@/backend/firebase/club-registration";
+import { sanitizeSafeHttpsUrl } from "@/backend/firebase/safe-http-url";
+import type { Club, ClubFeedPost, ClubPost } from "@/types/clubs";
+import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import ClubFormModal from "@/ui/activity-center/clubs/ClubFormModal";
+import ClubPostCard from "@/ui/activity-center/clubs/ClubPostCard";
+import ClubPostComposer from "@/ui/activity-center/clubs/ClubPostComposer";
+import "@/ui/activity-center/clubs/club-hub.css";
+
+type OpenModal = "none" | "compose" | "claim" | "edit";
 import { useActivityCenter } from "@/ui/activity-center/ActivityCenterContext";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
 
@@ -57,8 +67,11 @@ export default function ClubDetailClient() {
   const [club, setClub] = useState<Club | null>(null);
   const [posts, setPosts] = useState<ClubPost[]>([]);
   const [isFollowed, setIsFollowed] = useState(false);
-  const [newPostText, setNewPostText] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [clubFeedPosts, setClubFeedPosts] = useState<ClubFeedPost[]>([]);
+  const [currentUid, setCurrentUid] = useState<string | null>(null);
+  const [openModal, setOpenModal] = useState<OpenModal>("none");
+  // Bumped after posting / claiming / editing so the page reloads its data
+  const [reloadCount, setReloadCount] = useState(0);
   const [isTogglingFollow, setIsTogglingFollow] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -78,6 +91,9 @@ export default function ClubDetailClient() {
         const clubPosts = await fetchClubPosts(clubId);
         if (isMounted) setPosts(clubPosts);
 
+        const newerClubPosts = await fetchPostsForClub(clubId).catch(() => []);
+        if (isMounted) setClubFeedPosts(newerClubPosts);
+
         const currentUser = auth.currentUser;
         if (currentUser && isMounted) {
           const followedIds = await fetchUserFollowedClubIds(currentUser.uid);
@@ -95,7 +111,12 @@ export default function ClubDetailClient() {
     return () => {
       isMounted = false;
     };
-  }, [clubId]);
+  }, [clubId, reloadCount]);
+
+  // Who's signed in (decides officer buttons)
+  useEffect(() => {
+    return onAuthStateChanged(auth, (signedInUser) => setCurrentUid(signedInUser?.uid ?? null));
+  }, []);
 
   // Handle follow / unfollow toggle
   const handleToggleFollow = async () => {
@@ -135,45 +156,15 @@ export default function ClubDetailClient() {
     }
   };
 
-  // Handle submitting a post update
-  const handlePostUpdate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const currentUser = auth.currentUser;
-    if (!currentUser) {
-      showToast("Please sign in to post an update");
-      return;
-    }
+  const reloadPage = () => {
+    setOpenModal("none");
+    setReloadCount((count) => count + 1);
+  };
 
-    if (!newPostText.trim()) return;
-
-    setIsSubmitting(true);
-    const authorName =
-      currentUser.displayName ||
-      currentUser.email?.split("@")[0] ||
-      "CECS Student";
-
-    try {
-      const created = await createClubPost(
-        clubId,
-        currentUser.uid,
-        authorName,
-        newPostText.trim(),
-        currentUser.email || undefined,
-        currentUser.photoURL || undefined
-      );
-
-      if (created) {
-        setPosts((prev) => [created, ...prev]);
-        setNewPostText("");
-        showToast("Update posted to club feed");
-      } else {
-        showToast("Could not post update");
-      }
-    } catch {
-      showToast("Error posting update");
-    } finally {
-      setIsSubmitting(false);
-    }
+  const deleteFeedPost = async (postId: string) => {
+    if (!window.confirm("Delete this post for everyone?")) return;
+    await deleteClubFeedPost(postId).catch(() => {});
+    setClubFeedPosts((current) => current.filter((post) => post.id !== postId));
   };
 
   if (loading) {
@@ -205,6 +196,11 @@ export default function ClubDetailClient() {
   }
 
   const badgeGradient = getCategoryGradient(club.category);
+  const amManager = isClubManager(club, currentUid);
+  const isClaimed = isClubClaimed(club);
+  const safeClubLink = sanitizeSafeHttpsUrl(club.link);
+  const instagramHandle = (club.instagram ?? "").replace(/[^A-Za-z0-9._]/g, "");
+  const totalPostCount = posts.length + clubFeedPosts.length;
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-8 pb-12">
@@ -307,9 +303,9 @@ export default function ClubDetailClient() {
               </span>
             </div>
 
-            {club.link && (
+            {safeClubLink && (
               <a
-                href={club.link}
+                href={safeClubLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#1f1630] px-3.5 py-2 font-mono text-xs font-bold text-[#0a0a0a] dark:text-white shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000] hover:underline"
@@ -318,55 +314,69 @@ export default function ClubDetailClient() {
                 <ExternalLink size={12} />
               </a>
             )}
+
+            {instagramHandle && (
+              <a
+                href={`https://instagram.com/${instagramHandle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#1f1630] px-3.5 py-2 font-mono text-xs font-bold text-[#0a0a0a] dark:text-white shadow-[2px_2px_0px_#0a0a0a] dark:shadow-[2px_2px_0px_#000000] hover:underline"
+              >
+                <span>@{instagramHandle}</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
           </div>
         </div>
       </article>
 
-      {/* ── Post an Update Form Card ── */}
-      <section
-        aria-label="Post an update"
-        className={`rounded-[12px] p-6 sm:p-7 border-[3px] transition-all ${
-          isLight
-            ? "bg-white border-[#0a0a0a] shadow-[5px_5px_0px_#0a0a0a]"
-            : "bg-[#120c1c] border-2 border-white/30 shadow-[6px_6px_0px_#000000]"
-        }`}
-      >
-        <div className="flex items-center gap-2.5 mb-2">
-          <MessageSquare size={18} className="text-[#fb923c]" />
-          <h2 className="font-display uppercase font-normal text-xl leading-none text-[#0a0a0a] dark:text-white m-0">
-            Post an Update
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-[#575757] dark:text-neutral-400 mb-4 m-0">
-          Share meeting announcements, room changes, hackathon teams, or workshops with followers.
-        </p>
-
-        <form onSubmit={handlePostUpdate} className="space-y-3">
-          <textarea
-            rows={3}
-            value={newPostText}
-            onChange={(e) => setNewPostText(e.target.value)}
-            placeholder="What's happening in this club? Post a meeting time, agenda, or announcement..."
-            className="w-full rounded-[8px] border-2 border-[#0a0a0a] dark:border-white/30 bg-[#faf8f5] dark:bg-[#181124] p-3 text-sm font-body text-[#0a0a0a] dark:text-white placeholder:text-[#575757] dark:placeholder:text-neutral-500 focus:outline-none focus:border-[#fb923c] shadow-[2px_2px_0px_#0a0a0a]"
-            maxLength={1000}
-            disabled={isSubmitting}
-          />
-
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-[#575757] dark:text-neutral-400">
-              {newPostText.length}/1000
-            </span>
-
-            <button
-              type="submit"
-              disabled={isSubmitting || !newPostText.trim()}
-              className="inline-flex items-center gap-2 rounded-[8px] border-2 border-[#0a0a0a] bg-gradient-to-r from-[#ff6b9d] to-[#fb923c] px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0a0a0a] shadow-[3px_3px_0px_#0a0a0a] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <Send size={13} />
-              <span>{isSubmitting ? "Posting…" : "Post Update"}</span>
-            </button>
+      {/* ── Officer card: post / edit if you run it, claim it if nobody does ── */}
+      <section className={`ch-root ${NB_FONT_CLASS_NAME}`} aria-label="Club officers">
+        <div className="ch-officer-card">
+          <div>
+            <span className="ch-sticker">{readOfficerSticker(amManager, isClaimed)}</span>
+            <h2 className="ch-title">{readOfficerTitle(amManager, isClaimed, club.shortName)}</h2>
+            <p className="ch-muted">{readOfficerText(amManager, isClaimed)}</p>
           </div>
-        </form>
+          <div className="ch-board-actions">
+            {amManager ? (
+              <>
+                <button type="button" className="ch-btn" onClick={() => setOpenModal("edit")}>Edit club info</button>
+                <button type="button" className="ch-btn ch-btn-primary" onClick={() => setOpenModal("compose")}>
+                  <PenSquare size={16} aria-hidden="true" /> New post
+                </button>
+              </>
+            ) : null}
+            {!amManager && !isClaimed ? (
+              <button
+                type="button"
+                className="ch-btn ch-btn-primary"
+                onClick={() => (currentUid ? setOpenModal("claim") : showToast("Sign in to claim this club"))}
+              >
+                Claim this club
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {openModal === "compose" ? (
+          <ClubPostComposer
+            managedClubs={[{ id: club.id, name: club.name, shortName: club.shortName }]}
+            startClubId={club.id}
+            onClose={() => setOpenModal("none")}
+            onPosted={reloadPage}
+          />
+        ) : null}
+        {(openModal === "claim" || openModal === "edit") && currentUid ? (
+          <ClubFormModal
+            directoryClubs={[club]}
+            uid={currentUid}
+            firstScreen={openModal}
+            startClub={club}
+            onClose={() => setOpenModal("none")}
+            onSaved={reloadPage}
+          />
+        ) : null}
       </section>
 
       {/* ── Feed Section ── */}
@@ -376,9 +386,21 @@ export default function ClubDetailClient() {
             Club Feed
           </h2>
           <span className="font-mono text-xs font-bold text-[#575757] dark:text-neutral-400">
-            {posts.length} {posts.length === 1 ? "update" : "updates"}
+            {totalPostCount} {totalPostCount === 1 ? "post" : "posts"}
           </span>
         </div>
+
+        {clubFeedPosts.length > 0 ? (
+          <div className={`ch-root ch-posts ${NB_FONT_CLASS_NAME}`}>
+            {clubFeedPosts.map((post) => (
+              <ClubPostCard
+                key={post.id}
+                post={post}
+                onDelete={amManager || post.authorUid === currentUid ? (postId) => void deleteFeedPost(postId) : undefined}
+              />
+            ))}
+          </div>
+        ) : null}
 
         {posts.length > 0 ? (
           <div className="space-y-4">
@@ -421,7 +443,7 @@ export default function ClubDetailClient() {
               </div>
             ))}
           </div>
-        ) : (
+        ) : clubFeedPosts.length > 0 ? null : (
           <div
             className={`rounded-[10px] p-12 text-center border-2 border-dashed ${
               isLight
@@ -431,14 +453,34 @@ export default function ClubDetailClient() {
           >
             <MessageSquare size={32} className="mx-auto mb-3 text-[#575757] dark:text-neutral-400" />
             <h3 className="font-display uppercase font-normal text-lg text-[#0a0a0a] dark:text-white m-0">
-              No updates yet — be the first to post
+              No posts yet
             </h3>
             <p className="mt-1 font-body text-xs text-[#575757] dark:text-neutral-400 m-0">
-              Use the input above to share the first announcement or meeting note with the club.
+              When this club&apos;s officers post events or promos, they show up here.
             </p>
           </div>
         )}
       </section>
     </div>
   );
+}
+
+// PLUMBING — skip unless debugging
+
+function readOfficerSticker(amManager: boolean, isClaimed: boolean): string {
+  if (amManager) return "You run this club";
+  if (isClaimed) return "Run on Devora";
+  return "Officers wanted";
+}
+
+function readOfficerTitle(amManager: boolean, isClaimed: boolean, shortName: string): string {
+  if (amManager) return `Post for ${shortName}`;
+  if (isClaimed) return "Officers post here";
+  return `Run ${shortName}?`;
+}
+
+function readOfficerText(amManager: boolean, isClaimed: boolean): string {
+  if (amManager) return "Events, promos and updates go to the Clubs tab and to everyone following you.";
+  if (isClaimed) return "This club's officers post events, promos and updates on Devora. Follow to keep up.";
+  return "Claim this club to post events, promos and updates for every student on Devora.";
 }

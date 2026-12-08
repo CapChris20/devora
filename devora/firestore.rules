@@ -298,8 +298,9 @@ service cloud.firestore {
     }
 
     // Student clubs and club feeds.
-    // Students may only nudge followerCount by one or refresh the latest-post preview.
-    // Name, description and links can't be edited from the app (stops vandalism / phishing links).
+    // Students may only nudge followerCount by one. Club officers ("managers") can register/claim a club,
+    // edit its info, and post for it. A club can only be claimed while nobody manages it.
+    // Links must be https (stops javascript: / phishing schemes); every text field has a length cap.
     function onlyFollowerCountMovedByOne() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followerCount'])
         && request.resource.data.followerCount is int
@@ -307,20 +308,63 @@ service cloud.firestore {
           || request.resource.data.followerCount == resource.data.get('followerCount', 0) - 1);
     }
 
-    function onlyLatestPostChanged() {
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['latestPost']);
+    function clubInfoIsValid(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.shortName is string && data.shortName.size() >= 1 && data.shortName.size() <= 40
+        && data.description is string && data.description.size() <= 1500
+        && data.category in ['Professional', 'Academic', 'Social', 'Competitive']
+        && data.meetingFrequency is string && data.meetingFrequency.size() <= 160
+        && (data.get('link', null) == null
+          || (data.link is string && data.link.size() <= 300 && data.link.matches('https://.*')))
+        && (data.get('instagram', null) == null
+          || (data.instagram is string && data.instagram.size() <= 60));
+    }
+
+    function isClubManager(clubData) {
+      return request.auth.uid in clubData.get('managerUids', []);
+    }
+
+    function managerListIsJustMe() {
+      return request.resource.data.managerUids == [request.auth.uid]
+        && request.resource.data.registeredBy == request.auth.uid;
+    }
+
+    function isClaimingUnclaimedClub() {
+      return resource.data.get('managerUids', []).size() == 0
+        && managerListIsJustMe()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'shortName', 'description', 'category', 'meetingFrequency', 'link', 'instagram',
+          'managerUids', 'registeredBy', 'registeredAt'])
+        && clubInfoIsValid(request.resource.data);
+    }
+
+    function isManagerEditingClub() {
+      return isClubManager(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'shortName', 'description', 'category', 'meetingFrequency', 'link', 'instagram', 'latestPost'])
+        && clubInfoIsValid(request.resource.data);
+    }
+
+    function isRegisteringNewClub() {
+      return managerListIsJustMe()
+        && request.resource.data.followerCount == 0
+        && request.resource.data.memberCount == 0
+        && clubInfoIsValid(request.resource.data);
     }
 
     match /clubs/{clubId} {
       allow read: if true;
-      // create = the one-time seed of the CECS club directory
-      allow create: if isUmichUser();
-      allow update: if isUmichUser() && (onlyFollowerCountMovedByOne() || onlyLatestPostChanged());
+      // create = the one-time seed of the CECS club directory (no managers), or an officer registering a club
+      allow create: if isUmichUser()
+        && (!('managerUids' in request.resource.data) || isRegisteringNewClub());
+      allow update: if isUmichUser()
+        && (onlyFollowerCountMovedByOne() || isClaimingUnclaimedClub() || isManagerEditingClub());
 
-      // Posts are for signed-in Michigan students only, and never store an email address.
+      // Older per-club posts. Readable by Michigan students; only the club's managers can add new ones.
       match /posts/{postId} {
         allow read: if isUmichUser();
         allow create: if isUmichUser()
+          && isClubManager(get(/databases/$(database)/documents/clubs/$(clubId)).data)
           && request.resource.data.authorUid == request.auth.uid
           && !('authorEmail' in request.resource.data)
           && request.resource.data.text is string
@@ -329,6 +373,36 @@ service cloud.firestore {
         allow update, delete: if isUmichUser()
           && resource.data.authorUid == request.auth.uid;
       }
+    }
+
+    // Club posts (updates, events, promos) shown on the Clubs tab and each club page.
+    function clubPostIsValid(data) {
+      return data.keys().hasOnly(['clubId', 'clubName', 'clubShortName', 'kind', 'title', 'text', 'link',
+          'eventDate', 'eventTime', 'location', 'authorUid', 'authorName', 'createdAt'])
+        && data.clubId is string
+        && data.clubName is string && data.clubName.size() <= 120
+        && data.clubShortName is string && data.clubShortName.size() <= 40
+        && data.kind in ['update', 'event', 'promo']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 2000
+        && (data.link == null || (data.link is string && data.link.size() <= 300 && data.link.matches('https://.*')))
+        && (data.eventDate == null || (data.eventDate is string && data.eventDate.size() <= 20))
+        && (data.eventTime == null || (data.eventTime is string && data.eventTime.size() <= 60))
+        && (data.location == null || (data.location is string && data.location.size() <= 160))
+        && data.authorName is string && data.authorName.size() <= 120
+        && data.createdAt == request.time;
+    }
+
+    match /clubPosts/{postId} {
+      allow read: if isUmichUser();
+      allow create: if isUmichUser()
+        && request.resource.data.authorUid == request.auth.uid
+        && clubPostIsValid(request.resource.data)
+        && isClubManager(get(/databases/$(database)/documents/clubs/$(request.resource.data.clubId)).data);
+      allow update: if false;
+      allow delete: if isUmichUser()
+        && (resource.data.authorUid == request.auth.uid
+          || isClubManager(get(/databases/$(database)/documents/clubs/$(resource.data.clubId)).data));
     }
   }
 }

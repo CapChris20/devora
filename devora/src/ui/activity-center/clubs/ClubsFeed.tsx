@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useDeferredValue, useEffect, useState, useMemo } from "react";
 import { Search, Compass, AlertCircle } from "lucide-react";
 import type { Club } from "@/types/clubs";
 import { auth } from "@/backend/firebase/start-firebase";
@@ -13,9 +13,62 @@ import {
 } from "@/backend/firebase/clubs";
 import { REAL_SEEDED_CLUBS } from "./seeded-clubs";
 import ClubCard from "./ClubCard";
+import ClubPostsBoard from "./ClubPostsBoard";
 import ClubCategoryFilter, { type FilterCategory } from "./ClubCategoryFilter";
 import { useActivityCenter } from "../ActivityCenterContext";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
+
+// ===== NAMED CONSTANTS =====
+
+// Manipulate here: cap on typed search length (keeps matching cheap)
+const MAX_SEARCH_LENGTH = 60;
+// Manipulate here: how much each kind of match counts when ranking search results
+const SCORE_SHORT_NAME_EXACT = 100;
+const SCORE_NAME_WORD_START = 40;
+const SCORE_NAME_ANYWHERE = 25;
+const SCORE_CATEGORY = 15;
+const SCORE_DESCRIPTION = 5;
+
+// ===== HELPER FUNCTIONS =====
+
+// "  Robotics  Club " -> ["robotics", "club"]
+function splitSearchIntoWords(rawSearch: string): string[] {
+  return rawSearch
+    .slice(0, MAX_SEARCH_LENGTH)
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => word.length > 0);
+}
+
+// True when some word in the text starts with the search word ("eng" -> "Society of ENGineers")
+function hasWordStartingWith(text: string, searchWord: string): boolean {
+  return text.split(/[^a-z0-9]+/).some((word) => word.startsWith(searchWord));
+}
+
+// Score for ONE search word against one club (0 = no match)
+function scoreOneWord(club: Club, searchWord: string): number {
+  const name = club.name.toLowerCase();
+  const shortName = club.shortName.toLowerCase();
+
+  if (shortName === searchWord) return SCORE_SHORT_NAME_EXACT;
+  if (hasWordStartingWith(name, searchWord) || hasWordStartingWith(shortName, searchWord)) return SCORE_NAME_WORD_START;
+  if (name.includes(searchWord) || shortName.includes(searchWord)) return SCORE_NAME_ANYWHERE;
+  if (club.category.toLowerCase().includes(searchWord)) return SCORE_CATEGORY;
+  if (club.description.toLowerCase().includes(searchWord)) return SCORE_DESCRIPTION;
+  if (club.meetingFrequency.toLowerCase().includes(searchWord)) return SCORE_DESCRIPTION;
+  return 0;
+}
+
+// Every search word must match somewhere; the club's score is the sum
+function scoreClubForSearch(club: Club, searchWords: string[]): number {
+  let totalScore = 0;
+  for (const searchWord of searchWords) {
+    const wordScore = scoreOneWord(club, searchWord);
+    if (wordScore === 0) return 0;
+    totalScore += wordScore;
+  }
+  return totalScore;
+}
 
 export default function ClubsFeed() {
   const { showToast } = useActivityCenter();
@@ -28,6 +81,8 @@ export default function ClubsFeed() {
   const [loading, setLoading] = useState(true);
   const [togglingClubId, setTogglingClubId] = useState<string | null>(null);
   const [visibleLimit, setVisibleLimit] = useState<number>(36);
+  // Bumped after a club is registered/claimed so the directory reloads with its new info
+  const [clubsReloadCount, setClubsReloadCount] = useState(0);
 
   // Load clubs and user's followed clubs on mount
   useEffect(() => {
@@ -69,7 +124,7 @@ export default function ClubsFeed() {
       isMounted = false;
       unsubscribe();
     };
-  }, []);
+  }, [clubsReloadCount]);
 
   // Handle follow / unfollow toggle
   const handleToggleFollow = async (clubId: string) => {
@@ -136,25 +191,24 @@ export default function ClubsFeed() {
     }
   };
 
-  // Filter and search
+  // Filter and search.
+  // While searching we look across EVERY category (a leftover category chip used to hide matches),
+  // and clubs whose name matches come first, then ones that only mention the word in their blurb.
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const { filteredClubs, featuredClubId } = useMemo(() => {
-    const list = clubs.filter((club) => {
-      // Category check
-      if (activeCategory !== "all" && club.category !== activeCategory) {
-        return false;
-      }
+    const searchWords = splitSearchIntoWords(deferredSearchQuery);
+    const isSearching = searchWords.length > 0;
 
-      // Search query check
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = club.name.toLowerCase().includes(q);
-        const matchesShort = club.shortName.toLowerCase().includes(q);
-        const matchesDesc = club.description.toLowerCase().includes(q);
-        return matchesName || matchesShort || matchesDesc;
-      }
+    if (isSearching) {
+      const rankedMatches = clubs
+        .map((club) => ({ club, score: scoreClubForSearch(club, searchWords) }))
+        .filter((entry) => entry.score > 0)
+        .sort((first, second) => second.score - first.score || first.club.name.localeCompare(second.club.name))
+        .map((entry) => entry.club);
+      return { filteredClubs: rankedMatches, featuredClubId: null };
+    }
 
-      return true;
-    });
+    const list = clubs.filter((club) => activeCategory === "all" || club.category === activeCategory);
 
     let featuredId: string | null = null;
     if (list.length >= 3) {
@@ -172,7 +226,7 @@ export default function ClubsFeed() {
     });
 
     return { filteredClubs: sorted, featuredClubId: featuredId };
-  }, [clubs, activeCategory, searchQuery]);
+  }, [clubs, activeCategory, deferredSearchQuery]);
 
   const displayedClubs = useMemo(() => {
     if (searchQuery.trim()) {
@@ -191,6 +245,9 @@ export default function ClubsFeed() {
 
   return (
     <div className="w-full">
+      {/* Club board: newest club posts + Register your club / New post */}
+      <ClubPostsBoard directoryClubs={clubs} onClubsChanged={() => setClubsReloadCount((count) => count + 1)} />
+
       {/* Controls Row: Category Filter bar & Search box */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
         <ClubCategoryFilter
@@ -210,6 +267,8 @@ export default function ClubsFeed() {
           <input
             type="text"
             placeholder="Search clubs by name or skill..."
+            aria-label="Search clubs"
+            maxLength={MAX_SEARCH_LENGTH}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full rounded-full border-[2.5px] border-[#0a0a0a] dark:border-white/30 bg-white dark:bg-[#161022] pl-10 pr-4 py-2 text-xs font-mono text-[#0a0a0a] dark:text-white placeholder:text-[#575757] dark:placeholder:text-neutral-400 focus:border-[#fb923c] dark:focus:border-[#fb923c] focus:outline-none shadow-[3px_3px_0px_#0a0a0a] dark:shadow-[3px_3px_0px_#000000]"
@@ -233,7 +292,7 @@ export default function ClubsFeed() {
           isLight ? "text-[#575757]" : "text-neutral-400"
         }`}>
           {searchQuery.trim()
-            ? `Found ${filteredClubs.length} matching of ${clubs.length} clubs`
+            ? `Found ${filteredClubs.length} of ${clubs.length} clubs (all categories)`
             : displayedClubs.length < filteredClubs.length
             ? `Showing ${displayedClubs.length} of ${filteredClubs.length} clubs (${clubs.length} total)`
             : `Showing all ${filteredClubs.length} clubs`}
@@ -289,7 +348,7 @@ export default function ClubsFeed() {
           <p className={`mt-1 font-mono text-xs ${
             isLight ? "text-[#575757]" : "text-neutral-400"
           }`}>
-            Try adjusting your search query or switching categories.
+            Try a shorter word, a club abbreviation like ACM, or a topic like robotics.
           </p>
           <button
             type="button"

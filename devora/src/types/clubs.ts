@@ -36,4 +36,28 @@ export type Club = {
     timestamp: Timestamp | Date | string | null;
   } | null;
   createdAt?: Timestamp | Date | string | null;
+  // Student officers who registered/claimed the club on Devora. Only they can post for it.
+  managerUids?: string[];
+  instagram?: string;
+};
+
+// What a club post is for: a quick note, an event (date/time/place), or a promo (recruiting, merch, signups)
+export type ClubPostKind = "update" | "event" | "promo";
+
+// A post in /clubPosts — shown on the Clubs tab feed and on the club's own page
+export type ClubFeedPost = {
+  id: string;
+  clubId: string;
+  clubName: string;
+  clubShortName: string;
+  kind: ClubPostKind;
+  title: string;
+  text: string;
+  link: string | null;
+  eventDate: string | null;
+  eventTime: string | null;
+  location: string | null;
+  authorUid: string;
+  authorName: string;
+  createdAt: Date | null;
 };
