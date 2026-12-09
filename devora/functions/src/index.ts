@@ -1,33 +1,26 @@
-// Blocking Auth functions — only Michigan school emails may create or sign in.
-// Flow: beforeUserCreated / beforeUserSignedIn → assert email domain → allow or deny.
-// Deploy with Firebase Functions. Keep domains aligned with client isUmichEmail().
+// Michigan-only accounts — only @umich.edu and @umd.umich.edu emails may keep a Devora account.
+// Flow: a new Firebase Auth account is created → check its email → delete it right away if it isn't Michigan.
+// Why not beforeUserCreated / beforeUserSignedIn? Those "blocking" functions need Identity Platform (GCIP),
+// and this project uses standard Firebase Auth, so they fail to deploy. firestore.rules (isUmichUser) still
+// blocks every read/write from a non-Michigan account in the moment before it's removed.
+// Keep domains aligned with the web app's ALLOWED_EMAIL_DOMAINS (src/backend/firebase/auth.ts).
 
-import { beforeUserCreated, beforeUserSignedIn } from "firebase-functions/v2/identity";
-import { HttpsError } from "firebase-functions/v2/https";
+import * as authFunctionsV1 from "firebase-functions/v1";
 
 const UMICH_EMAIL_SUFFIX = "@umich.edu";
 const UM_DEARBORN_EMAIL_SUFFIX = "@umd.umich.edu";
 
-function assertUmichEmail(email: string | undefined): void {
-  const normalized = email?.trim().toLowerCase() ?? "";
-  const isAllowed =
-    normalized.endsWith(UMICH_EMAIL_SUFFIX) ||
-    normalized.endsWith(UM_DEARBORN_EMAIL_SUFFIX);
-
-  if (!isAllowed) {
-    throw new HttpsError(
-      "permission-denied",
-      "Only University of Michigan (@umich.edu or @umd.umich.edu) email addresses are allowed."
-    );
-  }
+function isUmichEmail(email: string | undefined): boolean {
+  const normalizedEmail = email?.trim().toLowerCase() ?? "";
+  return normalizedEmail.endsWith(UMICH_EMAIL_SUFFIX) || normalizedEmail.endsWith(UM_DEARBORN_EMAIL_SUFFIX);
 }
 
-export const blockNonUmichSignUp = beforeUserCreated((event) => {
-  assertUmichEmail(event.data?.email);
-});
-
-export const blockNonUmichSignIn = beforeUserSignedIn((event) => {
-  assertUmichEmail(event.data?.email);
+export const removeNonUmichAccount = authFunctionsV1.auth.user().onCreate(async (newUser) => {
+  // 1. Michigan email → nothing to do
+  if (isUmichEmail(newUser.email)) return;
+  // 2. Anyone else → delete the account they just made
+  logger.warn("Removing non-Michigan account", { uid: newUser.uid });
+  await getAuth().deleteUser(newUser.uid);
 });
 
 // =====================================================================
