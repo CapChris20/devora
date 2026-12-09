@@ -6,10 +6,16 @@
 
 // ===== IMPORTS =====
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
+import { Calendar, CalendarPlus, Check, Clock, ExternalLink, MapPin } from "lucide-react";
 
+import { auth } from "@/backend/firebase/start-firebase";
+import { setMyEventGoing, watchEventGoing, type ClubPerson } from "@/backend/firebase/club-people";
+import { readMyPublicCard } from "@/backend/firebase/my-public-card";
 import type { ClubFeedPost, ClubPostKind } from "@/types/clubs";
+import { buildGoogleCalendarUrl } from "@/ui/shared/dates/event-start";
+import { FaceStack } from "@/ui/shared/people/PersonFace";
 
 // ===== NAMED CONSTANTS =====
 
@@ -36,6 +42,51 @@ function formatEventDate(isoDate: string): string {
 function formatPostedAt(createdAt: Date | null): string {
   if (!createdAt) return "Just now";
   return createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+}
+
+// "Going" button + faces of who's going + Add to Calendar, for club event posts
+function EventGoingRow({ post }: { post: ClubFeedPost }) {
+  const [goingPeople, setGoingPeople] = useState<ClubPerson[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const myUid = auth.currentUser?.uid ?? "";
+  const amGoing = goingPeople.some((person) => person.uid === myUid);
+  const calendarUrl = buildGoogleCalendarUrl({
+    title: `${post.clubShortName}: ${post.title}`,
+    date: post.eventDate ?? "",
+    time: post.eventTime,
+    location: post.location,
+    details: post.text,
+  });
+
+  // 1. Live list of who's going
+  useEffect(() => watchEventGoing(post.id, setGoingPeople), [post.id]);
+
+  // 2. Going / not going
+  const toggleGoing = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    try {
+      const me = await readMyPublicCard();
+      if (me) await setMyEventGoing(post.id, me, !amGoing);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <div className="ch-going">
+      <button type="button" className={`ch-going-btn ${amGoing ? "is-going" : ""}`} aria-pressed={amGoing} disabled={!myUid || isSaving} onClick={() => void toggleGoing()}>
+        {amGoing ? <><Check size={14} aria-hidden="true" /> Going</> : "I'm going"}
+      </button>
+      <FaceStack people={goingPeople} />
+      {goingPeople.length > 0 ? <span className="ch-going-count">{goingPeople.length} going</span> : null}
+      {calendarUrl ? (
+        <a className="ch-going-cal" href={calendarUrl} target="_blank" rel="noopener noreferrer">
+          <CalendarPlus size={14} aria-hidden="true" /> Calendar
+        </a>
+      ) : null}
+    </div>
+  );
 }
 
 // ===== MAIN COMPONENT =====
@@ -72,6 +123,9 @@ export default function ClubPostCard({ post, onDelete }: ClubPostCardProps) {
             {post.location ? <span className="ch-fact"><MapPin size={14} aria-hidden="true" />{post.location}</span> : null}
           </div>
         ) : null}
+
+        {/* RSVP: who's going + Add to Calendar */}
+        {isEvent ? <EventGoingRow post={post} /> : null}
 
         {/* 5. Footer: link, time, delete */}
         <div className="ch-post-foot">

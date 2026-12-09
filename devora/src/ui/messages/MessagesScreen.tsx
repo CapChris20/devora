@@ -37,6 +37,8 @@ import {
 import { NbCard, NbLinkButton } from "@/ui/shared/design-law/nb-parts";
 import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
 import { usePopNewestBubble } from "@/ui/shared/motion/gsap-motion";
+import { useIsOnline } from "@/ui/shared/people/useIsOnline";
+import MessageReactionChips, { heartOnDoubleClick } from "./MessageReactions";
 import "./messages.css";
 
 // ===== NAMED CONSTANTS =====
@@ -134,20 +136,25 @@ function readMessagePlacement(messages: DirectMessageRecord[], index: number) {
 }
 
 // Round avatar: their photo, or initials on a Devora gradient
-function PersonAvatar({ person, size = "list" }: { person: ConversationPerson; size?: "list" | "header" | "small" }) {
+function PersonAvatar({ person, size = "list", uid = "" }: { person: ConversationPerson; size?: "list" | "header" | "small"; uid?: string }) {
   const [photoFailed, setPhotoFailed] = useState(false);
+  // Green dot when they're online (only checked when a uid is passed)
+  const isOnline = useIsOnline(uid);
   const photoUrl = person.photoUrl?.trim();
   const showPhoto = Boolean(photoUrl) && !photoFailed;
   const sizeClassName = size === "list" ? "" : `is-${size}`;
 
   return (
-    <span aria-hidden="true" className={`ms-avatar ${sizeClassName} ms-tone-${avatarToneFor(person.name)}`}>
-      {showPhoto ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photoUrl} alt="" onError={() => setPhotoFailed(true)} />
-      ) : (
-        readInitials(person.name)
-      )}
+    <span className="ms-avatar-wrap">
+      <span aria-hidden="true" className={`ms-avatar ${sizeClassName} ms-tone-${avatarToneFor(person.name)}`}>
+        {showPhoto ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photoUrl} alt="" onError={() => setPhotoFailed(true)} />
+        ) : (
+          readInitials(person.name)
+        )}
+      </span>
+      {isOnline ? <span className="ms-online" role="img" aria-label="Online now" /> : null}
     </span>
   );
 }
@@ -474,7 +481,7 @@ export default function MessagesScreen() {
                       aria-current={conversation.id === selectedId ? "true" : undefined}
                       className={`ms-row ${isUnread ? "is-unread" : ""}`}
                     >
-                      <PersonAvatar person={person} />
+                      <PersonAvatar person={person} uid={readOtherUid(conversation, myUid)} />
                       <span className="ms-row-main">
                         <span className="ms-row-top">
                           <span className="ms-row-name">{person.name}</span>
@@ -501,7 +508,7 @@ export default function MessagesScreen() {
                   <button type="button" className="ms-back" aria-label="Back to chats" onClick={() => setIsChatOpenOnPhone(false)}>
                     <ChevronLeft size={24} strokeWidth={2.6} />
                   </button>
-                  <PersonAvatar person={otherPerson} size="header" />
+                  <PersonAvatar person={otherPerson} size="header" uid={selectedConversation ? readOtherUid(selectedConversation, myUid) : ""} />
                   <div className="min-w-0">
                     <p className="ms-chat-name">{otherPerson.name}</p>
                     <p className={`ms-chat-sub ${isOtherTyping ? "is-typing" : ""}`}>
@@ -532,12 +539,14 @@ export default function MessagesScreen() {
                             <span className="ms-avatar-slot">{showTheirAvatar ? <PersonAvatar person={otherPerson} size="small" /> : null}</span>
                           ) : null}
                           <p
-                            title={formatTime(message.sentAtMs)}
+                            title={`${formatTime(message.sentAtMs)} · double-click to ❤️`}
                             className={`ms-bubble ${sideClassName} ${placement.isGroupStart ? "is-group-start" : ""} ${placement.isGroupEnd ? "is-group-end" : ""}`}
+                            onDoubleClick={(event) => heartOnDoubleClick(event.currentTarget, "conversation", selectedId, message.id, myUid, message.reactions)}
                           >
                             {message.text}
                           </p>
                         </div>
+                        <MessageReactionChips chatKind="conversation" chatId={selectedId} messageId={message.id} myUid={myUid} reactions={message.reactions} isMine={isMine} />
                         {showReceipt ? <span className="ms-receipt">{isMyLastMessageSeen ? "Seen" : "Delivered"}</span> : null}
                       </li>
                     );

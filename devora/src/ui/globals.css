@@ -10910,3 +10910,30 @@ html[data-theme="light"] .settings-page-content .sign-in-select {
 html[data-theme="light"] .settings-page-content .settings-desc-note {
   color: #4b5563 !important;
 }
+
+/* Discovery card: online dot + "in common" line */
+.pavatar-wrap { position: relative; display: inline-flex; }
+.pavatar-online {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #22c55e;
+}
+.pcommon {
+  margin: 0;
+  padding: 3px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(167, 139, 250, 0.25), rgba(232, 121, 249, 0.25));
+  font-family: var(--f-mono, ui-monospace), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

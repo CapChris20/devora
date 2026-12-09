@@ -1,5 +1,5 @@
 // Sticky navigation tab bar for Campus Hub sections.
-// Displays the primary tabs: Events, Study Groups, Messages, Connections, Clubs, Faculty,
+// Displays the primary tabs: Posts, Events, Study Groups, Messages, Connections, Clubs, Faculty,
 // Courses, Campus and Opportunities.
 // (Connections and Messages live in their own dedicated top-level nav links: /connections and /messages).
 // Sliding neo-brutalist gradient pill animates with GSAP back.out ease to track route changes.
@@ -23,6 +23,7 @@ type TabDefinition = {
 };
 
 const TABS: TabDefinition[] = [
+  { key: "posts", label: "Posts", href: "/activity-center/posts" },
   { key: "events", label: "Events", href: "/activity-center/events" },
   {
     key: "study-groups",

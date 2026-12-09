@@ -19,6 +19,7 @@ import {
 } from "@/backend/firebase/study-group-chat";
 import type { StudyGroup } from "@/types/activity-center";
 import { usePopNewestBubble, usePopupMotion } from "@/ui/shared/motion/gsap-motion";
+import MessageReactionChips, { heartOnDoubleClick } from "@/ui/messages/MessageReactions";
 import "@/ui/messages/messages.css";
 import "./group-chat.css";
 
@@ -156,10 +157,12 @@ export default function GroupChatModal({ group, onClose }: GroupChatModalProps) 
                   {showName ? <span className="gc-sender">{message.senderName}</span> : null}
                   <p
                     className={`ms-bubble ${isMine ? "is-mine" : "is-theirs"}`}
-                    title={formatTime(message.sentAtMs)}
+                    title={`${formatTime(message.sentAtMs)} · double-click to ❤️`}
+                    onDoubleClick={(event) => heartOnDoubleClick(event.currentTarget, "study-group", group.id, message.id, myUid, message.reactions)}
                   >
                     {message.text}
                   </p>
+                  <MessageReactionChips chatKind="study-group" chatId={group.id} messageId={message.id} myUid={myUid} reactions={message.reactions} isMine={isMine} />
                 </div>
               </li>
             );

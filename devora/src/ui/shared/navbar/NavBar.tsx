@@ -13,6 +13,7 @@ import { useGSAP } from "@gsap/react";
 import DarkLightButton from "@/ui/shared/theme/DarkLightButton";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
 import { usePendingConnectionCount } from "./usePendingConnectionCount";
+import NavExtras from "./extras/NavExtras";
 
 const CONNECTIONS_LABEL = "Connections";
 // Manipulate here: badge shows "9+" above this number
@@ -257,6 +258,8 @@ export default function NavBar({ activeItem }: NavBarProps) {
 
           {/* Theme toggle always visible; hamburger only on small screens */}
           <div className="flex shrink-0 items-center gap-2 pl-0.5 md:pl-1">
+            {/* ⌘K search + notification bell (signed-in only) */}
+            <NavExtras />
             <DarkLightButton />
             <button
               type="button"

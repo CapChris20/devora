@@ -15,6 +15,7 @@ import type { DiscoveryProfile } from "../mock-profiles";
 import { getMockInitials } from "../mock-profiles";
 import { GithubIcon, InstagramIcon, LinkedinIcon, DiscordIcon } from "./DiscoverySocialIcons";
 import { sanitizeSocialProfileUrl } from "@/backend/firebase/safe-http-url";
+import { useIsOnline } from "@/ui/shared/people/useIsOnline";
 
 // ===== TYPES =====
 
@@ -23,6 +24,8 @@ type DiscoveryProfileCardProps = {
   onView: (profile: DiscoveryProfile) => void;
   isRequested?: boolean;
   index?: number;
+  // What this student shares with me ("Same major", "Hiking") — from DiscoveryGridContent
+  inCommon?: string[];
 };
 
 // ===== NAMED CONSTANTS =====
@@ -48,9 +51,11 @@ export default function DiscoveryProfileCard({
   onView,
   isRequested = false,
   index = 0,
+  inCommon = [],
 }: DiscoveryProfileCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const [photoFailed, setPhotoFailed] = useState(false);
+  const isOnline = useIsOnline(profile.id);
 
   // cyan and gold -> ember; purple and pink -> rose per § 4.5
   const isRose = profile.accent === "pink" || profile.accent === "purple";
@@ -91,6 +96,7 @@ export default function DiscoveryProfileCard({
       <div className="pband" aria-hidden="true" />
 
       {/* 2. Avatar (112px, 5px gradient ring, overlaps band by 60px) */}
+      <div className="pavatar-wrap">
       <div className="pavatar">
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -103,6 +109,8 @@ export default function DiscoveryProfileCard({
           <span>{initials}</span>
         )}
       </div>
+      {isOnline ? <span className="pavatar-online" role="img" aria-label="Online now" /> : null}
+      </div>
 
       {/* 3. Name (Unbounded 800 uppercase 21px) */}
       <h2 className="pname">{profile.displayName}</h2>
@@ -111,6 +119,13 @@ export default function DiscoveryProfileCard({
       <p className="pmeta">
         <b>{profile.majorShort || profile.major}</b>, {profile.classRank}
       </p>
+
+      {/* In common with me */}
+      {inCommon.length > 0 ? (
+        <p className="pcommon">
+          <span aria-hidden="true">✦</span> {inCommon.slice(0, 2).join(" · ")}
+        </p>
+      ) : null}
 
       {/* Courses badges */}
       {profile.courses && profile.courses.length > 0 && (

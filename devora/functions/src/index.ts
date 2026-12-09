@@ -45,7 +45,7 @@ export const blockNonUmichSignIn = beforeUserSignedIn((event) => {
 
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
+import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
 import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/firestore";
 import { logger } from "firebase-functions/v2";
@@ -108,7 +108,13 @@ async function sendToStudent(userId: string, preferenceKey: PreferenceKey | null
   // 0. Respect their Settings switch
   if (preferenceKey && !(await studentWantsThis(userId, preferenceKey))) return;
 
-  // 1. Their saved devices
+  // 1. Keep a copy for the in-app notification bell (users/{uid}/notifications)
+  await getFirestore()
+    .collection(`users/${userId}/notifications`)
+    .add({ title: content.title, body: content.body, link: content.link, read: false, createdAt: FieldValue.serverTimestamp() })
+    .catch(() => undefined);
+
+  // 1b. Their saved devices
   const tokensSnapshot = await getFirestore().collection(`users/${userId}/pushTokens`).get();
   const tokens = tokensSnapshot.docs.map((tokenDoc) => tokenDoc.id);
   if (tokens.length === 0) return;

@@ -26,6 +26,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "./start-firebase";
+import { readReactions, type MessageReactions } from "./message-reactions";
 import type { ConnectionPersonSummary } from "./connection-requests";
 
 // ===== NAMED CONSTANTS =====
@@ -60,6 +61,8 @@ export type DirectMessageRecord = {
   senderId: string;
   text: string;
   sentAtMs: number;
+  // { [uid]: "❤️" } — see message-reactions.ts
+  reactions: MessageReactions;
 };
 
 // ===== HELPER FUNCTIONS =====
@@ -212,6 +215,7 @@ export function watchConversationMessages(
           text: capText(data.text, MAX_MESSAGE_LENGTH),
           // A just-sent message has no server time yet; treat it as "now" so it shows at the bottom
           sentAtMs: readMillis(data.createdAt) || Date.now(),
+          reactions: readReactions(data.reactions),
         };
       });
       onChange(newestFirst.reverse());

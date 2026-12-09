@@ -92,6 +92,18 @@ function matchesFilters(profile: DiscoveryProfile, selected: FilterSelection): b
   return profilePassesSelectedSections(profile, selected);
 }
 
+// "Same major", then shared interests and career paths — shown on each card as "✦ Same major · Hiking"
+function findWhatWeShare(viewerProfile: UserProfile | null, profile: DiscoveryProfile): string[] {
+  if (!viewerProfile) return [];
+  const sharedThings: string[] = [];
+  const sameMajor = Boolean(viewerProfile.major) && viewerProfile.major === profile.major;
+  if (sameMajor) sharedThings.push("Same major");
+  const myInterests = new Set([...(viewerProfile.casualInterests ?? []), ...(viewerProfile.careerNiche ?? [])]);
+  const theirInterests = [...(profile.casualInterests ?? []), ...(profile.careerNiche ?? [])];
+  theirInterests.filter((interest) => myInterests.has(interest)).forEach((interest) => sharedThings.push(interest));
+  return Array.from(new Set(sharedThings));
+}
+
 // ===== MAIN COMPONENT =====
 
 export default function DiscoveryGridContent() {
@@ -295,6 +307,17 @@ export default function DiscoveryGridContent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedProfileId]);
 
+  // ⌘K search links here as /find-students?profile={uid}: open that student's profile once the grid has loaded
+  const openedFromLinkRef = useRef(false);
+  useEffect(() => {
+    if (openedFromLinkRef.current || browseProfiles.length === 0) return;
+    const linkedProfileId = new URLSearchParams(window.location.search).get("profile") ?? "";
+    const isOnGrid = browseProfiles.some((profile) => profile.id === linkedProfileId);
+    if (!isOnGrid) return;
+    openedFromLinkRef.current = true;
+    setSelectedProfileId(linkedProfileId);
+  }, [browseProfiles]);
+
   // Flatten active filter chips for easy pill display
   const activeChips: Array<{ sectionId: FilterSectionId; option: string }> = [];
   (Object.keys(selectedFilters) as FilterSectionId[]).forEach((sec) => {
@@ -438,6 +461,7 @@ export default function DiscoveryGridContent() {
               index={i}
               isRequested={requestedProfileIds.includes(profile.id)}
               onView={(p) => setSelectedProfileId(p.id)}
+              inCommon={findWhatWeShare(viewerProfile, profile)}
             />
           ))}
         </div>

@@ -238,3 +238,39 @@ html.dark .ms-root {
   .ms-typing span { animation: none; }
   .ms-send { transition: none; }
 }
+
+/* ===== ONLINE DOT ===== */
+.ms-avatar-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.ms-online {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--ms-panel);
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 1.5px var(--ms-ink);
+}
+
+/* ===== REACTIONS (MessageReactions.tsx) ===== */
+.ms-bubble { position: relative; }
+.ms-float-heart { position: absolute; left: 50%; top: -6px; margin-left: -10px; font-size: 20px; pointer-events: none; }
+.ms-react-row { display: flex; gap: 4px; margin: -6px 0 2px 38px; position: relative; z-index: 1; }
+.ms-react-row.is-mine { justify-content: flex-end; margin: -6px 6px 2px 0; }
+.ms-react {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 24px;
+  padding: 0 7px;
+  border: 1.5px solid var(--ms-ink);
+  border-radius: 999px;
+  background: var(--ms-panel);
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ms-react.is-mine { background: rgba(255, 107, 157, 0.2); }
+.gc-bubble-stack .ms-react-row { margin-left: 0; }

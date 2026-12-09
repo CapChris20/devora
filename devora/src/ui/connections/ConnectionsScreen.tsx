@@ -30,6 +30,7 @@ import {
   staggerStyle,
 } from "@/ui/shared/design-law/nb-parts";
 import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
+import { burstConfetti } from "@/ui/shared/motion/confetti-burst";
 
 // ===== NAMED CONSTANTS =====
 
@@ -191,7 +192,11 @@ export default function ConnectionsScreen() {
                   <NbButton
                     tone="brand"
                     disabled={isBusy}
-                    onClick={() => void runRequestAction(request.id, () => answerConnectionRequest(request.id, "accepted"))}
+                    onClick={() => {
+                      // Confetti the moment you accept 🎉
+                      burstConfetti();
+                      void runRequestAction(request.id, () => answerConnectionRequest(request.id, "accepted"));
+                    }}
                   >
                     Accept
                   </NbButton>

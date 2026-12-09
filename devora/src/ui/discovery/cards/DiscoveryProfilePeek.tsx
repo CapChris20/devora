@@ -17,6 +17,7 @@ import type { DiscoveryProfile } from "../mock-profiles";
 import { getMockInitials } from "../mock-profiles";
 import { GithubIcon, InstagramIcon, LinkedinIcon, DiscordIcon } from "./DiscoverySocialIcons";
 import { sanitizeSocialProfileUrl } from "@/backend/firebase/safe-http-url";
+import { fetchStudentBadges, type StudentBadge } from "@/backend/firebase/student-badges";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
 
 // ===== TYPES =====
@@ -93,6 +94,37 @@ function TagGroup({ label, items, isSquare = false, visibleLimit, onShowMore }: 
           </button>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+// Achievement stickers ("Club admin", "Poster", "Study buddy"), tilted like the rest of Devora's stickers
+const BADGE_TONES = ["bg-gradient-to-r from-[#FF6B9D] to-[#FB923C]", "bg-gradient-to-r from-[#A78BFA] to-[#E879F9]", "bg-gradient-to-r from-[#7DD3FC] to-[#A78BFA]"];
+
+function ProfileBadges({ userId }: { userId: string }) {
+  const [badges, setBadges] = useState<StudentBadge[]>([]);
+
+  useEffect(() => {
+    let isStillShown = true;
+    void fetchStudentBadges(userId).then((earnedBadges) => {
+      if (isStillShown) setBadges(earnedBadges);
+    });
+    return () => {
+      isStillShown = false;
+    };
+  }, [userId]);
+
+  if (badges.length === 0) return null;
+  return (
+    <div className="mt-2.5 flex flex-wrap gap-2">
+      {badges.map((badge, badgeIndex) => (
+        <span
+          key={badge.key}
+          className={`inline-flex items-center px-2.5 py-1 rounded-full border-2 border-[#0a0a0a] ${BADGE_TONES[badgeIndex % BADGE_TONES.length]} font-mono text-[11px] font-black uppercase tracking-wider text-[#0a0a0a] shadow-[2px_2px_0px_#0a0a0a] ${badgeIndex % 2 === 0 ? "-rotate-2" : "rotate-2"}`}
+        >
+          ★ {badge.label}
+        </span>
+      ))}
     </div>
   );
 }
@@ -248,6 +280,7 @@ export default function DiscoveryProfilePeek({
                 <span>{profile.classRank}</span>
                 {profile.concentration ? ` (${profile.concentration})` : ""}
               </p>
+              <ProfileBadges userId={profile.id} />
             </div>
           </div>
 

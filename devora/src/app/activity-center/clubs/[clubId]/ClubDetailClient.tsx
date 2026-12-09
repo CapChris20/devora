@@ -35,6 +35,7 @@ import type { Club, ClubFeedPost, ClubPost } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
 import ClubFormModal from "@/ui/activity-center/clubs/ClubFormModal";
 import ClubPostCard from "@/ui/activity-center/clubs/ClubPostCard";
+import ClubMembersRow from "@/ui/activity-center/clubs/ClubMembersRow";
 import StaggerList from "@/ui/shared/motion/StaggerList";
 import { readClubOfficialLink } from "@/ui/activity-center/clubs/club-official-link";
 import ClubPostComposer from "@/ui/activity-center/clubs/ClubPostComposer";
@@ -341,6 +342,7 @@ export default function ClubDetailClient() {
             {club.officerName ? (
               <p className="ch-run-by">Run by {club.officerName}{club.officerRole ? ` · ${club.officerRole}` : ""}</p>
             ) : null}
+            <ClubMembersRow clubId={club.id} />
           </div>
           <div className="ch-board-actions">
             {amManager ? (

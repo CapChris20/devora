@@ -232,6 +232,17 @@ service cloud.firestore {
       return isDeactivatedAccount(otherUid);
     }
 
+    // Message reactions live in a map { uid: "❤️" }. Only my own key may change, and it must be a short string.
+    function onlyMyReactionChanged() {
+      let reactionsAfter = request.resource.data.get('reactions', {});
+      let reactionsBefore = resource.data.get('reactions', {});
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+        && reactionsAfter is map
+        && reactionsAfter.diff(reactionsBefore).affectedKeys().hasOnly([request.auth.uid])
+        && (!(request.auth.uid in reactionsAfter)
+          || (reactionsAfter[request.auth.uid] is string && reactionsAfter[request.auth.uid].size() <= 8));
+    }
+
     function isConversationParticipant(conversationId) {
       return request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
     }
@@ -273,6 +284,11 @@ service cloud.firestore {
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000;
+
+        // Reactions: a participant may only set or clear their own emoji in the reactions map
+        allow update: if isUmichUser()
+          && isConversationParticipant(conversationId)
+          && onlyMyReactionChanged();
 
         allow delete: if isUmichUser()
           && isConversationParticipant(conversationId)
@@ -350,7 +366,7 @@ service cloud.firestore {
           && request.resource.data.text.size() <= 2000
           && request.resource.data.createdAt == request.time;
         allow delete: if isUmichUser() && resource.data.senderId == request.auth.uid;
-        allow update: if false;
+        allow update: if isUmichUser() && isStudyGroupMember() && onlyMyReactionChanged();
       }
     }
 
@@ -358,6 +374,15 @@ service cloud.firestore {
     // Students may only nudge followerCount by one. Club officers ("managers") can register/claim a club,
     // edit its info, and post for it. A club can only be claimed while nobody manages it.
     // Links must be https (stops javascript: / phishing schemes); every text field has a length cap.
+    // A { name, photoUrl, savedAt } card that I'm writing about myself
+    function isMyPersonCard(personUid) {
+      return personUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['name', 'photoUrl', 'savedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.photoUrl is string && request.resource.data.photoUrl.size() <= 1000
+        && request.resource.data.savedAt == request.time;
+    }
+
     function onlyFollowerCountMovedByOne() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followerCount'])
         && request.resource.data.followerCount is int
@@ -421,6 +446,13 @@ service cloud.firestore {
       allow update: if isUmichUser()
         && (onlyFollowerCountMovedByOne() || isClaimingUnclaimedClub() || isManagerEditingClub());
 
+      // Students who say they're members — each adds/removes only themselves
+      match /members/{personUid} {
+        allow read: if isUmichUser();
+        allow create, update: if isUmichUser() && isMyPersonCard(personUid);
+        allow delete: if isUmichUser() && personUid == request.auth.uid;
+      }
+
       // Older per-club posts. Readable by Michigan students; only the club's managers can add new ones.
       match /posts/{postId} {
         allow read: if isUmichUser();
@@ -466,6 +498,76 @@ service cloud.firestore {
       allow delete: if isUmichUser()
         && (resource.data.authorUid == request.auth.uid
           || isClubManager(get(/databases/$(database)/documents/clubs/$(resource.data.clubId)).data));
+
+      // Who's going to a club event — students add/remove only themselves
+      match /going/{personUid} {
+        allow read: if isUmichUser();
+        allow create, update: if isUmichUser() && isMyPersonCard(personUid);
+        allow delete: if isUmichUser() && personUid == request.auth.uid;
+      }
+    }
+
+    // Student posts (Campus Hub → Posts). Author must be me; text 1–1000; picture only from our Storage;
+    // likeCount moves by exactly one, together with my own like doc.
+    function postAuthorIsValid(author) {
+      return author is map
+        && author.keys().hasOnly(['name', 'major', 'photoUrl'])
+        && author.name is string && author.name.size() <= 120
+        && author.major is string && author.major.size() <= 120
+        && author.photoUrl is string && author.photoUrl.size() <= 1000;
+    }
+
+    function myLikePath(postId) {
+      return /databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid);
+    }
+
+    match /posts/{postId} {
+      allow read: if isUmichUser();
+      allow create: if isUmichUser()
+        && request.resource.data.keys().hasOnly(['authorUid', 'author', 'text', 'imageUrl', 'likeCount', 'createdAt'])
+        && request.resource.data.authorUid == request.auth.uid
+        && postAuthorIsValid(request.resource.data.author)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 1000
+        && (request.resource.data.imageUrl == null || (request.resource.data.imageUrl is string
+          && request.resource.data.imageUrl.size() <= 1000
+          && request.resource.data.imageUrl.matches('https://firebasestorage[.]googleapis[.]com/.*')))
+        && request.resource.data.likeCount == 0
+        && request.resource.data.createdAt == request.time;
+      allow update: if isUmichUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+        && request.resource.data.likeCount is int
+        && (
+          (request.resource.data.likeCount == resource.data.likeCount + 1
+            && !exists(myLikePath(postId)) && existsAfter(myLikePath(postId)))
+          || (request.resource.data.likeCount == resource.data.likeCount - 1
+            && exists(myLikePath(postId)) && !existsAfter(myLikePath(postId)))
+        );
+      allow delete: if isUmichUser()
+        && (resource.data.authorUid == request.auth.uid || isDevoraTeam());
+
+      match /likes/{likerUid} {
+        allow read: if isUmichUser();
+        allow create: if isUmichUser()
+          && likerUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['likedAt'])
+          && getAfter(/databases/$(database)/documents/posts/$(postId)).data.likeCount
+            == get(/databases/$(database)/documents/posts/$(postId)).data.likeCount + 1;
+        allow delete: if isUmichUser()
+          && likerUid == request.auth.uid
+          && (!existsAfter(/databases/$(database)/documents/posts/$(postId))
+            || getAfter(/databases/$(database)/documents/posts/$(postId)).data.likeCount
+              == get(/databases/$(database)/documents/posts/$(postId)).data.likeCount - 1);
+      }
+    }
+
+    // "Who's online" pings — owner writes their own, any Michigan student reads
+    match /presence/{userId} {
+      allow read: if isUmichUser();
+      allow create, update: if isUmichUser() && isOwner(userId)
+        && request.resource.data.keys().hasOnly(['lastActiveAt'])
+        && request.resource.data.lastActiveAt == request.time;
+      allow delete: if isUmichUser() && isOwner(userId);
     }
   }
 }

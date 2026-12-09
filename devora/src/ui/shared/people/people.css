@@ -1,0 +1,38 @@
+/* Round student faces (PersonFace.tsx). Ink outline, gradient initials, green online dot. Every class starts with pf-. */
+.pf-face {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid #0a0a0a;
+  border-radius: 50%;
+  color: #0a0a0a;
+  font-family: var(--font-nb-display), "Arial Black", sans-serif;
+  line-height: 1;
+}
+.pf-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.pf-xs { width: 28px; height: 28px; font-size: 10px; border-width: 1.5px; }
+.pf-sm { width: 36px; height: 36px; font-size: 12px; }
+.pf-md { width: 46px; height: 46px; font-size: 15px; }
+.pf-lg { width: 64px; height: 64px; font-size: 20px; }
+.pf-tone-0 { background: linear-gradient(135deg, #ff6b9d, #fb923c); }
+.pf-tone-1 { background: linear-gradient(135deg, #a78bfa, #e879f9); }
+.pf-tone-2 { background: linear-gradient(135deg, #7dd3fc, #a78bfa); }
+.pf-tone-3 { background: linear-gradient(135deg, #fda4af, #fb7185); }
+.pf-online {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 30%;
+  min-width: 10px;
+  aspect-ratio: 1;
+  border: 2px solid #0a0a0a;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pf-pulse 2.4s ease-in-out infinite;
+}
+@keyframes pf-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); } }
+.pf-stack { display: inline-flex; align-items: center; }
+.pf-stack > .pf-face + .pf-face { margin-left: -9px; }
+.pf-more { margin-left: 6px; font-family: var(--font-nb-mono), ui-monospace, monospace; font-size: 12px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pf-online { animation: none; } }

@@ -15,6 +15,7 @@ import NavBar from "@/ui/shared/navbar/NavBar";
 import { ActivityCenterProvider, useActivityCenter } from "../ActivityCenterContext";
 import Toast from "../shared/Toast";
 import EventTicker from "./EventTicker";
+import HappeningNow from "./HappeningNow";
 import Hero from "./Hero";
 import TabNav from "./TabNav";
 
@@ -37,6 +38,9 @@ function ActivityCenterInnerShell({ children }: { children: ReactNode }) {
 
         {/* Infinite scrolling event ticker band */}
         <EventTicker />
+
+        {/* Live / starting-soon events, with Add to Calendar (hidden when nothing is on) */}
+        <HappeningNow />
 
         {/* Sticky Tab navigation bar with animated gradient pill */}
         <TabNav />

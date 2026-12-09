@@ -1,0 +1,113 @@
+/* Campus Hub → Posts (PostsFeed.tsx, PostCard.tsx). Poster style: ink outlines, hard shadows, rounded cards.
+   Colours come from the .ch-root tokens in club-hub.css. Every class starts with sp-. */
+
+.sp-root { display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin: 0 auto; }
+
+/* ===== COMPOSER ===== */
+.sp-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 3px solid var(--ch-line);
+  border-radius: 24px;
+  background: var(--ch-surface);
+  box-shadow: 6px 6px 0 var(--ch-shadow);
+}
+.sp-composer-field {
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 16px;
+  border: 2px solid var(--ch-soft-line);
+  border-radius: 18px;
+  background: var(--ch-surface-2);
+  color: var(--ch-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.sp-composer-field:focus { border-color: #ff6b9d; }
+.sp-composer-row { display: flex; align-items: center; gap: 12px; }
+.sp-count { margin-left: auto; font-family: var(--ch-mono); font-size: 12px; color: var(--ch-muted); }
+.sp-composer-preview { position: relative; align-self: flex-start; }
+.sp-composer-preview img { max-width: min(100%, 280px); max-height: 200px; border: 3px solid var(--ch-ink); border-radius: 14px; object-fit: cover; }
+.sp-composer-preview .sp-icon-btn { position: absolute; top: 6px; right: 6px; background: #ffffff; color: #0a0a0a; }
+
+.sp-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ch-soft-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.sp-icon-btn:hover { border-color: #ff6b9d; background: rgba(255, 107, 157, 0.12); }
+.sp-attach input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.sp-views { margin-top: 4px; }
+
+/* ===== EMPTY ===== */
+.sp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 44px 24px;
+  border: 3px dashed var(--ch-soft-line);
+  border-radius: 24px;
+  text-align: center;
+}
+.sp-empty-title { margin: 0; font-family: var(--ch-display); font-size: clamp(24px, 3vw, 32px); font-weight: 400; text-transform: uppercase; }
+.sp-empty .ch-muted { max-width: 44ch; }
+
+/* ===== POST CARD ===== */
+.sp-list { display: flex; flex-direction: column; gap: 18px; }
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border: 3px solid var(--ch-line);
+  border-radius: 24px;
+  background: var(--ch-surface);
+  box-shadow: 6px 6px 0 var(--ch-shadow);
+  transition: translate 0.18s ease, box-shadow 0.18s ease;
+}
+.sp-card:hover { translate: -2px -2px; box-shadow: 8px 8px 0 var(--ch-shadow); }
+.sp-card-head { display: flex; align-items: center; gap: 12px; }
+.sp-card-who { flex: 1; min-width: 0; }
+.sp-card-name { margin: 0; font-weight: 800; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-card-meta { margin: 2px 0 0; font-family: var(--ch-mono); font-size: 12px; color: var(--ch-muted); }
+.sp-card-text { margin: 0; font-size: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-card-image { width: 100%; max-height: 520px; object-fit: cover; border: 3px solid var(--ch-ink); border-radius: 18px; }
+.sp-card-foot { display: flex; align-items: center; gap: 10px; }
+.sp-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid var(--ch-soft-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ch-text);
+  font-family: var(--ch-mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-like:hover { border-color: #ff6b9d; }
+.sp-like.is-liked { border-color: #ff6b9d; color: #ff3d7f; background: rgba(255, 107, 157, 0.12); }
+.sp-like-heart { display: inline-grid; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-card { transition: none; }
+  .sp-card:hover { translate: none; }
+}

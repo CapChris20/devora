@@ -16,6 +16,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "./start-firebase";
+import { readReactions, type MessageReactions } from "./message-reactions";
 
 // ===== NAMED CONSTANTS =====
 
@@ -35,6 +36,8 @@ export type GroupMessageRecord = {
   senderName: string;
   text: string;
   sentAtMs: number;
+  // { [uid]: "❤️" } — see message-reactions.ts
+  reactions: MessageReactions;
 };
 
 // ===== HELPER FUNCTIONS =====
@@ -73,6 +76,7 @@ export function watchGroupMessages(
           senderName: String(data.senderName ?? "Classmate"),
           text: String(data.text ?? ""),
           sentAtMs: readMillis(data.createdAt),
+          reactions: readReactions(data.reactions),
         };
       });
       onChange(messages);

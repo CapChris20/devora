@@ -331,3 +331,33 @@ html[data-theme="light"] .ch-root {
 .ch-verify-note { font-family: var(--ch-mono); font-size: 12px; color: var(--ch-muted); }
 .ch-verify-note.is-match { color: #22c55e; font-weight: 700; }
 .ch-run-by { margin: 6px 0 0; font-family: var(--ch-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ch-text); }
+
+/* ===== EVENT RSVP ROW (ClubPostCard → EventGoingRow) ===== */
+.ch-going { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.ch-going-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 2.5px solid var(--ch-ink);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--ch-mono);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ch-shadow);
+  cursor: pointer;
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.ch-going-btn:hover:not(:disabled) { translate: -1px -1px; box-shadow: 4px 4px 0 var(--ch-shadow); }
+.ch-going-btn.is-going { background: var(--ch-brand); }
+.ch-going-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ch-going-count { font-family: var(--ch-mono); font-size: 12px; font-weight: 700; color: var(--ch-muted); }
+.ch-going-cal { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--ch-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== CLUB MEMBERS (club page) ===== */
+.ch-members { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.ch-members-count { font-family: var(--ch-mono); font-size: 12.5px; font-weight: 700; color: var(--ch-muted); }

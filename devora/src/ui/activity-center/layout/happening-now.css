@@ -1,0 +1,60 @@
+/* "Happening now" strip (HappeningNow.tsx) between the event ticker and the tab bar. Every class starts with hn-. */
+.hn-strip { padding: 14px 0 4px; }
+.hn-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hn-inner::-webkit-scrollbar { display: none; }
+.hn-label {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-nb-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hn-live-dot { width: 10px; height: 10px; border: 2px solid #0a0a0a; border-radius: 50%; background: #ef4444; animation: hn-pulse 1.6s ease-in-out infinite; }
+@keyframes hn-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } }
+.hn-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 0 8px 0 6px;
+  border: 2.5px solid #0a0a0a;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 3px 3px 0 #0a0a0a;
+}
+.hn-when {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 2px solid #0a0a0a;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #7dd3fc 0%, #a78bfa 100%);
+  font-family: var(--font-nb-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.hn-chip.is-live .hn-when { background: linear-gradient(120deg, #ff6b9d 0%, #fb923c 100%); }
+.hn-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 14px; }
+.hn-where { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; color: #55554f; }
+.hn-cal { flex-shrink: 0; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #0a0a0a; }
+.hn-cal:hover { background: rgba(255, 107, 157, 0.18); }
+@media (min-width: 640px) { .hn-inner { padding: 0 24px; } }
+@media (min-width: 1024px) { .hn-inner { padding: 0 32px; } }
+@media (prefers-reduced-motion: reduce) { .hn-live-dot { animation: none; } }
