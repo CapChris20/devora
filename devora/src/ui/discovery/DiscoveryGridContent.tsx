@@ -307,7 +307,7 @@ export default function DiscoveryGridContent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedProfileId]);
 
-  // ⌘K search links here as /find-students?profile={uid}: open that student's profile once the grid has loaded
+  // Links like /find-students?profile={uid}: open that student's profile once the grid has loaded
   const openedFromLinkRef = useRef(false);
   useEffect(() => {
     if (openedFromLinkRef.current || browseProfiles.length === 0) return;

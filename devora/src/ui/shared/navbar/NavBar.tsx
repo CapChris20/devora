@@ -258,7 +258,7 @@ export default function NavBar({ activeItem }: NavBarProps) {
 
           {/* Theme toggle always visible; hamburger only on small screens */}
           <div className="flex shrink-0 items-center gap-2 pl-0.5 md:pl-1">
-            {/* ⌘K search + notification bell (signed-in only) */}
+            {/* Notification bell (signed-in only) */}
             <NavExtras />
             <DarkLightButton />
             <button
