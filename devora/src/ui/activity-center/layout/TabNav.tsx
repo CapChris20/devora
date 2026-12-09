@@ -2,7 +2,8 @@
 // Displays the primary tabs: Posts, Events, Study Groups, Messages, Connections, Clubs, Faculty,
 // Courses, Campus and Opportunities.
 // (Connections and Messages live in their own dedicated top-level nav links: /connections and /messages).
-// Sliding neo-brutalist gradient pill animates with GSAP back.out ease to track route changes.
+// Every tab always shows: the row wraps onto a second line when the screen is narrow (no sideways scrolling).
+// Sliding neo-brutalist gradient pill animates with GSAP back.out ease to track route changes (across lines too).
 
 "use client";
 
@@ -62,33 +63,26 @@ export default function TabNav() {
       const pill = pillRef.current;
       if (!activeEl || !pill) return;
 
+      // Position inside the wrapping row (offsetTop matters once tabs wrap onto a second line)
       const targetX = activeEl.offsetLeft;
+      const targetY = activeEl.offsetTop;
       const targetWidth = activeEl.offsetWidth;
+      const targetHeight = activeEl.offsetHeight;
 
       const isReducedMotion =
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (instant || isReducedMotion) {
-        gsap.set(pill, { x: targetX, width: targetWidth });
+        gsap.set(pill, { x: targetX, y: targetY, width: targetWidth, height: targetHeight });
       } else {
         gsap.to(pill, {
           x: targetX,
+          y: targetY,
           width: targetWidth,
+          height: targetHeight,
           duration: 0.55,
           ease: "back.out(1.7)",
-        });
-      }
-
-      // Auto-scroll the tab bar on mobile if tab is partially out of view
-      const scrollContainer = scrollContainerRef.current;
-      if (
-        scrollContainer &&
-        scrollContainer.scrollWidth > scrollContainer.clientWidth
-      ) {
-        scrollContainer.scrollTo({
-          left: Math.max(0, targetX - 24),
-          behavior: isReducedMotion ? "auto" : "smooth",
         });
       }
     },
@@ -104,10 +98,13 @@ export default function TabNav() {
   );
 
   // Resize handler for responsive recalculations
+  // (watches the tab row itself, so it also catches fonts loading and tabs re-wrapping)
   useEffect(() => {
-    const onResize = () => movePill(true);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const tabRow = scrollContainerRef.current;
+    if (!tabRow) return;
+    const rowSizeWatcher = new ResizeObserver(() => movePill(true));
+    rowSizeWatcher.observe(tabRow);
+    return () => rowSizeWatcher.disconnect();
   }, [movePill]);
 
   return (
@@ -116,26 +113,21 @@ export default function TabNav() {
       aria-label="Campus Hub sections"
       className="tabbar sticky top-0 z-40 bg-nb-paper border-b-nb border-nb-ink"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1180px] px-3 sm:px-4">
         <div
           ref={scrollContainerRef}
           role="tablist"
-          className="tabs relative flex gap-2.5 overflow-x-auto py-3.5 sm:py-4 pr-2 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="tabs relative flex flex-wrap justify-center gap-1.5 xl:gap-2 py-3 sm:py-3.5"
         >
           {/* Animated sliding background pill */}
           <span
             ref={pillRef}
             aria-hidden="true"
-            className="pill absolute top-3.5 sm:top-4 left-0 h-[50px] w-0 rounded-full border-nb border-nb-ink bg-nb-brand shadow-nb pointer-events-none z-0 will-change-transform"
+            className="pill absolute top-0 left-0 h-0 w-0 rounded-full border-nb border-nb-ink bg-nb-brand shadow-nb pointer-events-none z-0 will-change-transform"
           />
 
-          {TABS.map((tab, tabIndex) => {
+          {TABS.map((tab) => {
             const isActive = activeTabKey === tab.key;
-            // Centering: auto margins on the first and last tab push the row to the middle when it fits,
-            // and collapse to 0 when it overflows, so phones still scroll from the first tab.
-            const isFirstTab = tabIndex === 0;
-            const isLastTab = tabIndex === TABS.length - 1;
-            const centeringClass = `${isFirstTab ? "ml-auto" : ""} ${isLastTab ? "mr-auto" : ""}`;
 
             return (
               <Link
@@ -146,7 +138,7 @@ export default function TabNav() {
                 href={tab.href}
                 role="tab"
                 aria-selected={isActive}
-                className={`${centeringClass} tab relative z-10 flex-shrink-0 inline-flex items-center gap-2 h-[50px] px-5 sm:px-5.5 rounded-full border-nb border-nb-ink font-bold text-[15px] whitespace-nowrap transition-transform duration-150 hover:-translate-y-0.5 ${
+                className={`tab relative z-10 flex-shrink-0 inline-flex items-center gap-2 h-[42px] sm:h-[46px] px-2.5 xl:px-4 rounded-full border-nb border-nb-ink font-bold text-[14px] sm:text-[14.5px] whitespace-nowrap transition-transform duration-150 hover:-translate-y-0.5 ${
                   isActive
                     ? "!bg-transparent !border-transparent !text-[#0A0A0A] font-black"
                     : "bg-nb-white text-nb-ink font-bold"
