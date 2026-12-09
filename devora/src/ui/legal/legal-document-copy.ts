@@ -11,7 +11,7 @@ export const BUSINESS_OPERATOR_NAME = "Chris Shina";
 export const BUSINESS_PRODUCT_NAME = "Devora";
 export const BUSINESS_SCHOOL_NAME = "University of Michigan-Dearborn";
 export const BUSINESS_COLLEGE_NAME = "College of Engineering and Computer Science (CECS)";
-export const BUSINESS_CONTACT_EMAIL = "devora@umich.edu";
+export const BUSINESS_CONTACT_EMAIL = "chrishin@umich.edu";
 export const BUSINESS_CONTEXT =
   "Devora is a student capstone project affiliated with CECS at the University of Michigan-Dearborn. It is not an official University of Michigan product, and it is not a paid commercial service today.";
 

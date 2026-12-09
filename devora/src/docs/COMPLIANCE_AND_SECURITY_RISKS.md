@@ -121,7 +121,7 @@ Remaining: full WCAG audit (automated + keyboard pass on Discovery filters/peek)
 
 - Product: Devora  
 - Operator: Chris Shina  
-- Contact: `devora@umich.edu`  
+- Contact: `chrishin@umich.edu`  
 - Context: CECS capstone at University of Michigan-Dearborn — **not** an official U-M commercial product  
 - Proctor (credits): Dr. Bruce Maxim  
 
