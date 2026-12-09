@@ -17,6 +17,7 @@ import {
   signInWithGoogle,
   type UserProfile,
 } from "@/backend/firebase";
+import { auth, publishMyAccountStatus } from "@/backend/firebase";
 
 // ===== NAMED CONSTANTS =====
 
@@ -133,6 +134,9 @@ function redirectAfterGoogleSignIn(
   // vocab: isDeactivated = classmates cannot find them on the grid
   // Manipulate here: change DEACTIVATED_ACCOUNT_PATH if you move that screen
   if (userProfile.isDeactivated) {
+    // Accounts deactivated before the public flag existed get it now, so classmates' chats hide them
+    const signedInUid = auth.currentUser?.uid;
+    if (signedInUid) void publishMyAccountStatus(signedInUid, true).catch(() => undefined);
     router.push(DEACTIVATED_ACCOUNT_PATH);
     return;
   }

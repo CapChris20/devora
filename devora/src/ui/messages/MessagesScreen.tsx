@@ -18,6 +18,8 @@ import {
   auth,
   getUserProfile,
   isConversationUnread,
+  findDeactivatedAccounts,
+  hideConversationsWithDeactivatedPeople,
   listIncomingConnectionRequests,
   listOutgoingConnectionRequests,
   markConversationRead,
@@ -173,6 +175,10 @@ function readWithParam(): string {
 
 // The other student's card from an ACCEPTED connection between us, or null if we're not connected
 async function findAcceptedConnection(myUid: string, otherUid: string): Promise<ConnectionPersonSummary | null> {
+  // A deactivated account can't be messaged
+  const deactivatedUserIds = await findDeactivatedAccounts([otherUid]);
+  if (deactivatedUserIds.has(otherUid)) return null;
+
   const [incoming, outgoing] = await Promise.all([
     listIncomingConnectionRequests(myUid),
     listOutgoingConnectionRequests(myUid),
@@ -251,8 +257,12 @@ export default function MessagesScreen() {
       stopWatchingInbox = watchMyConversations(
         user.uid,
         (nextConversations) => {
-          setConversations(nextConversations);
-          setIsLoading(false);
+          void hideConversationsWithDeactivatedPeople(nextConversations, user.uid)
+            .catch(() => nextConversations)
+            .then((visibleConversations) => {
+              setConversations(visibleConversations);
+              setIsLoading(false);
+            });
         },
         () => {
           setErrorMessage(LOAD_ERROR_MESSAGE);

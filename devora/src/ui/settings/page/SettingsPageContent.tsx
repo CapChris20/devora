@@ -727,7 +727,7 @@ export default function SettingsPageContent() {
                 disabled={isSaving}
               />
               <SettingsRow
-                label="Event invites"
+                label="Events and posts from clubs you follow"
                 checked={preferences.notifyEventInvites}
                 onChange={(value) => updatePreference(NOTIFY_EVENT_INVITES_KEY, value)}
                 disabled={isSaving}

@@ -29,6 +29,7 @@ import {
   removeConnectionRequest,
 } from "./connection-requests";
 import { conversationIdFor } from "./conversations";
+import { publishMyAccountStatus } from "./account-status";
 
 // ===== NAMED CONSTANTS =====
 
@@ -36,7 +37,7 @@ import { conversationIdFor } from "./conversations";
 // Manipulate here: add a collection name if you create another users/{uid}/… folder.
 // vocab: as const = lock these names so TypeScript knows the exact strings
 // followedClubs too, so a deleted account leaves nothing behind under users/{uid}
-const USER_SUBCOLLECTIONS = ["projects", "notifications", "followedClubs", "pushTokens"] as const;
+const USER_SUBCOLLECTIONS = ["projects", "notifications", "followedClubs", "pushTokens", "savedEvents"] as const;
 
 const MERGE_EXISTING_DOCUMENT_FIELDS = { merge: true } as const;
 
@@ -141,6 +142,7 @@ async function deleteStoredUserData(userId: string): Promise<void> {
   }
 
   await deleteDiscoveryProfileProjection(userId);
+  await deleteDoc(doc(db, "accountStatus", userId)).catch(() => undefined);
 
   // vocab: deleteDoc = remove the users/{uid} document
   await deleteDoc(doc(db, "users", userId));
@@ -166,6 +168,8 @@ export async function deactivateAccount(userId: string): Promise<void> {
     },
     MERGE_EXISTING_DOCUMENT_FIELDS
   );
+  // Classmates' Connections and Messages hide anyone with this public flag on
+  await publishMyAccountStatus(userId, true);
 
   const profile = await getUserProfile(userId);
   if (profile) {
@@ -192,6 +196,7 @@ export async function reactivateAccount(userId: string): Promise<void> {
     },
     MERGE_EXISTING_DOCUMENT_FIELDS
   );
+  await publishMyAccountStatus(userId, false);
 
   const profile = await getUserProfile(userId);
   if (profile) {

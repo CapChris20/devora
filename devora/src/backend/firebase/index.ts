@@ -19,10 +19,28 @@ export {
   deleteOwnAccount,
   reactivateAccount,
 } from "./account-lifecycle";
-export { uploadProfilePhoto } from "./storage-upload";
+export { uploadProfilePhoto, uploadClubPostImage } from "./storage-upload";
+export {
+  findDeactivatedAccounts,
+  hideConversationsWithDeactivatedPeople,
+  hideRequestsWithDeactivatedPeople,
+  publishMyAccountStatus,
+} from "./account-status";
+export {
+  copyLocalSavedEventsToAccount,
+  setEventSavedOnAccount,
+  watchSavedEventIds,
+  LOCAL_SAVED_EVENTS_KEY,
+  type SavedEventIds,
+} from "./saved-events";
 export {
   sendContactMessage,
+  deleteContactMessage,
+  fetchContactInbox,
+  isDevoraTeamEmail,
   CONTACT_TOPICS,
+  DEVORA_TEAM_EMAIL,
+  type ContactMessageRecord,
   MIN_CONTACT_MESSAGE_LENGTH,
   MAX_CONTACT_MESSAGE_LENGTH,
   type ContactTopic,

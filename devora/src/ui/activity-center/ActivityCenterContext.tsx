@@ -31,7 +31,15 @@ import {
 } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 
-import { auth, db, getUserProfile } from "@/backend/firebase";
+import {
+  auth,
+  copyLocalSavedEventsToAccount,
+  db,
+  getUserProfile,
+  setEventSavedOnAccount,
+  watchSavedEventIds,
+  LOCAL_SAVED_EVENTS_KEY,
+} from "@/backend/firebase";
 import { keepUpcomingEvents, sortEventsSoonestFirst } from "@/ui/shared/dates/event-dates";
 import type {
   ActivityEvent,
@@ -143,6 +151,31 @@ function formatTimestamp(): string {
   return `${formattedHours}:${formattedMinutes} ${ampm}`;
 }
 
+// Saved events this browser remembers (older builds kept them only here)
+function readLocalSavedEventIds(): Record<string, boolean> {
+  try {
+    const stored = localStorage.getItem(LOCAL_SAVED_EVENTS_KEY);
+    if (!stored) return {};
+    const parsed: unknown = JSON.parse(stored);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return parsed as Record<string, boolean>;
+  } catch {
+    return {};
+  }
+}
+
+// Copy this browser's old saves onto the account only once, so an event unsaved on another device doesn't come back
+function copyOldLocalSavesOnce(userId: string): void {
+  const alreadyCopiedKey = `${LOCAL_SAVED_EVENTS_KEY}_copied_${userId}`;
+  try {
+    if (localStorage.getItem(alreadyCopiedKey)) return;
+    localStorage.setItem(alreadyCopiedKey, "1");
+  } catch {
+    return;
+  }
+  void copyLocalSavedEventsToAccount(userId, readLocalSavedEventIds()).catch(() => undefined);
+}
+
 // ===== PROVIDER COMPONENT =====
 
 export function ActivityCenterProvider({ children }: { children: ReactNode }) {
@@ -158,7 +191,7 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
   // Restore saved events from localStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("devora_saved_events");
+      const stored = localStorage.getItem(LOCAL_SAVED_EVENTS_KEY);
       if (stored) {
         setSavedEventIds(JSON.parse(stored));
       }
@@ -243,6 +276,17 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     return onAuthStateChanged(auth, (user) => setCurrentUid(user?.uid ?? ""));
   }, []);
+  // My Week lives on the account: copy this browser's old saves up once, then follow the account's list live
+  useEffect(() => {
+    if (!currentUid) return;
+    copyOldLocalSavesOnce(currentUid);
+    return watchSavedEventIds(currentUid, (accountSavedEventIds) => {
+      setSavedEventIds(accountSavedEventIds);
+      try {
+        localStorage.setItem(LOCAL_SAVED_EVENTS_KEY, JSON.stringify(accountSavedEventIds));
+      } catch {}
+    });
+  }, [currentUid]);
   // A group counts as joined when my uid is in its Firestore members list (survives refresh, shared with everyone)
   const joinedGroupIds = useMemo(() => {
     const joinedById: Record<string, boolean> = {};
@@ -324,8 +368,11 @@ export function ActivityCenterProvider({ children }: { children: ReactNode }) {
         const nextState = !prev[eventId];
         const updated = { ...prev, [eventId]: nextState };
         try {
-          localStorage.setItem("devora_saved_events", JSON.stringify(updated));
+          localStorage.setItem(LOCAL_SAVED_EVENTS_KEY, JSON.stringify(updated));
         } catch {}
+        // Also save on the account so My Week matches on every device
+        const signedInUid = auth.currentUser?.uid;
+        if (signedInUid) void setEventSavedOnAccount(signedInUid, eventId, nextState).catch(() => undefined);
 
         const targetEvent = events.find((item) => item.id === eventId);
         if (targetEvent) {

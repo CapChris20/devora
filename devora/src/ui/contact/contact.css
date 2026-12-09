@@ -227,3 +227,10 @@ html[data-theme="light"] .ct-count.is-ok { color: #15803d; }
 @media (prefers-reduced-motion: reduce) {
   .ct-btn { transition: none; }
 }
+
+/* ===== TEAM INBOX (/contact-page/inbox) ===== */
+.ct-inbox-title { font-size: clamp(26px, 3vw, 36px); }
+.ct-inbox-list { display: flex; flex-direction: column; gap: 20px; }
+.ct-inbox-card { display: flex; flex-direction: column; gap: 8px; }
+.ct-inbox-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ct-inbox-text { margin: 6px 0 10px; color: var(--ct-text); font-size: 15.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -7,9 +7,10 @@
 // ===== IMPORTS =====
 
 import { useEffect, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
+import { ImagePlus, X } from "lucide-react";
 
 import { auth } from "@/backend/firebase/start-firebase";
+import { uploadClubPostImage } from "@/backend/firebase/storage-upload";
 import {
   CLUB_POST_KINDS,
   CLUB_POST_LOCATION_MAX_LENGTH,
@@ -65,6 +66,8 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
   const [location, setLocation] = useState("");
   const [link, setLink] = useState("");
   const [alsoListOnEvents, setAlsoListOnEvents] = useState(true);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isPosting, setIsPosting] = useState(false);
 
@@ -80,7 +83,18 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  // 2. Publish the club post (and the Campus Events listing for events)
+  // 2. Show a preview of the picked flyer (and free the preview when it changes)
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreviewUrl("");
+      return;
+    }
+    const previewUrl = URL.createObjectURL(imageFile);
+    setImagePreviewUrl(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [imageFile]);
+
+  // 3. Publish the club post (and the Campus Events listing for events)
   const submitPost = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedClub || !auth.currentUser) return;
@@ -88,6 +102,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
     setIsPosting(true);
 
     try {
+      const uploadedImageUrl = imageFile ? await uploadClubPostImage(auth.currentUser.uid, imageFile) : "";
       await publishClubPost({
         clubId: selectedClub.id,
         clubName: selectedClub.name,
@@ -96,6 +111,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
         title,
         text,
         link,
+        imageUrl: uploadedImageUrl,
         eventDate,
         eventTime,
         location,
@@ -142,7 +158,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
         onClick={(event) => event.stopPropagation()}
         onSubmit={(event) => void submitPost(event)}
       >
-        {/* 3. Header */}
+        {/* Header */}
         <header className="ch-modal-head">
           <div>
             <span className="ch-sticker">Post as your club</span>
@@ -223,7 +239,29 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
               />
             </label>
 
-            {/* 7. Event facts */}
+            {/* 7. Flyer / poster */}
+            <div className="ch-field ch-span-2">
+              <span className="ch-label">Picture <small>optional — flyer, poster or photo, under 5 MB</small></span>
+              {imagePreviewUrl ? (
+                <div className="ch-upload-preview">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={imagePreviewUrl} alt="Your post picture" />
+                  <button type="button" className="ch-btn" onClick={() => setImageFile(null)}>Remove</button>
+                </div>
+              ) : (
+                <label className="ch-upload">
+                  <ImagePlus size={20} aria-hidden="true" />
+                  <span>Add a picture</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/gif,image/webp"
+                    onChange={(event) => setImageFile(event.target.files?.[0] ?? null)}
+                  />
+                </label>
+              )}
+            </div>
+
+            {/* 8. Event facts */}
             {isEvent ? (
               <>
                 <label className="ch-field">
@@ -274,7 +312,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
           </div>
         </div>
 
-        {/* 8. Footer */}
+        {/* 9. Footer */}
         <footer className="ch-modal-foot">
           <button type="button" className="ch-btn" onClick={onClose}>Cancel</button>
           <button type="submit" className="ch-btn ch-btn-primary" disabled={isPosting || !selectedClub}>

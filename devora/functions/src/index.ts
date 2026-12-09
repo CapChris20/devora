@@ -36,11 +36,15 @@ export const blockNonUmichSignIn = beforeUserSignedIn((event) => {
 //   1. someone sends you a connection request
 //   2. someone accepts your request
 //   3. someone messages you
+//   4. a club you follow posts an event, promo or update
+//   6. someone posts in a study group chat you're in
+//   5. (Devora team only) a student sends a Contact form message
 // Device tokens live at users/{uid}/pushTokens/{token} (saved by the web app's
 // push-notifications.ts). The web app's /devora-sw.js shows the notification.
 // =====================================================================
 
 import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
 import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/firestore";
@@ -55,6 +59,12 @@ const MAX_PREVIEW_LENGTH = 120;
 // How long FCM keeps trying to deliver to an offline phone (seconds)
 const DELIVERY_WINDOW_SECONDS = "86400";
 // FCM errors that mean "this device token is dead — delete it"
+// Manipulate here: the Devora team inbox that gets a push for every Contact form message
+// (keep in sync with BUSINESS_CONTACT_EMAIL in src/ui/legal/legal-document-copy.ts and firestore.rules)
+const DEVORA_TEAM_EMAIL = "chrishin@umich.edu";
+// Most followers one club post can alert at once (keeps a single post from fanning out forever)
+const MAX_FOLLOWERS_PER_POST = 2000;
+const CLUB_POST_KIND_LABELS: Record<string, string> = { event: "New event", promo: "Promo", update: "Update" };
 const DEAD_TOKEN_ERROR_CODES = new Set([
   "messaging/registration-token-not-registered",
   "messaging/invalid-registration-token",
@@ -83,7 +93,8 @@ function readPersonName(person: unknown): string {
 }
 
 // Settings → Notifications switches (users/{uid}.preferences). Missing = on.
-type PreferenceKey = "notifyMessages" | "notifyConnectionRequests";
+// notifyEventInvites is the "Events & posts from clubs you follow" switch.
+type PreferenceKey = "notifyMessages" | "notifyConnectionRequests" | "notifyEventInvites";
 
 async function studentWantsThis(userId: string, preferenceKey: PreferenceKey): Promise<boolean> {
   const profileSnapshot = await getFirestore().doc(`users/${userId}`).get();
@@ -91,10 +102,11 @@ async function studentWantsThis(userId: string, preferenceKey: PreferenceKey): P
   return preferences?.[preferenceKey] !== false;
 }
 
-// Send one notification to every device a student turned notifications on for
-async function sendToStudent(userId: string, preferenceKey: PreferenceKey, content: PushContent): Promise<void> {
+// Send one notification to every device a student turned notifications on for.
+// preferenceKey null = always send (only used for the Devora team inbox).
+async function sendToStudent(userId: string, preferenceKey: PreferenceKey | null, content: PushContent): Promise<void> {
   // 0. Respect their Settings switch
-  if (!(await studentWantsThis(userId, preferenceKey))) return;
+  if (preferenceKey && !(await studentWantsThis(userId, preferenceKey))) return;
 
   // 1. Their saved devices
   const tokensSnapshot = await getFirestore().collection(`users/${userId}/pushTokens`).get();
@@ -116,6 +128,17 @@ async function sendToStudent(userId: string, preferenceKey: PreferenceKey, conte
   await Promise.all(deadTokenDeletes);
 
   logger.info("push sent", { userId, devices: tokens.length, failed: response.failureCount });
+}
+
+// Everyone following a club. Follows live at users/{uid}/followedClubs/{clubId}
+// (older follow docs have no fields, so we match on the document id).
+async function findClubFollowerIds(clubId: string): Promise<string[]> {
+  const everyFollow = await getFirestore().collectionGroup("followedClubs").select().get();
+  const followerIds = everyFollow.docs
+    .filter((followDoc) => followDoc.id === clubId)
+    .map((followDoc) => followDoc.ref.parent.parent?.id ?? "")
+    .filter(Boolean);
+  return Array.from(new Set(followerIds)).slice(0, MAX_FOLLOWERS_PER_POST);
 }
 
 // ===== TRIGGERS =====
@@ -171,5 +194,68 @@ export const notifyOnDirectMessage = onDocumentCreated(
       link: `/messages?with=${encodeURIComponent(message.senderId)}`,
       tag: `chat-${event.params.conversationId}`,
     });
+  }
+);
+
+// 4. A club posted → tell everyone who follows it (not the officer who posted)
+export const notifyFollowersOnClubPost = onDocumentCreated("clubPosts/{postId}", async (event) => {
+  const post = event.data?.data();
+  if (!post || typeof post.clubId !== "string") return;
+
+  const followerIds = await findClubFollowerIds(post.clubId);
+  const recipientIds = followerIds.filter((followerId) => followerId !== post.authorUid);
+  const clubName = shorten(post.clubShortName || post.clubName, 60) || "A club you follow";
+  const kindLabel = CLUB_POST_KIND_LABELS[String(post.kind)] ?? "Update";
+
+  const content: PushContent = {
+    title: `${clubName} · ${kindLabel}`,
+    body: shorten(post.title, MAX_PREVIEW_LENGTH) || "Posted something new",
+    link: `/activity-center/clubs/${encodeURIComponent(post.clubId)}`,
+    tag: `club-post-${event.params.postId}`,
+  };
+  await Promise.all(recipientIds.map((recipientId) => sendToStudent(recipientId, "notifyEventInvites", content).catch(() => undefined)));
+  logger.info("club post alerts", { clubId: post.clubId, followers: recipientIds.length });
+});
+
+// 5. Contact form message → push to the Devora team (they read it at /contact-page/inbox)
+export const notifyTeamOnContactMessage = onDocumentCreated("contactMessages/{messageId}", async (event) => {
+  const message = event.data?.data();
+  if (!message) return;
+
+  const teamAccount = await getAuth().getUserByEmail(DEVORA_TEAM_EMAIL).catch(() => null);
+  if (!teamAccount) {
+    logger.warn("contact alert skipped: team account has not signed in to Devora yet");
+    return;
+  }
+
+  const senderName = shorten(message.name, 60) || shorten(message.email, 60) || "A student";
+  await sendToStudent(teamAccount.uid, null, {
+    title: `Contact: ${shorten(message.topic, 20) || "message"} from ${senderName}`,
+    body: shorten(message.message, MAX_PREVIEW_LENGTH),
+    link: "/contact-page/inbox",
+    tag: `contact-${event.params.messageId}`,
+  });
+});
+
+// 6. New study group chat message → tell the other members
+export const notifyOnStudyGroupMessage = onDocumentCreated(
+  "studyGroups/{groupId}/messages/{messageId}",
+  async (event) => {
+    const message = event.data?.data();
+    if (!message || typeof message.senderId !== "string") return;
+
+    const groupSnapshot = await getFirestore().doc(`studyGroups/${event.params.groupId}`).get();
+    const group = groupSnapshot.data();
+    const memberIds: unknown[] = Array.isArray(group?.members) ? group.members : [];
+    const recipientIds = memberIds.filter((uid): uid is string => typeof uid === "string" && uid !== message.senderId);
+    const groupName = shorten(group?.course, 30) || "Study group";
+
+    const content: PushContent = {
+      title: `${groupName} · ${shorten(message.senderName, 40) || "Classmate"}`,
+      body: shorten(message.text, MAX_PREVIEW_LENGTH) || "Sent a message",
+      link: `/activity-center/study-groups?chat=${encodeURIComponent(event.params.groupId)}`,
+      tag: `group-${event.params.groupId}`,
+    };
+    await Promise.all(recipientIds.map((recipientId) => sendToStudent(recipientId, "notifyMessages", content).catch(() => undefined)));
   }
 );

@@ -37,6 +37,9 @@ export const CLUB_POST_TEXT_MAX_LENGTH = 2000;
 export const CLUB_POST_LOCATION_MAX_LENGTH = 160;
 export const CLUB_POST_TIME_MAX_LENGTH = 60;
 const CLUB_POST_LINK_MAX_LENGTH = 300;
+// Post pictures must come from our Firebase Storage bucket (must match firestore.rules)
+const STORAGE_IMAGE_URL_PREFIX = "https://firebasestorage.googleapis.com/";
+const CLUB_POST_IMAGE_URL_MAX_LENGTH = 1000;
 const LATEST_POST_PREVIEW_LENGTH = 200;
 // Manipulate here: how many posts the Clubs tab feed loads
 const CLUBS_TAB_FEED_SIZE = 24;
@@ -57,6 +60,8 @@ export type ClubPostInput = {
   title: string;
   text: string;
   link: string;
+  // From uploadClubPostImage, or "" for no picture
+  imageUrl: string;
   eventDate: string;
   eventTime: string;
   location: string;
@@ -68,6 +73,13 @@ export type ClubPostInput = {
 
 function readTextOrNull(value: unknown): string | null {
   return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+// Only pictures from our own Firebase Storage bucket are shown (must match firestore.rules)
+function readStorageImageUrl(value: unknown): string | null {
+  const safeUrl = sanitizeSafeHttpsUrl(typeof value === "string" ? value : "");
+  if (!safeUrl.startsWith(STORAGE_IMAGE_URL_PREFIX)) return null;
+  return safeUrl.length <= CLUB_POST_IMAGE_URL_MAX_LENGTH ? safeUrl : null;
 }
 
 function readKind(value: unknown): ClubPostKind {
@@ -88,6 +100,7 @@ function toClubFeedPost(postDoc: QueryDocumentSnapshot<DocumentData>): ClubFeedP
     title: String(data.title ?? ""),
     text: String(data.text ?? ""),
     link: sanitizeSafeHttpsUrl(data.link) || null,
+    imageUrl: readStorageImageUrl(data.imageUrl),
     eventDate: readTextOrNull(data.eventDate),
     eventTime: readTextOrNull(data.eventTime),
     location: readTextOrNull(data.location),
@@ -127,6 +140,7 @@ export async function publishClubPost(input: ClubPostInput): Promise<string> {
     title: cleanedTitle,
     text: cleanedText,
     link: sanitizeSafeHttpsUrl(input.link).slice(0, CLUB_POST_LINK_MAX_LENGTH) || null,
+    imageUrl: readStorageImageUrl(input.imageUrl),
     eventDate: isEvent ? input.eventDate : null,
     eventTime: isEvent ? input.eventTime.trim().slice(0, CLUB_POST_TIME_MAX_LENGTH) || null : null,
     location: isEvent ? input.location.trim().slice(0, CLUB_POST_LOCATION_MAX_LENGTH) : null,

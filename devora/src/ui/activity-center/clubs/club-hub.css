@@ -293,3 +293,38 @@ html[data-theme="light"] .ch-root {
   .ch-modal, .ch-match-card { animation: none; }
   .ch-btn, .ch-choice { transition: none; }
 }
+
+/* ===== POST PICTURES (flyers / posters) ===== */
+.ch-post-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--ch-ink);
+  background: var(--ch-surface-2);
+}
+.ch-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  border: 2px dashed var(--ch-soft-line);
+  border-radius: 14px;
+  background: var(--ch-surface-2);
+  color: var(--ch-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+.ch-upload:hover,
+.ch-upload:focus-within { border-color: #ff6b9d; color: var(--ch-text); }
+.ch-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ch-upload-preview { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.ch-upload-preview img {
+  max-width: min(100%, 320px);
+  max-height: 220px;
+  border: 3px solid var(--ch-ink);
+  border-radius: 14px;
+  object-fit: cover;
+}

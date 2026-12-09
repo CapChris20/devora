@@ -54,6 +54,8 @@ export type ClubFeedPost = {
   title: string;
   text: string;
   link: string | null;
+  // Flyer/poster uploaded to Firebase Storage (null when the post has no picture)
+  imageUrl: string | null;
   eventDate: string | null;
   eventTime: string | null;
   location: string | null;

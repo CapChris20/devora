@@ -137,6 +137,30 @@ service cloud.firestore {
       match /followedClubs/{clubId} {
         allow read, write: if isUmichUser() && isOwner(userId);
       }
+
+      // "My week" — events this student saved (doc id = event id). Owner only.
+      match /savedEvents/{eventId} {
+        allow read, delete: if isUmichUser() && isOwner(userId);
+        allow create, update: if isUmichUser() && isOwner(userId)
+          && request.resource.data.keys().hasOnly(['eventId', 'savedAt'])
+          && request.resource.data.eventId == eventId
+          && eventId.size() <= 200;
+      }
+    }
+
+    // Public "is this account deactivated?" flag so classmates' Connections and Messages hide it.
+    // The full profile stays private; this doc holds nothing else.
+    function isDeactivatedAccount(userId) {
+      return exists(/databases/$(database)/documents/accountStatus/$(userId))
+        && get(/databases/$(database)/documents/accountStatus/$(userId)).data.isDeactivated == true;
+    }
+
+    match /accountStatus/{userId} {
+      allow read: if isUmichUser();
+      allow create, update: if isUmichUser() && isOwner(userId)
+        && request.resource.data.keys().hasOnly(['isDeactivated', 'updatedAt'])
+        && request.resource.data.isDeactivated is bool;
+      allow delete: if isUmichUser() && isOwner(userId);
     }
 
     // Public Discovery cards — Michigan classmates may read discoverable projections only.
@@ -201,6 +225,13 @@ service cloud.firestore {
       return connectionIsAccepted(firstUid, secondUid) || connectionIsAccepted(secondUid, firstUid);
     }
 
+    // Nobody can message a deactivated account
+    function otherParticipantIsDeactivated(conversationId) {
+      let participantIds = get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
+      let otherUid = participantIds[0] == request.auth.uid ? participantIds[1] : participantIds[0];
+      return isDeactivatedAccount(otherUid);
+    }
+
     function isConversationParticipant(conversationId) {
       return request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
     }
@@ -238,6 +269,7 @@ service cloud.firestore {
           && isConversationParticipant(conversationId)
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
+          && !otherParticipantIsDeactivated(conversationId)
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000;
@@ -248,8 +280,12 @@ service cloud.firestore {
       }
     }
 
-    // Contact form (/contact-page). Michigan students can send; nobody reads them from the app.
-    // The Devora team reads them in the Firebase console.
+    // Contact form (/contact-page). Michigan students can send; only the Devora team account
+    // reads (and clears) them, at /contact-page/inbox. Keep the email in sync with contact-messages.ts.
+    function isDevoraTeam() {
+      return isUmichUser() && request.auth.token.email.lower() == 'chrishin@umich.edu';
+    }
+
     match /contactMessages/{messageId} {
       allow create: if isUmichUser()
         && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'topic', 'message', 'userAgent', 'createdAt'])
@@ -261,7 +297,8 @@ service cloud.firestore {
         && request.resource.data.message.size() >= 10
         && request.resource.data.message.size() <= 2000
         && request.resource.data.userAgent is string && request.resource.data.userAgent.size() <= 200;
-      allow read, update, delete: if false;
+      allow read, delete: if isDevoraTeam();
+      allow update: if false;
     }
 
     // Campus and student-posted events.
@@ -295,6 +332,26 @@ service cloud.firestore {
         && (resource.data.creatorUid == request.auth.uid || onlyMyUidChangedInMembers());
       allow delete: if isUmichUser()
         && (resource.data.creatorUid == request.auth.uid || request.auth.uid == 'admin');
+
+      // Group chat — only members read or send; senders can delete their own messages.
+      function isStudyGroupMember() {
+        return request.auth.uid in get(/databases/$(database)/documents/studyGroups/$(groupId)).data.members;
+      }
+
+      match /messages/{messageId} {
+        allow read: if isUmichUser() && isStudyGroupMember();
+        allow create: if isUmichUser()
+          && isStudyGroupMember()
+          && request.resource.data.keys().hasOnly(['senderId', 'senderName', 'text', 'createdAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.senderName is string && request.resource.data.senderName.size() <= 120
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.createdAt == request.time;
+        allow delete: if isUmichUser() && resource.data.senderId == request.auth.uid;
+        allow update: if false;
+      }
     }
 
     // Student clubs and club feeds.
@@ -377,7 +434,7 @@ service cloud.firestore {
 
     // Club posts (updates, events, promos) shown on the Clubs tab and each club page.
     function clubPostIsValid(data) {
-      return data.keys().hasOnly(['clubId', 'clubName', 'clubShortName', 'kind', 'title', 'text', 'link',
+      return data.keys().hasOnly(['clubId', 'clubName', 'clubShortName', 'kind', 'title', 'text', 'link', 'imageUrl',
           'eventDate', 'eventTime', 'location', 'authorUid', 'authorName', 'createdAt'])
         && data.clubId is string
         && data.clubName is string && data.clubName.size() <= 120
@@ -386,6 +443,8 @@ service cloud.firestore {
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
         && data.text is string && data.text.size() >= 1 && data.text.size() <= 2000
         && (data.link == null || (data.link is string && data.link.size() <= 300 && data.link.matches('https://.*')))
+        && (data.get('imageUrl', null) == null || (data.imageUrl is string && data.imageUrl.size() <= 1000
+          && data.imageUrl.matches('https://firebasestorage[.]googleapis[.]com/.*')))
         && (data.eventDate == null || (data.eventDate is string && data.eventDate.size() <= 20))
         && (data.eventTime == null || (data.eventTime is string && data.eventTime.size() <= 60))
         && (data.location == null || (data.location is string && data.location.size() <= 160))

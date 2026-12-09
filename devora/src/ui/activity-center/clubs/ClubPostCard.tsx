@@ -53,12 +53,18 @@ export default function ClubPostCard({ post, onDelete }: ClubPostCardProps) {
         <span className="ch-post-kind">{KIND_LABELS[post.kind]}</span>
       </div>
 
+      {/* 2. Flyer / poster */}
+      {post.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="ch-post-image" src={post.imageUrl} alt={`${post.clubShortName || post.clubName}: ${post.title}`} loading="lazy" />
+      ) : null}
+
       <div className="ch-post-body">
-        {/* 2. Title + text */}
+        {/* 3. Title + text */}
         <h3 className="ch-post-title">{post.title}</h3>
         <p className="ch-post-text">{post.text}</p>
 
-        {/* 3. Event facts */}
+        {/* 4. Event facts */}
         {isEvent ? (
           <div className="ch-post-facts">
             {post.eventDate ? <span className="ch-fact"><Calendar size={14} aria-hidden="true" />{formatEventDate(post.eventDate)}</span> : null}
@@ -67,7 +73,7 @@ export default function ClubPostCard({ post, onDelete }: ClubPostCardProps) {
           </div>
         ) : null}
 
-        {/* 4. Footer: link, time, delete */}
+        {/* 5. Footer: link, time, delete */}
         <div className="ch-post-foot">
           <span>{formatPostedAt(post.createdAt)}</span>
           {post.link ? (

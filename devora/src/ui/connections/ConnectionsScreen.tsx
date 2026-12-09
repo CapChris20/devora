@@ -13,6 +13,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import {
   answerConnectionRequest,
   auth,
+  hideRequestsWithDeactivatedPeople,
   listIncomingConnectionRequests,
   listOutgoingConnectionRequests,
   removeConnectionRequest,
@@ -119,8 +120,8 @@ export default function ConnectionsScreen() {
   const loadLists = useCallback(async (userId: string) => {
     try {
       const [incoming, outgoing] = await Promise.all([
-        listIncomingConnectionRequests(userId),
-        listOutgoingConnectionRequests(userId),
+        listIncomingConnectionRequests(userId).then((requests) => hideRequestsWithDeactivatedPeople(requests, userId)),
+        listOutgoingConnectionRequests(userId).then((requests) => hideRequestsWithDeactivatedPeople(requests, userId)),
       ]);
       setLists(sortIntoLists(incoming, outgoing));
       setErrorMessage("");

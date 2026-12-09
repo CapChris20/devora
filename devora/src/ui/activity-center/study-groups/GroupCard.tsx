@@ -6,7 +6,7 @@
 
 // ===== IMPORTS =====
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import type { StudyGroup } from "@/types/activity-center";
@@ -18,6 +18,19 @@ import {
 } from "../placeholder-data";
 import Avatar from "../shared/Avatar";
 import Tag from "../shared/Tag";
+import GroupChatModal from "./GroupChatModal";
+
+// ===== NAMED CONSTANTS =====
+
+// /activity-center/study-groups?chat=<groupId> opens that group's chat (push notifications link here)
+const OPEN_CHAT_PARAM = "chat";
+
+// ===== HELPER FUNCTIONS =====
+
+function readChatParam(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get(OPEN_CHAT_PARAM) ?? "";
+}
 
 // ===== TYPES =====
 
@@ -37,6 +50,13 @@ export default function GroupCard({
 
   const { joinedGroupIds, toggleJoinGroup } = useActivityCenter();
   const isJoined = Boolean(joinedGroupIds[group.id]);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  // A notification link (?chat=<this group>) opens the chat straight away for members
+  useEffect(() => {
+    const isLinkedToThisGroup = readChatParam() === group.id;
+    if (isLinkedToThisGroup && isJoined) setIsChatOpen(true);
+  }, [group.id, isJoined]);
 
   // Determine course tag accent tone deterministically from course code
   const courseIndex = Math.abs(
@@ -166,6 +186,17 @@ export default function GroupCard({
           </span>
         </div>
 
+        <div className="flex items-center gap-2">
+        {isJoined ? (
+          <button
+            type="button"
+            onClick={() => setIsChatOpen(true)}
+            className="min-h-[46px] px-4 sm:px-5 rounded-[10px] border-[2.5px] border-nb-ink bg-nb-orchid text-nb-ink font-mono text-xs sm:text-sm font-black uppercase tracking-wider shadow-[3.5px_3.5px_0px_#0A0A0A] transition-all duration-120 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4.5px_4.5px_0px_#0A0A0A] active:translate-x-0.5 active:translate-y-0.5 whitespace-nowrap cursor-pointer"
+          >
+            Chat
+          </button>
+        ) : null}
+
         <button
           type="button"
           onClick={handleJoinClick}
@@ -173,9 +204,12 @@ export default function GroupCard({
             isJoined ? "bg-nb-white text-nb-ink" : "bg-nb-ink text-nb-white"
           }`}
         >
-          {isJoined ? "Joined ✓ · Leave" : "Join group"}
+          {isJoined ? "Leave" : "Join group"}
         </button>
+        </div>
       </div>
+
+      {isChatOpen ? <GroupChatModal group={group} onClose={() => setIsChatOpen(false)} /> : null}
     </article>
   );
 }

@@ -1,0 +1,36 @@
+/* Study group chat pop-up (GroupChatModal.tsx). Bubbles, thread and composer come from
+   src/ui/messages/messages.css (ms- classes); this file only adds the pop-up frame. */
+
+.gc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 100px 16px 24px;
+  background: rgba(10, 10, 10, 0.55);
+}
+.gc-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 720px);
+  height: min(720px, calc(100dvh - 124px));
+  border: 3px solid var(--ms-line);
+  border-radius: 26px;
+  background: var(--ms-panel);
+  box-shadow: 7px 7px 0 var(--ms-shadow);
+  overflow: hidden;
+}
+.gc-head-text { flex: 1; min-width: 0; }
+.gc-close { display: grid; }
+.gc-bubble-stack { display: flex; flex-direction: column; align-items: flex-start; max-width: min(78%, 560px); }
+.gc-bubble-stack.is-mine { align-items: flex-end; }
+.gc-bubble-stack .ms-bubble { max-width: 100%; margin: 0; }
+.gc-sender { margin: 0 0 3px 6px; font-size: 12px; font-weight: 700; color: var(--ms-muted); }
+.gc-error { margin: 0; padding: 8px 20px; font-size: 13px; font-weight: 700; color: #e11d48; }
+
+@media (max-width: 767px) {
+  .gc-backdrop { padding: 84px 8px 12px; }
+  .gc-sheet { height: calc(100dvh - 96px); border-radius: 22px; }
+}

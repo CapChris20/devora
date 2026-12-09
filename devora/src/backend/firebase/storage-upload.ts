@@ -62,3 +62,32 @@ export async function uploadProfilePhoto(userId: string, photoFile: File): Promi
   // vocab: getDownloadURL = public https link
   return getDownloadURL(photoStorageRef);
 }
+
+// ===== CLUB POST IMAGES =====
+
+// Club flyers live next to the officer's avatar (users/{uid}/club-post-<random>.ext), so the
+// existing storage.rules (owner writes, image only, under 5 MB) already cover them.
+const CLUB_POST_IMAGE_PREFIX = "club-post-";
+const CLUB_POST_IMAGE_TOO_LARGE_MESSAGE = "Post images must be under 5 MB.";
+const CLUB_POST_IMAGE_TYPE_MESSAGE = "Post images must be a picture (JPG, PNG, GIF or WebP).";
+
+/**
+ * Upload one flyer/poster for a club post and return the https URL to save on the post.
+ * @param userId - The officer posting (folder name under users/)
+ * @param imageFile - Browser file from an input type="file"
+ */
+export async function uploadClubPostImage(userId: string, imageFile: File): Promise<string> {
+  if (!imageFile.type.startsWith(ALLOWED_IMAGE_MIME_PREFIX)) {
+    throw new Error(CLUB_POST_IMAGE_TYPE_MESSAGE);
+  }
+  if (imageFile.size > MAXIMUM_PROFILE_PHOTO_BYTES) {
+    throw new Error(CLUB_POST_IMAGE_TOO_LARGE_MESSAGE);
+  }
+
+  const fileExtension = readPhotoFileExtension(imageFile.name).toLowerCase().slice(0, 5);
+  const randomFileId = crypto.randomUUID();
+  const imageStorageRef = ref(storage, `users/${userId}/${CLUB_POST_IMAGE_PREFIX}${randomFileId}.${fileExtension}`);
+
+  await uploadBytes(imageStorageRef, imageFile);
+  return getDownloadURL(imageStorageRef);
+}
