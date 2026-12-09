@@ -13,6 +13,7 @@ import { X, BookOpen, MessageCircle, FileText, Check } from "lucide-react";
 import type { MeetingPreference } from "@/types/activity-center";
 import { useActivityCenter } from "../ActivityCenterContext";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
+import { playPopupEntrance } from "@/ui/shared/motion/gsap-motion";
 
 const PREFERENCES: Array<{ id: MeetingPreference; label: string }> = [
   { id: "async", label: "Async" },
@@ -104,28 +105,9 @@ export default function CreateGroupModal() {
     () => {
       if (!isCreateGroupModalOpen) return;
 
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (backdropRef.current && modalRef.current) {
-          gsap.fromTo(
-            backdropRef.current,
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.2 }
-          );
-          gsap.fromTo(
-            modalRef.current,
-            { y: 30, scale: 0.94, rotation: -1 },
-            {
-              y: 0,
-              scale: 1,
-              rotation: 0,
-              duration: 0.4,
-              ease: "back.out(1.5)",
-              clearProps: "transform",
-            }
-          );
-        }
-      });
+      if (!backdropRef.current || !modalRef.current) return;
+      // Same spring as every Devora pop-up, plus each field rising in
+      playPopupEntrance(backdropRef.current, modalRef.current, ".flex-col.gap-2");
     },
     { dependencies: [isCreateGroupModalOpen] }
   );

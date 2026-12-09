@@ -12,7 +12,7 @@
 
 // ===== IMPORTS =====
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { PlusCircle, Search, X } from "lucide-react";
 
 import {
@@ -23,14 +23,20 @@ import {
   CLUB_MEETING_MAX_LENGTH,
   CLUB_NAME_MAX_LENGTH,
   CLUB_SHORT_NAME_MAX_LENGTH,
+  OFFICER_NAME_MAX_LENGTH,
+  OFFICER_ROLE_MAX_LENGTH,
+  OFFICER_ROLE_SUGGESTIONS,
   claimExistingClub,
+  doesTypedNameMatchClub,
   isClubClaimed,
   registerNewClub,
   updateClubInfo,
   type ClubInfoInput,
 } from "@/backend/firebase/club-registration";
+import { auth } from "@/backend/firebase/start-firebase";
 import type { Club } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import { usePopupMotion } from "@/ui/shared/motion/gsap-motion";
 import { findLookAlikeClubs, searchDirectoryByName } from "./club-name-matching";
 import "./club-hub.css";
 
@@ -99,6 +105,67 @@ function readHeading(screen: ClubFormScreen): { title: string; subtitle: string 
   return { title: "Register your club", subtitle: "Officers: put your club on Devora to post events, promos and updates to every student." };
 }
 
+// The student's name from their Google account, as a starting guess for "Your name"
+function readSignedInName(): string {
+  return auth.currentUser?.displayName ?? "";
+}
+
+// Live hint under the official-name box
+function readNameMatchNote(typedName: string, isMatch: boolean): string {
+  if (!typedName.trim()) return "We check it against the UM-Dearborn club directory.";
+  if (isMatch) return "✓ Matches the directory listing";
+  return "Doesn't match yet — check the spelling";
+}
+
+// Pieces of the club pop-ups that rise in one after another
+export const CLUB_POPUP_PARTS = ".ch-modal-head > div, .ch-choice, .ch-field, .ch-results, .ch-check, .ch-modal-foot";
+const LOOK_ALIKE_PARTS = ".ch-sticker, .ch-title, .ch-muted, .ch-match-option, .ch-match-card > .ch-btn";
+
+// "Is your club one of these?" — springs in over the form
+function LookAlikePopup({
+  lookAlikeClubs,
+  onPick,
+  onKeepMine,
+}: {
+  lookAlikeClubs: Club[];
+  onPick: (club: Club) => void;
+  onKeepMine: () => void;
+}) {
+  const layerRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const closeWithMotion = usePopupMotion(layerRef, cardRef, undefined, LOOK_ALIKE_PARTS);
+
+  return (
+    <div ref={layerRef} className="ch-match-layer" role="alertdialog" aria-labelledby="club-match-title">
+      <div ref={cardRef} className="ch-match-card">
+        <span className="ch-sticker">Wait a sec</span>
+        <h3 id="club-match-title" className="ch-title">Is your club one of these?</h3>
+        <p className="ch-muted">
+          We already list these from the UM-Dearborn club directory. Claim yours instead of making a copy — you keep its followers.
+        </p>
+        {lookAlikeClubs.map((club) => (
+          <div key={club.id} className="ch-match-option">
+            <div>
+              <p className="ch-result-name">{club.name}</p>
+              <p className="ch-result-meta">{club.shortName} · {club.category}</p>
+            </div>
+            {isClubClaimed(club) ? (
+              <span className="ch-tag-claimed">Already on Devora</span>
+            ) : (
+              <button type="button" className="ch-btn ch-btn-small ch-btn-primary" onClick={() => closeWithMotion(() => onPick(club))}>
+                Yes, that&apos;s us
+              </button>
+            )}
+          </div>
+        ))}
+        <button type="button" className="ch-btn" onClick={() => closeWithMotion(onKeepMine)}>
+          No, mine is a different club
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // ===== MAIN COMPONENT =====
 
 export default function ClubFormModal({
@@ -118,8 +185,20 @@ export default function ClubFormModal({
   const [dismissedLookAlikeName, setDismissedLookAlikeName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  // "I'm the admin" details: the club's official name typed from memory, plus who they are
+  const [typedOfficialName, setTypedOfficialName] = useState("");
+  const [officerName, setOfficerName] = useState(readSignedInName);
+  const [officerRole, setOfficerRole] = useState("");
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLFormElement>(null);
+  // Spring in on open; each new step's fields rise in; closing drops away
+  const closeWithMotion = usePopupMotion(backdropRef, cardRef, screen, CLUB_POPUP_PARTS);
+  const closeSmoothly = () => closeWithMotion(onClose);
 
   const heading = readHeading(screen);
+  const isClaiming = screen === "claim" && selectedClub !== null;
+  const asksWhoTheyAre = screen === "claim" || screen === "new";
+  const typedNameMatches = selectedClub ? doesTypedNameMatchClub(typedOfficialName, selectedClub) : false;
   const isFormScreen = screen === "claim" || screen === "new" || screen === "edit";
   const directoryResults = useMemo(
     () => searchDirectoryByName(directorySearch, directoryClubs, MAX_DIRECTORY_RESULTS),
@@ -134,11 +213,11 @@ export default function ClubFormModal({
         setLookAlikeClubs([]);
         return;
       }
-      onClose();
+      closeWithMotion(onClose);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lookAlikeClubs.length, onClose]);
+  }, [lookAlikeClubs.length, onClose, closeWithMotion]);
 
   const updateField = (fieldName: keyof ClubInfoInput, value: string) => {
     setClubInfo((current) => ({ ...current, [fieldName]: value }));
@@ -177,6 +256,11 @@ export default function ClubFormModal({
     event.preventDefault();
     setErrorMessage("");
     if (openLookAlikePopupIfNeeded()) return;
+    const nameDoesNotMatch = screen === "claim" && !typedNameMatches;
+    if (nameDoesNotMatch) {
+      setErrorMessage("The club name you typed doesn't match how this club is listed. Check the spelling.");
+      return;
+    }
     if (!isOfficerConfirmed) {
       setErrorMessage("Tick the box to confirm you're an officer of this club.");
       return;
@@ -197,19 +281,20 @@ export default function ClubFormModal({
 
   const saveForScreen = async (): Promise<string> => {
     if (screen === "claim" && selectedClub) {
-      await claimExistingClub(selectedClub, uid, clubInfo);
+      await claimExistingClub(selectedClub, uid, clubInfo, { officerName, officerRole }, typedOfficialName);
       return selectedClub.id;
     }
     if (screen === "edit" && selectedClub) {
       await updateClubInfo(selectedClub.id, clubInfo);
       return selectedClub.id;
     }
-    return registerNewClub(uid, clubInfo);
+    return registerNewClub(uid, clubInfo, { officerName, officerRole });
   };
 
   return (
-    <div className={`ch-root ch-backdrop ${NB_FONT_CLASS_NAME}`} onClick={onClose}>
+    <div ref={backdropRef} className={`ch-root ch-backdrop ${NB_FONT_CLASS_NAME}`} onClick={closeSmoothly}>
       <form
+        ref={cardRef}
         className="ch-modal"
         role="dialog"
         aria-modal="true"
@@ -224,7 +309,7 @@ export default function ClubFormModal({
             <h2 id="club-form-title" className="ch-title">{heading.title}</h2>
             <p className="ch-muted">{heading.subtitle}</p>
           </div>
-          <button type="button" className="ch-close" aria-label="Close" onClick={onClose}>
+          <button type="button" className="ch-close" aria-label="Close" onClick={closeSmoothly}>
             <X size={22} strokeWidth={2.6} />
           </button>
         </header>
@@ -378,6 +463,59 @@ export default function ClubFormModal({
                 />
               </label>
 
+              {/* 7b. "I'm the admin": match the listed name, then say who you are */}
+              {isClaiming ? (
+                <label className="ch-field ch-span-2 ch-verify">
+                  <span className="ch-label">
+                    Confirm the club&apos;s official name <small>type it as it&apos;s listed — full name or short name</small>
+                  </span>
+                  <input
+                    className="ch-input"
+                    value={typedOfficialName}
+                    maxLength={CLUB_NAME_MAX_LENGTH}
+                    onChange={(event) => setTypedOfficialName(event.target.value)}
+                    placeholder="e.g. Society of Women Engineers"
+                    autoComplete="off"
+                    required
+                  />
+                  <span className={`ch-verify-note ${typedNameMatches ? "is-match" : ""}`} aria-live="polite">
+                    {readNameMatchNote(typedOfficialName, typedNameMatches)}
+                  </span>
+                </label>
+              ) : null}
+
+              {asksWhoTheyAre ? (
+                <>
+                  <label className="ch-field">
+                    <span className="ch-label">Your name</span>
+                    <input
+                      className="ch-input"
+                      value={officerName}
+                      maxLength={OFFICER_NAME_MAX_LENGTH}
+                      onChange={(event) => setOfficerName(event.target.value)}
+                      placeholder="Jane Doe"
+                      autoComplete="name"
+                      required
+                    />
+                  </label>
+                  <label className="ch-field">
+                    <span className="ch-label">Your role</span>
+                    <input
+                      className="ch-input"
+                      list="club-officer-roles"
+                      value={officerRole}
+                      maxLength={OFFICER_ROLE_MAX_LENGTH}
+                      onChange={(event) => setOfficerRole(event.target.value)}
+                      placeholder="President"
+                      required
+                    />
+                    <datalist id="club-officer-roles">
+                      {OFFICER_ROLE_SUGGESTIONS.map((role) => <option key={role} value={role} />)}
+                    </datalist>
+                  </label>
+                </>
+              ) : null}
+
               {screen !== "edit" ? (
                 <label className="ch-check ch-span-2">
                   <input
@@ -398,7 +536,7 @@ export default function ClubFormModal({
             {firstScreen === "start" ? (
               <button type="button" className="ch-btn" onClick={() => setScreen("start")}>Back</button>
             ) : (
-              <button type="button" className="ch-btn" onClick={onClose}>Cancel</button>
+              <button type="button" className="ch-btn" onClick={closeSmoothly}>Cancel</button>
             )}
             <button type="submit" className="ch-btn ch-btn-primary" disabled={isSaving}>
               {isSaving ? "Saving…" : readSubmitLabel(screen)}
@@ -408,33 +546,7 @@ export default function ClubFormModal({
 
         {/* 9. "Is your club one of these?" pop-up */}
         {lookAlikeClubs.length > 0 ? (
-          <div className="ch-match-layer" role="alertdialog" aria-labelledby="club-match-title">
-            <div className="ch-match-card">
-              <span className="ch-sticker">Wait a sec</span>
-              <h3 id="club-match-title" className="ch-title">Is your club one of these?</h3>
-              <p className="ch-muted">
-                We already list these from the UM-Dearborn club directory. Claim yours instead of making a copy — you keep its followers.
-              </p>
-              {lookAlikeClubs.map((club) => (
-                <div key={club.id} className="ch-match-option">
-                  <div>
-                    <p className="ch-result-name">{club.name}</p>
-                    <p className="ch-result-meta">{club.shortName} · {club.category}</p>
-                  </div>
-                  {isClubClaimed(club) ? (
-                    <span className="ch-tag-claimed">Already on Devora</span>
-                  ) : (
-                    <button type="button" className="ch-btn ch-btn-small ch-btn-primary" onClick={() => pickDirectoryClub(club)}>
-                      Yes, that&apos;s us
-                    </button>
-                  )}
-                </div>
-              ))}
-              <button type="button" className="ch-btn" onClick={keepMyNewClub}>
-                No, mine is a different club
-              </button>
-            </div>
-          </div>
+          <LookAlikePopup lookAlikeClubs={lookAlikeClubs} onPick={pickDirectoryClub} onKeepMine={keepMyNewClub} />
         ) : null}
       </form>
     </div>

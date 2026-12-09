@@ -1,6 +1,8 @@
 // Club registration — lets student officers put their club "on Devora" so they can post for it.
 // Two ways in:
-//   1. Claim a club that is already in the directory (first officer to claim it becomes its manager)
+//   1. Claim a club that is already in the directory (first officer to claim it becomes its admin).
+//      No proof needed, but they must type the club's official name exactly as the directory lists it
+//      (full name or short name; case and punctuation don't matter) and give their own name and role.
 //   2. Register a brand-new club that isn't listed yet
 // Either way the student's uid goes into clubs/{clubId}.managerUids. Only managers can post or edit info.
 // Rules (firestore.rules → clubs): a club can only be claimed while it has no managers, info has length caps,
@@ -38,6 +40,16 @@ const CLUB_ID_MAX_LENGTH = 60;
 
 export const CLUB_CATEGORIES: ClubCategory[] = ["Professional", "Academic", "Social", "Competitive"];
 
+// Manipulate here: officer name / role caps (must match firestore.rules → clubInfoIsValid)
+export const OFFICER_NAME_MAX_LENGTH = 80;
+export const OFFICER_ROLE_MAX_LENGTH = 40;
+export const OFFICER_ROLE_SUGGESTIONS = ["President", "Vice President", "Treasurer", "Secretary", "Officer"];
+
+const NAME_MISMATCH_MESSAGE =
+  "That name doesn't match how this club is listed. Type the club's official name (or its short name) exactly as it appears.";
+const MISSING_OFFICER_NAME_MESSAGE = "Add your name so students know who runs the club.";
+const MISSING_OFFICER_ROLE_MESSAGE = "Add your role in the club (President, Treasurer…).";
+
 const ALREADY_CLAIMED_MESSAGE =
   "Someone already runs this club on Devora. If that's wrong, tell us on the Contact page.";
 
@@ -54,7 +66,35 @@ export type ClubInfoInput = {
   instagram: string;
 };
 
+// Who is claiming / registering the club (shown on the club page as "Run by …")
+export type ClubOfficerInput = {
+  officerName: string;
+  officerRole: string;
+};
+
 // ===== HELPER FUNCTIONS =====
+
+// "Society of Women Engineers (SWE)" -> "societyofwomenengineersswe" so case, spaces and punctuation don't matter
+function simplifyClubName(name: string): string {
+  return name
+    .slice(0, CLUB_NAME_MAX_LENGTH)
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/^the\s+/, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function checkOfficerInfo(officer: ClubOfficerInput): void {
+  if (!officer.officerName.trim()) throw new Error(MISSING_OFFICER_NAME_MESSAGE);
+  if (!officer.officerRole.trim()) throw new Error(MISSING_OFFICER_ROLE_MESSAGE);
+}
+
+function cleanOfficerInfo(officer: ClubOfficerInput): ClubOfficerInput {
+  return {
+    officerName: officer.officerName.trim().slice(0, OFFICER_NAME_MAX_LENGTH),
+    officerRole: officer.officerRole.trim().slice(0, OFFICER_ROLE_MAX_LENGTH),
+  };
+}
 
 // Trim every field, cap its length, and make the link safe (https only) — matches the rules' checks
 function cleanClubInfo(input: ClubInfoInput) {
@@ -112,10 +152,18 @@ export function isClubClaimed(club: Pick<Club, "managerUids"> | null): boolean {
  * @param existingClub - The club as the app shows it (it may not have a Firestore doc yet)
  * @returns Nothing; throws when someone already manages it
  */
-export async function claimExistingClub(existingClub: Club, uid: string, input: ClubInfoInput): Promise<void> {
-  // 1. Check the form
+export async function claimExistingClub(
+  existingClub: Club,
+  uid: string,
+  input: ClubInfoInput,
+  officer: ClubOfficerInput,
+  typedOfficialName: string
+): Promise<void> {
+  // 1. Check the form: the typed name must match the directory listing, and the officer must say who they are
+  if (!doesTypedNameMatchClub(typedOfficialName, existingClub)) throw new Error(NAME_MISMATCH_MESSAGE);
+  checkOfficerInfo(officer);
   checkClubInfo(input);
-  const cleanedInfo = cleanClubInfo(input);
+  const cleanedInfo = { ...cleanClubInfo(input), ...cleanOfficerInfo(officer) };
   const clubRef = doc(db, CLUBS_COLLECTION, existingClub.id);
 
   // 2. In one transaction: make sure nobody claimed it first, then write
@@ -153,10 +201,11 @@ export async function claimExistingClub(existingClub: Club, uid: string, input: 
  * Add a club that isn't in the directory yet. The student becomes its manager.
  * @returns The new club's id (for linking to its page)
  */
-export async function registerNewClub(uid: string, input: ClubInfoInput): Promise<string> {
+export async function registerNewClub(uid: string, input: ClubInfoInput, officer: ClubOfficerInput): Promise<string> {
   // 1. Check the form
+  checkOfficerInfo(officer);
   checkClubInfo(input);
-  const cleanedInfo = cleanClubInfo(input);
+  const cleanedInfo = { ...cleanClubInfo(input), ...cleanOfficerInfo(officer) };
 
   // 2. Pick an id from the name; add a short random tail if that id is taken
   const baseClubId = makeClubIdFromName(cleanedInfo.name) || "club";
@@ -181,6 +230,18 @@ export async function registerNewClub(uid: string, input: ClubInfoInput): Promis
     });
     return clubId;
   });
+}
+
+/**
+ * Does what the officer typed match the club's listed full name or short name?
+ * Case, spaces and punctuation are ignored ("acm" matches "ACM", "Society of Women Engineers" matches "society of women engineers").
+ */
+export function doesTypedNameMatchClub(typedName: string, club: Pick<Club, "name" | "shortName">): boolean {
+  const simplifiedTypedName = simplifyClubName(typedName);
+  if (!simplifiedTypedName) return false;
+  const matchesFullName = simplifiedTypedName === simplifyClubName(club.name);
+  const matchesShortName = simplifiedTypedName === simplifyClubName(club.shortName);
+  return matchesFullName || matchesShortName;
 }
 
 /**

@@ -374,7 +374,11 @@ service cloud.firestore {
         && (data.get('link', null) == null
           || (data.link is string && data.link.size() <= 300 && data.link.matches('https://.*')))
         && (data.get('instagram', null) == null
-          || (data.instagram is string && data.instagram.size() <= 60));
+          || (data.instagram is string && data.instagram.size() <= 60))
+        && (data.get('officerName', null) == null
+          || (data.officerName is string && data.officerName.size() <= 80))
+        && (data.get('officerRole', null) == null
+          || (data.officerRole is string && data.officerRole.size() <= 40));
     }
 
     function isClubManager(clubData) {
@@ -391,7 +395,7 @@ service cloud.firestore {
         && managerListIsJustMe()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'name', 'shortName', 'description', 'category', 'meetingFrequency', 'link', 'instagram',
-          'managerUids', 'registeredBy', 'registeredAt'])
+          'officerName', 'officerRole', 'managerUids', 'registeredBy', 'registeredAt'])
         && clubInfoIsValid(request.resource.data);
     }
 

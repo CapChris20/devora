@@ -6,7 +6,7 @@
 
 // ===== IMPORTS =====
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ImagePlus, X } from "lucide-react";
 
 import { auth } from "@/backend/firebase/start-firebase";
@@ -21,7 +21,9 @@ import {
 } from "@/backend/firebase/club-posts";
 import type { Club, ClubPostKind } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import { usePopupMotion } from "@/ui/shared/motion/gsap-motion";
 import { useActivityCenter } from "../ActivityCenterContext";
+import { CLUB_POPUP_PARTS } from "./ClubFormModal";
 import "./club-hub.css";
 
 // ===== NAMED CONSTANTS =====
@@ -68,6 +70,11 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
   const [alsoListOnEvents, setAlsoListOnEvents] = useState(true);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLFormElement>(null);
+  // Spring in on open; switching Event/Promo/Update replays the fields; closing drops away
+  const closeWithMotion = usePopupMotion(backdropRef, cardRef, kind, CLUB_POPUP_PARTS);
+  const closeSmoothly = () => closeWithMotion(onClose);
   const [errorMessage, setErrorMessage] = useState("");
   const [isPosting, setIsPosting] = useState(false);
 
@@ -77,11 +84,11 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
   // 1. Escape closes
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") closeWithMotion(onClose);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  }, [onClose, closeWithMotion]);
 
   // 2. Show a preview of the picked flyer (and free the preview when it changes)
   useEffect(() => {
@@ -121,7 +128,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
       const shouldListOnEvents = isEvent && alsoListOnEvents;
       if (shouldListOnEvents) await listOnCampusEvents(selectedClub);
       showToast(`Posted to ${selectedClub.shortName}`);
-      onPosted();
+      closeWithMotion(onPosted);
     } catch (thrownValue) {
       const readableMessage = thrownValue instanceof Error && !thrownValue.message.includes("permission")
         ? thrownValue.message
@@ -149,8 +156,9 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
   };
 
   return (
-    <div className={`ch-root ch-backdrop ${NB_FONT_CLASS_NAME}`} onClick={onClose}>
+    <div ref={backdropRef} className={`ch-root ch-backdrop ${NB_FONT_CLASS_NAME}`} onClick={closeSmoothly}>
       <form
+        ref={cardRef}
         className="ch-modal"
         role="dialog"
         aria-modal="true"
@@ -165,7 +173,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
             <h2 id="club-post-title" className="ch-title">New club post</h2>
             <p className="ch-muted">Shows on the Clubs tab for every student and on your club&apos;s page.</p>
           </div>
-          <button type="button" className="ch-close" aria-label="Close" onClick={onClose}>
+          <button type="button" className="ch-close" aria-label="Close" onClick={closeSmoothly}>
             <X size={22} strokeWidth={2.6} />
           </button>
         </header>
@@ -314,7 +322,7 @@ export default function ClubPostComposer({ managedClubs, startClubId, onClose, o
 
         {/* 9. Footer */}
         <footer className="ch-modal-foot">
-          <button type="button" className="ch-btn" onClick={onClose}>Cancel</button>
+          <button type="button" className="ch-btn" onClick={closeSmoothly}>Cancel</button>
           <button type="submit" className="ch-btn ch-btn-primary" disabled={isPosting || !selectedClub}>
             {isPosting ? "Posting…" : "Post it"}
           </button>

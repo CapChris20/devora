@@ -15,6 +15,7 @@ import { X, Calendar, Clock, MapPin, Link as LinkIcon, Tag } from "lucide-react"
 import type { ActivityEventTag } from "@/types/activity-center";
 import { useActivityCenter } from "../ActivityCenterContext";
 import { useTheme } from "@/ui/shared/theme/DarkLightMode";
+import { playPopupEntrance } from "@/ui/shared/motion/gsap-motion";
 
 // ===== TAG OPTIONS =====
 
@@ -109,6 +110,12 @@ export default function PostEventModal() {
       setErrorMessage(null);
       setTimeout(() => titleInputRef.current?.focus(), 60);
     }
+  }, [isPostEventModalOpen]);
+
+  // Spring the pop-up in and let each field rise in, one after another
+  useEffect(() => {
+    if (!isPostEventModalOpen || !backdropRef.current || !modalRef.current) return;
+    playPopupEntrance(backdropRef.current, modalRef.current, ".flex-col.gap-2");
   }, [isPostEventModalOpen]);
 
   // Handle escape key

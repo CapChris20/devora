@@ -18,6 +18,7 @@ import {
   type GroupMessageRecord,
 } from "@/backend/firebase/study-group-chat";
 import type { StudyGroup } from "@/types/activity-center";
+import { usePopNewestBubble, usePopupMotion } from "@/ui/shared/motion/gsap-motion";
 import "@/ui/messages/messages.css";
 import "./group-chat.css";
 
@@ -64,16 +65,22 @@ export default function GroupChatModal({ group, onClose }: GroupChatModalProps) 
   const [errorMessage, setErrorMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
   const threadRef = useRef<HTMLOListElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  // Sheet springs up, header/thread/composer rise in; new bubbles pop from the sender's side
+  const closeWithMotion = usePopupMotion(backdropRef, sheetRef, undefined, ".ms-chat-head, .ms-thread, .ms-composer");
+  usePopNewestBubble(threadRef, messages.length, ".ms-bubble");
+  const closeSmoothly = () => closeWithMotion(onClose);
   const myUid = auth.currentUser?.uid ?? "";
 
   // 1. Escape closes
   useEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") closeWithMotion(onClose);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  }, [onClose, closeWithMotion]);
 
   // 2. Live messages
   useEffect(() => {
@@ -111,8 +118,9 @@ export default function GroupChatModal({ group, onClose }: GroupChatModalProps) 
 
   // Rendered on <body> so the card's entrance animation (CSS transforms) can't trap the fixed pop-up
   return createPortal(
-    <div className="gc-backdrop" onClick={onClose}>
+    <div ref={backdropRef} className="gc-backdrop" onClick={closeSmoothly}>
       <section
+        ref={sheetRef}
         className="ms-root gc-sheet"
         role="dialog"
         aria-modal="true"
@@ -125,7 +133,7 @@ export default function GroupChatModal({ group, onClose }: GroupChatModalProps) 
             <p className="ms-chat-name">{group.course} · {group.topic}</p>
             <p className="ms-chat-sub">{group.members.length} {group.members.length === 1 ? "member" : "members"}</p>
           </div>
-          <button type="button" className="ms-back gc-close" aria-label="Close chat" onClick={onClose}>
+          <button type="button" className="ms-back gc-close" aria-label="Close chat" onClick={closeSmoothly}>
             <X size={20} />
           </button>
         </header>

@@ -20,6 +20,7 @@ import {
   type ContactMessageRecord,
 } from "@/backend/firebase";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
+import StaggerList from "@/ui/shared/motion/StaggerList";
 import "./contact.css";
 
 // ===== NAMED CONSTANTS =====
@@ -151,7 +152,7 @@ export default function ContactInboxScreen() {
       {errorMessage ? <p className="ct-error" role="alert">{errorMessage}</p> : null}
       {messages.length === 0 && !errorMessage ? <p className="ct-small">Inbox zero. Nothing new from students.</p> : null}
 
-      <div className="ct-inbox-list">
+      <StaggerList className="ct-inbox-list" itemSelector=".ct-inbox-card" itemCount={messages.length}>
         {messages.map((message) => (
           <InboxMessageCard
             key={message.id}
@@ -160,7 +161,7 @@ export default function ContactInboxScreen() {
             onDone={(messageId) => void markDone(messageId)}
           />
         ))}
-      </div>
+      </StaggerList>
     </section>
   );
 }

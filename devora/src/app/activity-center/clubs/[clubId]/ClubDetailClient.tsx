@@ -35,6 +35,7 @@ import type { Club, ClubFeedPost, ClubPost } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
 import ClubFormModal from "@/ui/activity-center/clubs/ClubFormModal";
 import ClubPostCard from "@/ui/activity-center/clubs/ClubPostCard";
+import StaggerList from "@/ui/shared/motion/StaggerList";
 import { readClubOfficialLink } from "@/ui/activity-center/clubs/club-official-link";
 import ClubPostComposer from "@/ui/activity-center/clubs/ClubPostComposer";
 import "@/ui/activity-center/clubs/club-hub.css";
@@ -337,6 +338,9 @@ export default function ClubDetailClient() {
             <span className="ch-sticker">{readOfficerSticker(amManager, isClaimed)}</span>
             <h2 className="ch-title">{readOfficerTitle(amManager, isClaimed, club.shortName)}</h2>
             <p className="ch-muted">{readOfficerText(amManager, isClaimed)}</p>
+            {club.officerName ? (
+              <p className="ch-run-by">Run by {club.officerName}{club.officerRole ? ` · ${club.officerRole}` : ""}</p>
+            ) : null}
           </div>
           <div className="ch-board-actions">
             {amManager ? (
@@ -353,7 +357,7 @@ export default function ClubDetailClient() {
                 className="ch-btn ch-btn-primary"
                 onClick={() => (currentUid ? setOpenModal("claim") : showToast("Sign in to claim this club"))}
               >
-                Claim this club
+                I&apos;m an admin of this club
               </button>
             ) : null}
           </div>
@@ -391,7 +395,7 @@ export default function ClubDetailClient() {
         </div>
 
         {clubFeedPosts.length > 0 ? (
-          <div className={`ch-root ch-posts ${NB_FONT_CLASS_NAME}`}>
+          <StaggerList className={`ch-root ch-posts ${NB_FONT_CLASS_NAME}`} itemSelector=".ch-post" itemCount={clubFeedPosts.length}>
             {clubFeedPosts.map((post) => (
               <ClubPostCard
                 key={post.id}
@@ -399,7 +403,7 @@ export default function ClubDetailClient() {
                 onDelete={amManager || post.authorUid === currentUid ? (postId) => void deleteFeedPost(postId) : undefined}
               />
             ))}
-          </div>
+          </StaggerList>
         ) : null}
 
         {posts.length > 0 ? (
@@ -482,5 +486,5 @@ function readOfficerTitle(amManager: boolean, isClaimed: boolean, shortName: str
 function readOfficerText(amManager: boolean, isClaimed: boolean): string {
   if (amManager) return "Events, promos and updates go to the Clubs tab and to everyone following you.";
   if (isClaimed) return "This club's officers post events, promos and updates on Devora. Follow to keep up.";
-  return "Claim this club to post events, promos and updates for every student on Devora.";
+  return "Lead this club? Say you're an admin — confirm its official name and your role — then post events, promos and updates for every student.";
 }

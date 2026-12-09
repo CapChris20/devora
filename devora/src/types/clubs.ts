@@ -39,6 +39,9 @@ export type Club = {
   // Student officers who registered/claimed the club on Devora. Only they can post for it.
   managerUids?: string[];
   instagram?: string;
+  // The officer who claimed/registered it, shown as "Run by Jane Doe · President"
+  officerName?: string;
+  officerRole?: string;
 };
 
 // What a club post is for: a quick note, an event (date/time/place), or a promo (recruiting, merch, signups)

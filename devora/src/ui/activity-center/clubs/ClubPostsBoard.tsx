@@ -17,6 +17,7 @@ import { fetchClubsIManage } from "@/backend/firebase/club-registration";
 import type { Club, ClubFeedPost, ClubPostKind } from "@/types/clubs";
 import { NB_FONT_CLASS_NAME } from "@/ui/shared/design-law/nb-fonts";
 import ClubFormModal from "./ClubFormModal";
+import StaggerList from "@/ui/shared/motion/StaggerList";
 import ClubPostCard from "./ClubPostCard";
 import ClubPostComposer from "./ClubPostComposer";
 import "./club-hub.css";
@@ -144,11 +145,11 @@ export default function ClubPostsBoard({ directoryClubs, onClubsChanged }: ClubP
 
       {/* 6. Posts, or an empty state that tells officers what to do */}
       {visiblePosts.length > 0 ? (
-        <div className="ch-posts">
+        <StaggerList className="ch-posts" itemSelector=".ch-post" itemCount={posts.length}>
           {visiblePosts.map((post) => (
             <ClubPostCard key={post.id} post={post} onDelete={canDeletePost(post) ? (postId) => void deletePost(postId) : undefined} />
           ))}
-        </div>
+        </StaggerList>
       ) : (
         <div className="ch-empty">
           <h3 className="ch-title">{posts.length > 0 ? "Nothing in this filter yet" : "No club posts yet"}</h3>

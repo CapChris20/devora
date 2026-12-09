@@ -36,6 +36,7 @@ import {
 } from "@/backend/firebase";
 import { NbCard, NbLinkButton } from "@/ui/shared/design-law/nb-parts";
 import PushNotificationPrompt from "@/ui/shared/notifications/PushNotificationPrompt";
+import { usePopNewestBubble } from "@/ui/shared/motion/gsap-motion";
 import "./messages.css";
 
 // ===== NAMED CONSTANTS =====
@@ -222,6 +223,8 @@ export default function MessagesScreen() {
   const typingConversationIdRef = useRef("");
   // Ticks so "typing…" disappears on its own once a ping goes stale
   const [nowMs, setNowMs] = useState(() => Date.now());
+  // New messages pop in from the sender's side (GSAP)
+  usePopNewestBubble(threadRef, messages.length, ".ms-bubble");
 
   // 1. Sign-in → live inbox → open the ?with= chat if there is one
   useEffect(() => {
