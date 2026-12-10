@@ -9792,13 +9792,9 @@ html[data-theme="light"],
   /* Manipulate here: row gap, column gap. Cards carry ~10px hard shadows, so gaps need to clear them */
   gap: 28px 24px;
   grid-template-columns: 1fr;
-  overflow-y: auto;
-  max-height: calc(100vh - 160px);
-  /* A scrolling box clips anything outside it. Each card's outline sits 2px outside the card
-     (and lifts 2px more on hover), so the top and left need room or the corners look cut off.
-     The negative margin pulls the grid back so cards still line up with the toolbar above. */
-  padding: 8px 14px 24px 8px;
-  margin: -8px 0 0 -8px;
+  /* No inner scroll box: the grid grows with its cards and the whole page scrolls (one scrollbar).
+     Bottom room so the last row's hard shadows don't touch the page edge. */
+  padding-bottom: 32px;
 }
 
 @media (min-width: 600px) {
