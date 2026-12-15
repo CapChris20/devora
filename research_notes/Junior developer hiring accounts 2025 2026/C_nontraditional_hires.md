@@ -6,10 +6,72 @@
 - 2026-12-14: WebFetch of https://www.reddit.com/r/csMajors/search/?q=%22low+GPA%22+offer&restrict_sr=1&sort=top&t=year -> tool error "unable to fetch from www.reddit.com". FAILED.
 - 2026-12-14: plain curl (no custom User-Agent) to www.reddit.com/r/csMajors/search.json -> HTTP 403; www.reddit.com/r/csMajors/top.json -> HTTP 403; www.reddit.com thread .json -> HTTP 403. FAILED.
 - 2026-12-14: plain curl to old.reddit.com/r/csMajors/search -> HTTP 302 redirect to old.reddit.com/login/?reason=lor2 (login wall). Not followed (read-only, no login). FAILED.
-- Conclusion: Reddit (all subreddits, search pages, thread pages, .json) is not readable from this environment without spoofing/logging in/mirrors, all of which are prohibited. Reddit threads found via WebSearch are listed under "Found but not opened" and NOT counted.
+- Conclusion: Reddit (all subreddits, search pages, thread pages, .json) is not readable from this environment without spoofing/logging in/mirrors, all of which are prohibited. Reddit threads found via WebSearch are listed under "Found but not opened" and NOT counted. Coordinator confirmed (2 other researchers): Reddit blocked by every allowed route; switched to HN, DEV Community, Blind.
+- WebSearch results for Reddit phrases returned mostly third-party Reddit mirrors (redlib.*, *.hf.space, lr.in.psf.lt) - NOT opened (prohibited).
+- Hacker News: Algolia API (hn.algolia.com/api/v1/search, /items/ID) via plain curl -> HTTP 200. WORKS. Note: "&numericFilters=created_at_i>..." must be URL-encoded (%3E) or returns HTTP 400.
+- DEV Community: dev.to/search/feed_content returned empty results ({"result":[]}) -> FAILED. Public API dev.to/api/articles?tag=X&per_page=1000&page=N WORKS (occasional "Retry later" rate limit; retried with sleeps). Pulled tags: career (pages 1-31, back to 2025-04-19), selftaught, bootcamp, firstjob, jobsearch, codenewbie, hired, juniordeveloper, junior, newgrad, jobhunting, jobs, careerchange, careeradvice, techcareers, interview, 100daysofcode, womenintech. Filtered titles with a first-person-hire regex, then opened each candidate via dev.to/api/articles/ID (full body_markdown) + dev.to/api/comments?a_id=ID.
+- freeCodeCamp forum (Discourse): forum.freecodecamp.org/search.json?q=... "after:2025-01-01" WORKS (HTTP 200).
+- Blind: WebFetch of teamblind.com/search/gpa loaded a list of titles without login (previews truncated with "Read more").
 
 ## Accounts (counted - each opened and read)
-- (in progress)
+
+### C1 - dj29 (DEV Community)
+- Link: https://dev.to/dj29/how-i-got-a-job-offer-as-a-fresher-in-an-ai-fearing-market-without-leetcode-or-club-leaderships-2gig
+- Post date: 2026-08-20 | Source: DEV Community (dev.to) | Username: dj29 | Found via: dev.to API tag=career, title filter
+- Thread title: "How I Got a Job Offer as a Fresher in an AI-Fearing Market — Without LeetCode or Club Leaderships on My Resume"
+- Role: fresher job offer (exact title not stated) | Company: Simform (company type: not stated in post) | Location: India (campus placement; "atleast in India" in author's comment)
+- GPA: CPI 8.28 on a 10-point scale (dipped 8.52 -> 8.13 in sem 4) - not a sub-3.0 case | School type: B.Tech college (tier not stated)
+- LeetCode-style interviews: yes - "once I cleared the DSA round for the first time" (round 2 was DSA); his non-traditional angle is no LeetCode profile/no club leadership on resume
+- Channel: other (on-campus placement drive; "Simform came to campus on a Saturday"; TPO told him to stop sitting for drives)
+- Applications/interviews: ~300 competitors for on-campus placements; counts of own applications not stated
+- Stack: not stated for job; portfolio projects in MERN (ShelfTalk), Flutter, .NET
+- How hired (own words, paraphrased closely): Resume kept getting filtered out until he added a DEV/GitHub "Finish-Up-A-Thon" Top 10 of 500+ placement and a DEV Trusted Member badge; "With just two changes to my resume, it started getting shortlisted," then cleared DSA, tech and HR rounds at Simform's campus drive.
+- Credits: projects + hackathon/challenge win + community recognition on DEV ("It was proof — projects, a win, a badge"); professor's advice to hide a bad internship
+- Quote: "So was it LeetCode? No."
+- Hire year: 2026 (placement season; post Aug 2026)
+
+### C2 - stevengdev (DEV Community)
+- Link: https://dev.to/stevengdev/from-automotive-technician-to-junior-software-developer-my-4-year-coding-journey-1bp4
+- Post date: 2026-10-15 | Source: DEV Community | Username: stevengdev | Found via: dev.to API tag=careerchange/career, title filter
+- Thread title: "From Automotive Technician to Junior Software Developer: My 4+ Year Coding Journey"
+- Role: Junior Developer | Company: Joy of Coding Academy (his own coding academy; company type not stated) | Location: not stated
+- GPA: not stated | School type: bootcamp (Freemote freelance web-dev bootcamp, then Joy of Coding Academy from Nov 2023); career changer from automotive technician
+- LeetCode-style interviews: not stated
+- Channel: other (internal application at his academy after ~6-month internship there - closest to internship return offer)
+- Applications/interviews: not stated | Stack: not stated (Git branches/PRs mentioned)
+- How hired: After an internship at the academy where he worked tickets, PRs and code reviews on two projects, "My application for the Junior Developer position within the Joy of Coding Academy was approved." He notes he has NOT yet landed an external junior job.
+- Credits: persistence over 4+ years; internship giving real workflow experience
+- Quote: "slow progress is still progress."
+- Hire year: 2026. CAVEAT: internal role at his own training provider, not an external employer.
+
+### C3 - infoinlet1 (DEV Community)
+- Link: https://dev.to/infoinlet1/how-i-landed-a-dev-job-with-no-degree-4b74
+- Post date: 2026-10-20 | Source: DEV Community | Username: infoinlet1 | Found via: dev.to API tag=career, title filter
+- Thread title: "How I landed a dev job with no degree"
+- Role: "a job writing software" (title not stated) | Company type: not stated | Location: not stated
+- GPA: not stated | School type: no degree; self-taught + "enough of a bootcamp to get a bootcamp line on my résumé"
+- LeetCode-style interviews: not stated ("Not one interviewer asked about my LeetCode")
+- Channel: not stated | Applications/interviews: not stated ("I got rejected by plenty of" automated filters)
+- Stack: not stated (built a booking tool for a small business)
+- How hired: Certificates/LeetCode/bootcamp line "got me nothing"; what worked was a live booking tool for a small business - in the interview he told the story of fixing a real double-booking race condition, "and I watched the question evaporate."
+- Credits: shipping a real app used by a stranger and keeping it running ("war stories"), not substitute credentials
+- Quote: "a degree is not the thing employers want."
+- Hire year: NOT STATED/UNCLEAR ("I've had one for a while now") - may predate 2025. CAVEAT: highly formulaic writing ("The rule:" callouts); author posts many generic career articles - treat as lower-confidence.
+
+### C4 - rich_park (DEV Community; two posts, counted once)
+- Links: https://dev.to/rich_park/self-taught-no-bootcamp-first-dev-job-exactly-what-i-did-db9 (2025-08-02) and https://dev.to/rich_park/i-got-my-first-dev-job-i-was-not-ready-4171 (2025-07-19)
+- Post date: 2025-08-02 (how-hired post) | Source: DEV Community | Username: rich_park | Found via: dev.to API tag=career + WebSearch (site dev.to)
+- Thread title: "Self-Taught, No Bootcamp, First Dev Job: Exactly What I Did"
+- Role: first dev job (title not stated) | Company type: big tech? NO - post says "Big corporate IT company" -> closest category: not stated (big corporate IT company) | Location: not stated (was learning English alongside JavaScript)
+- GPA: not stated | School type: self-taught, no bootcamp ("I couldn't afford it")
+- LeetCode-style interviews: yes ("Technical rounds hit next. Algorithms. Data structures."; drilled LeetCode)
+- Channel: cold apply ("Hundreds of applications. Silence.")
+- Applications/interviews: "Hundreds of applications"; "around forty interviews" before recognizing patterns; offer "Almost two years in"
+- Stack: JavaScript (company used Kafka/Lambda per his first-job post)
+- How hired: Padded his resume ("framed my self-study as 'experience'") which "got me callbacks," learned recruiter language, drilled DSA patterns daily with pen and notebook, applied in focused waves adjusting resume every two weeks.
+- Credits: resume padding (explicitly "not advice"), DSA pattern drills, recruiter language, Discord communities; "Projects rarely get you hired."
+- Quote: "Almost two years in, I got my first offer."
+- Hire year: UNCLEAR - July 2025 post says it took him "a year" to learn to give standup updates, implying the hire was ~2024 or earlier.
 
 ## Found but not opened (NOT counted)
 - (in progress)
