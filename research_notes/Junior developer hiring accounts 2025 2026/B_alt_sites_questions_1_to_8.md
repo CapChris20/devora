@@ -4,7 +4,7 @@
 
 Research date: 2026-12-14/15. Window: 2025-01-01 to 2026-12-14. Notes written incrementally.
 
-_Work in progress._
+_Status: complete (36 thread records: 26 HN, 6 DEV, 4 Blind). Records are grouped by question below. Q2 and the extra DEV/Blind records for Q1, Q3, Q7 and Q8 come after the HN block. The tally and methods are at the end._
 
 ## Incremental log (raw; consolidated records follow below)
 - 2026-12-14: HN Algolia search API works (curl). news.ycombinator.com item pages work with plain curl (used only to get the on-page order of top-level comments and the on-page points/comment counts).
@@ -300,3 +300,83 @@ Blind note: Blind posts were read with WebFetch (no login). Plain curl gets HTTP
 - Hopeful: none. Pessimistic: "Nope" — Google / yoshka, thread link above
 - Data: no statistics visible; only the linked vendor blog.
 - COI: **yes, poster**. The link goes to FinalRound AI, which sells Interview Copilot, AI Mock Interview, Resume Builder, Auto Apply and a Recruiters Hotline. The username "Newjobai" suggests a promotional account [inferred].
+
+**Q1-2. Blind — "Frontend is cooked, is full-stack next?"**
+- Link: https://www.teamblind.com/post/frontend-is-cooked-is-full-stack-next-jaz4elhi | Date: 2026-10-13 [year inferred; the search tool called it "about 62 days old", which is consistent] | Poster: Mercari / vp-soon | Counts: raw "33766,570", probably 33 likes / 76 comments / 6,570 views [inferred] | Login wall: yes, partial
+- Post (paraphrase): AI now does most frontend implementation, so FE engineers are moving to full stack. Should people aim for deep backend expertise instead?
+- Mood: doom (top comment, 90 likes, says backend is even easier for agents; another says only nepotism is job security; one pushback about hard problems).
+- Hopeful: "Some things are just hard. Like serving git at scale." — Meta / mzberg (16 likes), thread link above
+- Pessimistic: "Most backend is even easier for agents." — GitHub / hubscrub (90 likes), thread link above
+- Data: no data cited. COI: none apparent (one comment says "Try Fable 5.1" without context).
+
+**Q1-3. DEV — "The Software Industry is "Cooked" !"** (low engagement)
+- Link: https://dev.to/dehemi_fabio/the-software-industry-is-cooked--f7p | Date: 2025-05-26 | Poster: dehemi_fabio | Reactions/Com: 4 / 2 (1 top-level + 1 reply)
+- Post: "the golden age you've been sold is rapidly dimming" (AI, outsourcing and oversupply).
+- Mood: the only reply pushes back, so hopeful/skeptical (n=1).
+- Hopeful: "That sounds pretty unrealistic." — member_ecce283e, https://dev.to/member_ecce283e/comment/2o4n0
+- Pessimistic (post): "the golden age you've been sold is rapidly dimming" — https://dev.to/dehemi_fabio/the-software-industry-is-cooked--f7p
+- Data: **cited without sources** [Unverified]: Salesforce engineers "up to 30% more done"; IT outsourcing market "nearing $617 billion in 2024", "projected to exceed $800 billion by 2029"; "64% of IT leaders globally are now outsourcing development". No links in the post.
+- COI: none apparent (profile links a personal portfolio).
+
+Q1 coverage: 3 records, but none is strictly about "full stack" being cooked. Q1-1 is about tech stacks generally, Q1-2 asks whether full stack is "next" after frontend, and Q1-3 is about the whole software industry. On HN, no on-topic "full stack cooked" thread exists in the window.
+
+## Article checks for link posts (the linked page was opened, 2026-12-14)
+- **Q8-1 Relocate.me Substack** (https://relocateme.substack.com/p/the-tech-relocation-job-market-is, published 2026-04-10 per page metadata). Cites: "The CompTIA 2026 State of the Tech Workforce report projects net tech employment growing by 1.9% this year, with software development roles up 2.6%". Also "Indeed job posting data ... developer listings up roughly 2-4% month over month". Its own "analysis of 4,815 relocation-friendly tech roles". USCIS "roughly 780,000 registrations for 85,000 slots in the FY2025 cycle". The Substack's metadata shows paid plans ("1:1 Advisory", payments enabled), which **confirms a commercial interest**. Note: HN commenter booleandilemma's line "A market with 10% more jobs but 2-5x times more candidates isn’t a better market, it’s a harder one wearing a better outfit" is copied word for word from this article, without saying so.
+- **Q8-3 Łukasz Madoń page** (https://lukasz-madon.github.io/hacker-news-monthly-top-level-comments/, "Written on November 3, 2025", updated March and June 2026). Data: top-level comment counts for HN "Who is hiring?" and "Who wants to be hired?" threads 2015-2025, set against the Effective Federal Funds Rate. Also the LinkedIn Workforce Report hiring-rate index (US; indexed to 2016 average): "Technology, Information and Media" Jan 2026 0.89 (+0.7% YoY) and "Professional Services" 0.85 (-5.0%). Conclusion: "a meaningful recovery is unlikely before 2027"; the March 2026 update says "The picture hasn’t materially improved."
+- **Q8-4 Cory Althoff essay** (https://coryalthoff.com/essays/tech-job-market-best-shape-in-years, dated November 12, 2026; subtitle "Unless you write code for a living"). It repeats Lenny Rachitsky's State of the Tech Job Market claim. It says "software engineering jobs have plateaued, and entry-level software engineers are getting hit the hardest". It says hardware engineering openings recently doubled and PM openings are "at their highest in nearly four years". It cites "According to TrueUp, open marketing and growth jobs at tech companies are up 61% from their low", and says recent CS grads have higher unemployment than art history majors (source not named in the text read). The essay plugs his own newsletter ("in this newsletter"), which confirms the COI.
+- **Q4-1 molily.de "web-dev-education"**: opened. No statistics found by a number/percent scan; it is an essay about the economics of web-dev teaching. So no data cited.
+- Not opened: Washington Post (Q6-3, paywall), newsletter.chainofthought.show (Q5-2), building138.com (Q5-3), deadneurons.substack.com (Q5-5), lordtoots.bearblog.dev (Q6-5), Lenny's Newsletter "State of the tech job market: late 2026".
+
+## Opened but not counted
+- HN 50555002 (web dev to embedded; off-topic), HN 49466597 (web dev to medicine; off-topic), HN 44110943 "Is the job market for software developers collapsing?" (2025-05-27, 26/19; read; dropped to keep Q7 at its cap), HN 50477772 / 50448993 (Lenny's "State of the tech job market: late 2026"; 1-2 comments each).
+- DEV "Is "Vibe Coding" Ruining My CS Degree?" — https://dev.to/maame-codes/is-vibe-coding-ruining-my-cs-degree-3m3 (2025-12-18, 119 reactions / 64 comments; first 8 read). It is about learning, not career doom, and Q6 was full. One comment: "definitely ruining your degree + career" (abdullahjan, https://dev.to/abdullahjan/comment/334pj). Another: "Pretty sure this whole post is AI generated" (nelsonfigueroa).
+- Out of date window (excluded): Blind "Is the job market getting any better?" (https://www.teamblind.com/post/is-the-job-market-getting-any-better-2ty0ramc, Jun 17, 2024); DEV "AI is a Loom" (mor10, 2023-09-28); DEV "Is the Full Stack Engineer Dead?" (justanothertechlead, 2024-10-31); DEV "The Front-End Development we're used to is dying" (misterion96, Feb 2024 per search tool).
+
+## Found but NOT opened (not counted; URL + title only)
+- HN: https://news.ycombinator.com/item?id=50620169 "Ask HN: Is a college degree still necessary for a programmer?" (fetched but not read); https://news.ycombinator.com/item?id=48403614 "Ask HN: High school student – is learning programming still worthwhile?"; https://news.ycombinator.com/item?id=49802417 "Ask HN: Should we still learn coding?"; https://news.ycombinator.com/item?id=48261753 "There's Never Been a Better Time to Study Computer Science"; https://news.ycombinator.com/item?id=48077790 "Ask HN: Is the job market actually bad or just different?"; https://news.ycombinator.com/item?id=50102558 "Ask HN: How are you navigating the current tech job market?"; https://news.ycombinator.com/item?id=50118474 "Ask HN: Thoughts on hiring junior engineers in 2026?"; https://news.ycombinator.com/item?id=50723971 "Ask HN: Why is coding "solved", but AI hasn't conquered the software world yet?"; https://news.ycombinator.com/item?id=48136029 "Front end isn't dead, but your focus needs to change" (0 comments).
+- Blind: https://www.teamblind.com/post/is-backend-dying-olxxyu52 ; https://www.teamblind.com/post/what-do-roles-for-ui-engineers-look-like-now-i1giuhhs ; https://www.teamblind.com/post/front-end-vs-back-end-0kqocwhz ; https://www.teamblind.com/post/did-the-job-market-improve-7ar77ahi ; https://www.teamblind.com/post/is-tech-job-market-getting-better-hrorvb6m ; https://www.teamblind.com/post/when-will-the-job-market-improve-zsni7mnf ; https://www.teamblind.com/post/tech-jobs-back-gaujtmi8 ; https://www.teamblind.com/post/job-market-is-getting-better-ok0ctshw ; https://www.teamblind.com/post/2025-vs-2026-job-market-2cfvensg ; https://www.teamblind.com/post/is-the-job-market-improving-0dtkk7rl ; https://www.teamblind.com/post/job-markett-is-back-bk2x6bee ; https://www.teamblind.com/post/hows-the-job-market-compared-to-last-year-7yxrzslr ; https://www.teamblind.com/post/when-will-dev-market-improve-for-entry-level-hrd0hiua ; https://www.teamblind.com/post/software-engineering-is-so-cooked-by-ai-sstzojbm ; https://www.teamblind.com/post/software-engineering-is-profoundly-over-skfekvko ; https://www.teamblind.com/post/lets-be-real-99-engineers-are-cooked-xvwuyubj ; https://www.teamblind.com/post/engineers-in-tech-are-cooked-with-claude-e0l8sjbb
+- DEV (metadata only via API, body/comments not read): https://dev.to/sylwia-lask/were-building-ai-to-replace-ourselves-whats-the-plan-4oll "We're Building AI to Replace Ourselves. What's the Plan?" (2026-11-04, 240 reactions / 220 comments — the most-engaged DEV post found on Q5's theme); https://dev.to/thebitforge/everyone-is-building-ai-to-replace-developers-nobody-is-building-the-plan-for-what-comes-after-4a5o (2026-11-09, 79/38); https://dev.to/james_anderson_h/not-the-end-but-a-shift-how-ai-is-pushing-computer-science-toward-deeper-engineering-47mk (2026-10-28, 39/25); https://dev.to/elshadhu/vibe-coding-fundamentals-and-the-new-job-market-reality-53f1 (2026-04-21, 46/24); https://dev.to/daniel_possiblekwabi_b57/are-you-doomed-learning-coding-in-the-ai-era-33b4 (2026-02-06, 12/13); https://dev.to/dustinmyers/the-frontend-developer-is-dead-and-thats-good-1f43 (2026-02-25, 18/2); https://dev.to/ahmedamirdev/is-frontend-dead-the-evolution-you-cant-ignore-4np6 (2025-11-20, 2/1); https://dev.to/ryo_suwito/the-great-developer-extinction-event-15kl (2025-08-23, 2/2); https://dev.to/kodatolye/ai-didnt-kill-web-development-it-changed-it-np1 (2026-05-15, 2/0); https://dev.to/charliemorrison/the-developer-job-market-just-changed-here-is-what-the-data-says-1l96 (2026-04-29, 0/0); https://dev.to/merbayerp/is-software-engineering-dead-2emk (2026-06-07, 1/0); https://dev.to/dang-w/software-engineering-isnt-dead-ehn (2026-02-06, 0/0). DEV "Software Developer Job Market Recovery: What the Data Shows in 2026" (pooyagolchian) returned 404 from the API (likely removed).
+
+---
+# PER-QUESTION TALLY
+
+Mood = overall mood of the top comments as recorded. "Mixed" includes several I marked doom-leaning (Q7-1, Q7-2, Q8-1). "Real data" = the post, linked article or a top comment cites a named, checkable source with figures. Unsourced figures are counted separately.
+
+| Q | Records (site) | Hopeful | Doom | Mixed | Real data cited | Unsourced figures only |
+|---|---|---|---|---|---|---|
+| Q1 full stack cooked | 3 (HN 1, Blind 1, DEV 1) | 1 | 1 | 1 | 0 | 1 (DEV Q1-3) |
+| Q2 full stack dead | 3 (DEV 3) | 0 | 1 | 2 | 0 | 0 |
+| Q3 frontend dead | 4 (HN 2, DEV 1, Blind 1) | 1 | 1 | 2 | 0 | 0 |
+| Q4 web dev dying | 3 (HN 3) | 0 | 0 | 3 | 0 | 1 (Q4-3; Boot.dev revenue self-report in Q4-1 not counted as data) |
+| Q5 SWE doomed | 5 (HN 5) | 2 | 0 | 3 | 0 | 0 |
+| Q6 CS doomed | 5 (HN 5) | 2 | 0 | 3 | 1 (Q6-3 WaPo enrollment article; not opened, figures not checked) | 1 (Q6-1 tuition costs) |
+| Q7 job market better | 7 (HN 5, DEV 1, Blind 1) | 0 | 3 | 4 | 3 (Q7-2 CompTIA link; Q7-3 hnhiring.com link; Q7-5 HN WWTBH count gist) | 2 (Q7-3 "LinkedIn ~18%" claim; Q7-7 Blind forecast) |
+| Q8 market recovering 2026 | 6 (HN 5, Blind 1) | 0 | 2 | 4 | 4 (Q8-1 CompTIA/Indeed/USCIS; Q8-2 FRED Indeed index; Q8-3 LinkedIn Workforce Report + HN counts; Q8-4 TrueUp via Lenny's) | 0 |
+| **Total** | **36 (HN 26, DEV 6, Blind 4)** | **6** | **8** | **22** | **8** | **5** |
+
+Shortfalls: Q1 and Q2 have no strongly on-topic HN thread, and Q2 relies on 3 DEV posts, one of which has almost no discussion. Q4 has only 3 on-topic threads, all HN with low engagement apart from Q4-1, which is about web-dev *education*. No Blind thread was opened for Q2, Q4, Q5 or Q6.
+
+Patterns (inference, from the records above):
+- "Is X dead / cooked" threads (Q1-Q6) are mostly mixed or hopeful in the top comments on HN and DEV. The common line is "the role is changing, not dying; mediocre/CMS/CRUD work is at risk". Blind is gloomier (Q1-2, Q3-4).
+- "Is the market better / recovering" threads (Q7-Q8) are where the doom is. Not one of the 13 records has hopeful top comments overall. Firsthand reports describe long searches, falling response rates, and a "bloodbath" for juniors (Q7-1).
+- The only real data sits in Q7-Q8, and it points both ways. Modest posting growth: CompTIA projects software development roles up 2.6% for 2026, and Indeed developer listings are up 2-4% month over month (Q8-1). Against that: no recovery to 2022 levels (Q8-3), Indeed postings were still falling about 10% a year as of May 2025 (Q8-2), and HN "Who wants to be hired" comment volume was at a record high in Q4 2026 (Q7-5).
+- The most upbeat recovery framings come from sources with something to sell. Q8-1 is Relocate.me's paid-advisory Substack. Q8-4 is a book author plugging his newsletter, though his own essay says SWE jobs "plateaued". Q8-6 is a FinalRound AI blog posted by "Newjobai". Q4-1's top comments come from EdTech founders.
+
+---
+# METHODS: what worked and what failed
+
+Worked:
+- HN Algolia search API (`/api/v1/search` and `/search_by_date`, `tags=story` / `ask_hn`, `numericFilters=created_at_i>1735689600`) with plain curl. HN Algolia items API (`/api/v1/items/ID`) for full post and comment text, authors and dates. news.ycombinator.com item pages with plain curl, used only for the order of top-level comments and the on-page points and comment counts. HN Algolia users API for bios (COI checks).
+- DEV public API with curl's default client: `/api/articles/USER/SLUG` (metadata and body), `/api/comments?a_id=ID` (comment tree, chronological), and `/api/articles?tag=T&top=715&per_page=1000` for 13 tags to rank posts by comments and reactions. The ranking was the best way to find DEV's most-engaged threads.
+- Blind via WebFetch: posts and the first visible comments render without login.
+- WebSearch with `site:teamblind.com` / `allowed_domains: teamblind.com` and `site:dev.to` to discover threads.
+- Plain curl on linked articles (Substack, GitHub Pages, personal sites) to check cited data.
+
+Failed or limited:
+- DEV API with Python urllib's default client: HTTP 403 "Forbidden Bots". Switching to curl's own default client worked. No User-Agent was faked.
+- DEV site search JSON (`/search/feed_content`) returned empty results.
+- Blind with plain curl: HTTP 403 block page, accepted and not bypassed. Blind's "Sign up for free to see all comments" wall: only visible comments were read, and I did not log in. Blind shows no labeled vote, comment or view counts (the splits above are inferred), no per-comment links, and no year on current-year dates (inferred).
+- The WebFetch summarizer will not return long verbatim text, so Blind quotes are short fragments and could not be checked character by character.
+- HN ranks comments by an undisclosed score, so "top" = page order. DEV's API gives no "top" sort, so "top" there = chronological.
+- Washington Post (Q6-3) is paywalled and was not opened. Several linked newsletters were not opened because of the tool budget.
+- Reddit was not attempted (per instructions; see sibling file B_questions_1_to_8.md).
