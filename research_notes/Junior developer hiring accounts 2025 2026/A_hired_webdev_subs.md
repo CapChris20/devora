@@ -48,3 +48,55 @@ No reddit.com thread from r/webdev, r/reactjs, r/learnprogramming, r/Frontend or
 - I cannot say which subreddits yield more success posts. That includes the coordinator's expectation that r/ExperiencedDevs yields few; it is untested, not confirmed.
 - I cannot confirm the dates, titles, posters or content of the two "found but not opened" threads, and none of their numbers (applications, interviews) can be used. Treat them all as [Unverified].
 - To close the gap, someone needs to (a) open the 110 search URLs logged above in an ordinary browser session, or (b) use a sanctioned Reddit API access path approved by the user. Neither was allowed within this task's constraints.
+
+## Key question (pivot, per coordinator 2026-12-15): first-person "got my first dev job" accounts on DEV Community (dev.to), 2025-01-01 to 2026-12-14
+
+Reddit was blocked by every allowed route (details above), so the coordinator moved this researcher to DEV Community. The method: DEV public API tag listings, filtered to the date window and screened by title and description; WebSearch with site:dev.to; then each article opened through `https://dev.to/api/articles/ID` (full body_markdown), with its comments read through `https://dev.to/api/comments?a_id=ID`. Field rules are unchanged: quotes are exact, and "not stated" means the post does not say.
+
+### Cited Findings (entries saved as confirmed)
+
+#### D1. chiragagg5k (Chirag Aggarwal)
+- Link: [https://dev.to/chiragagg5k/from-student-to-full-time-platform-engineer-at-appwrite-49ci](https://dev.to/chiragagg5k/from-student-to-full-time-platform-engineer-at-appwrite-49ci) | Date: 2025-06-21 (API published_at 2025-06-21T14:52:08Z) | Site/tag: DEV, #career | Username: chiragagg5k
+- Title: "From student to full-time Platform Engineer at Appwrite"
+- Role: full-time Platform Engineer, offered after 6 months as an Engineering Intern while still at university ("while still being in University for another year")
+- Company type: not stated. The post calls it "a fully remote OSS company".
+- Location: not stated (fully remote)
+- How got the interview: internship return offer. The internship itself came from an opening he saw on a Discord server and applied to, which was a cold apply.
+- # applications: not stated | # interviews: not stated (section titled "The Interview(s)")
+- LeetCode-style: not stated. He notes the first round was "a direct meeting" rather than the usual assignment.
+- Stack: PHP (Appwrite backend, new to him), SDKs, CLI, OAuth adapters, open source
+- What he thinks got him hired: the internship output ("200+ PRs merged in the Appwrite organization's repositories") and cramming the PHP codebase after an interviewer questioned his lack of PHP
+- Quote: "just got offered a full-time position as a Platform Engineer"
+- Comments (15): mostly congratulations, e.g. atharvadeosthale: "Congrats Chirag on joining full-time!"
+- Discovery: DEV API tag listing (career, top=715)
+
+#### D2. rich_park (Rich Park): two posts, counted once
+- Links: [https://dev.to/rich_park/i-got-my-first-dev-job-i-was-not-ready-4171](https://dev.to/rich_park/i-got-my-first-dev-job-i-was-not-ready-4171) (2025-07-19) and [https://dev.to/rich_park/self-taught-no-bootcamp-first-dev-job-exactly-what-i-did-db9](https://dev.to/rich_park/self-taught-no-bootcamp-first-dev-job-exactly-what-i-did-db9) (2025-08-02) | Site/tags: DEV, #webdev #beginners #career | Username: rich_park
+- Titles: "I Got My First Dev Job. I Was Not Ready." / "Self-Taught, No Bootcamp, First Dev Job: Exactly What I Did"
+- Role: first dev job; the exact title is not stated. Self-taught, no degree, no bootcamp.
+- Company type: big tech. The post says only "Big corporate IT company", so the classification is approximate.
+- Location: not stated
+- How got the interview: cold apply ("Hundreds of applications"; padding his résumé "got me callbacks")
+- # applications: "Hundreds of applications" | # interviews: "around forty interviews"
+- LeetCode-style: yes ("Technical rounds hit next. Algorithms. Data structures."; he drilled LeetCode "with a pen-and-notebook")
+- Stack: JavaScript (learned "English alongside JavaScript"), MDN docs; the team discussed Kafka and Lambda
+- What he thinks got him hired: a padded résumé (he flags this as "a gamble"), learning "recruiter language", daily DSA pattern drills, "Focused waves of applications", and "volume, adjustments, and not quitting"
+- Quote: "Almost two years in, I got my first offer."
+- **Caveat on hire date:** not stated. The first post says "It took me a year to figure out how to give a real update", so the hire was probably at least a year before July 2025, which may be before the window. Both posts link to the author's Substack.
+- Comments: little_coding_things: "Getting a tech job for the first time is so hard"
+- Discovery: DEV API tag listing (2704970), plus another DEV researcher's lead list (2748372), re-fetched by me
+
+#### D3. raymondswe (Raman Mohammed)
+- Link: [https://dev.to/raymondswe/i-got-my-first-dev-job-after-6-months-of-rejections-heres-what-actually-worked-1ihf](https://dev.to/raymondswe/i-got-my-first-dev-job-after-6-months-of-rejections-heres-what-actually-worked-1ihf) | Date: 2025-11-16 | Site/tags: DEV, #webdev #career | Username: raymondswe
+- Title: "I Got My First Dev Job After 6 Months of Rejections - Here's What Actually Worked"
+- Role: junior developer ("Just accepted my first junior dev position"), starting in November; will get "Spring Boot production experience"
+- Company type: not stated | Location: not stated
+- How got the interview: not stated. He describes switching to targeted applications, but not where the winning interview came from.
+- # applications: no total stated. Rates given: "20+ apps/week", later "5/week". | # interviews: not stated
+- LeetCode-style: not stated. His background included a "LeetCode grind", but the winning interview was "just talked normal".
+- Stack: Spring Boot (the job); he built a SaaS, Woberry ("~$2K MRR")
+- What he thinks got him hired: targeted, researched applications; building products he needed ("real users, revenue, bugs I'd fixed"); clear, honest communication. He has a CS degree and internships.
+- Quote: "Just accepted my first junior dev position"
+- **Caveat:** the post promotes the author's products (Woberry, ResumeFast) with links.
+- Comments (1): leob: "there is still demand for people with common sense & passion"
+- Discovery: DEV API tag listing

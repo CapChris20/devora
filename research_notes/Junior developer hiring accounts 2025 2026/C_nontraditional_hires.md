@@ -57,12 +57,13 @@
 - Credits: shipping a real app used by a stranger and keeping it running ("war stories"), not substitute credentials
 - Quote: "a degree is not the thing employers want."
 - Hire year: NOT STATED/UNCLEAR ("I've had one for a while now") - may predate 2025. CAVEAT: highly formulaic writing ("The rule:" callouts); author posts many generic career articles - treat as lower-confidence.
+- **EXCLUDED FROM COUNT - self-contradictory across the author's own posts.** His 2026-10-13 post (https://dev.to/infoinlet1/from-0-to-my-first-dev-job-in-6-months-no-cs-degree-33if) says "Last week I signed my first dev job offer" after six months and that he bought neither a bootcamp nor a course. One week later (2026-10-20) he says he has had the job "for a while now", searched "for about a year", and "enrolled in enough of a bootcamp". Both posts tell the same salon/booking-tool race-condition story. This looks like generated content and is not a reliable first-person account.
 
 ### C4 - rich_park (DEV Community; two posts, counted once)
 - Links: https://dev.to/rich_park/self-taught-no-bootcamp-first-dev-job-exactly-what-i-did-db9 (2025-08-02) and https://dev.to/rich_park/i-got-my-first-dev-job-i-was-not-ready-4171 (2025-07-19)
 - Post date: 2025-08-02 (how-hired post) | Source: DEV Community | Username: rich_park | Found via: dev.to API tag=career + WebSearch (site dev.to)
 - Thread title: "Self-Taught, No Bootcamp, First Dev Job: Exactly What I Did"
-- Role: first dev job (title not stated) | Company type: big tech? NO - post says "Big corporate IT company" -> closest category: not stated (big corporate IT company) | Location: not stated (was learning English alongside JavaScript)
+- Role: first dev job (title not stated) | Company type: not stated (post says "Big corporate IT company") | Location: not stated (was learning English alongside JavaScript)
 - GPA: not stated | School type: self-taught, no bootcamp ("I couldn't afford it")
 - LeetCode-style interviews: yes ("Technical rounds hit next. Algorithms. Data structures."; drilled LeetCode)
 - Channel: cold apply ("Hundreds of applications. Silence.")
