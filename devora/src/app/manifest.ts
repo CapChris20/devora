@@ -9,8 +9,9 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Devora — CECS Campus Hub",
     short_name: "Devora",
     description: "The official campus hub for CECS students at UM-Dearborn.",
-    // Opens on the Discovery Grid; signed-out students get sent to login from there
-    start_url: "/find-students",
+    // Opens on the home page. iPhones save this when Devora is added to the Home Screen,
+    // so an icon added before a change keeps the old page until it's removed and added again.
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#0a0a0a",
