@@ -103,5 +103,59 @@
 - Quote: "I am not technically a software engineer by any means, but I am adjacent"
 - Hire year: 2025 ("This past Aug is when all that would actually pay off"; offer ~2 months later)
 
+### C7 - 00thatguy (Blind)
+- Link: https://www.teamblind.com/post/new-grads-hows-the-job-search-4cq2llqm
+- Post date: 2025-11-01 | Source: Blind (Software Engineering Career channel; no company label shown) | Username: 00thatguy | Found via: WebSearch site:teamblind.com, opened with WebFetch (loads without login; more comments behind "Join the conversation" prompt; plain curl -> HTTP 403)
+- Thread title: "New grads - hows the job search?"
+- Role: new grad (title not stated) | Company type: not stated | Location: "MCOL" area (city not stated)
+- GPA: not stated | School type: "top 200 school" (i.e., not a top/target school), plus "big tech internship, f500 internship"
+- LeetCode-style interviews: not stated
+- Channel: not stated (stats include "10 recruiter intros"; mostly mass applying - closest: cold apply)
+- Applications/interviews: "4000+ applications (since summer 2024)", "10 recruiter intros," "3 first rounds," "2 2nd rounds," "1 3rd round -> 1 offer"
+- Stack: not stated
+- How hired: Mass-applied for over a year; one process went through three rounds and produced a single offer at "70k tc MCOL". Visible comments: take the job and build experience; a Notion employee offered a referral.
+- Credits: nothing credited; asks whether the market or his resume is the problem
+- Quote: "1 offer 70k tc MCOL :("
+- Hire year: 2025 (offer by Nov 2025)
+
+### C8 - redeemed (Blind; company label Wells Fargo)
+- Link: https://www.teamblind.com/post/worth-getting-a-cs-masters-i465u504
+- Post date: 2025-10-25 | Source: Blind (Tech Industry) | Username: redeemed (verified label: Wells Fargo) | Found via: Blind search page "state school new grad offer" (WebFetch)
+- Thread title: "Worth getting a CS masters?"
+- Role: new grad backend software engineer | Company type: non-tech company (bank, per Blind company label) | Location: not stated
+- GPA: not stated | School type: state school ("I can do a masters in 1 year at my state school" - undergrad school not named)
+- LeetCode-style interviews: not stated for the hire; says he is "not super great" at LeetCode
+- Channel: not stated | Applications/interviews: 2 FAANG+ interviews this year and 2-3 recruiter screens since (for his NEXT job); counts for the current job not stated
+- Stack: not stated (backend)
+- How hired: Took "whatever job I could get" as a new grad in a tough market; now wants FAANG+ and asks if a state-school masters would help.
+- Credits: not stated
+- Quote: "I already pass ATS to get FAANG+ interviews" (exact; about his current search). Hire-related wording "whatever job I could get" is per WebFetch rendering.
+- Hire year: 2025 (new grad, post Oct 2025) - year implied, not explicitly stated
+
+### C9 - jjmarr (Hacker News comment)
+- Link: https://news.ycombinator.com/item?id=47279930 (in story "Tech employment now significantly worse than the 2008 or 2020 recessions", id 47278426)
+- Post date: 2026-03-06 | Source: Hacker News | Username: jjmarr | Found via: HN Algolia search "non-target school" (comments, created after 2025-01-01)
+- Role: junior developer (works on "a project with 300 developers"; title not stated) | Company type: not stated ("If you don't work at a top company..." - implies not a top company) | Location: not stated (mentions Waterloo/MIT as targets; likely Canada - NOT stated)
+- GPA: not stated | School type: non-target (contrasts his school with "target schools like Waterloo or MIT"; "they don't even give interviews or coding assessments to my school")
+- LeetCode-style interviews: not stated
+- Channel: not stated | Applications/interviews: not stated; "20-30% of my classmates are still unemployed"
+- Stack: Kubernetes (built a remote-build cluster), automated code review tool
+- How hired: Not described; he "graduated 9 months ago" and is employed, merging more PRs than anyone; argues non-target juniors are being pushed out regardless of output.
+- Credits: n/a (argues pedigree now dominates)
+- Quote: "Juniors from non target schools are getting pushed out"
+- Hire year: ~2025 (graduated ~June 2025; hire date not stated)
+
+### C10 - NossaSra (Hacker News comment)
+- Link: https://news.ycombinator.com/item?id=50817099 (story "Ask HN: I'm burned out", id 50808749)
+- Post date: 2026-12-09 | Source: Hacker News | Username: NossaSra | Found via: HN Algolia search_by_date "bootcamp" (comments)
+- Role: software job ("a good job"; title not stated) | Company type: not stated | Location: not stated
+- GPA: not stated | School type: bootcamp grad (~6 years ago) who later "did a full CS degree"
+- LeetCode-style interviews: not stated | Channel: not stated | Applications/interviews: not stated ("struggled to land offers for years")
+- Stack: not stated (now reviews LLM-generated code; deals with clients)
+- How hired: "I did a bootcamp, struggled to land offers for years, did a full CS degree, finally landed a good job" - now burnt out at the 1-year mark.
+- Credits: implicitly the CS degree (after bootcamp alone failed)
+- Quote: "I did a bootcamp, struggled to land offers for years"
+- Hire year: ~late 2025 ("now at the 1-year mark" in Dec 2026)
+
 ## Found but not opened (NOT counted)
 - (in progress)
