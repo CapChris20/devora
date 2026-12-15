@@ -1,15 +1,18 @@
 // Bell in the top bar: unread count badge + a drop-down of the newest alerts
 // (connection requests, messages, club posts, study group chats — written by Cloud Functions to users/{uid}/notifications).
 // Opening the drop-down marks everything shown as read. Styles: nav-extras.css (nx- classes).
+// The panel is drawn on <body> (a portal) with fixed coordinates measured from the bell, so the navbar's
+// card can't clip it: under the bell on desktop, a full-width sheet with side margins on phones.
 
 "use client";
 
 // ===== IMPORTS =====
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import gsap from "gsap";
-import { Bell } from "lucide-react";
+import { Bell, Megaphone, MessageCircle, UserPlus, Users, type LucideIcon } from "lucide-react";
 
 import { markNotificationsRead, watchMyNotifications, type InAppNotification } from "@/backend/firebase/in-app-notifications";
 import { formatTimeAgo } from "@/ui/activity-center/posts/PostCard";
@@ -17,12 +20,37 @@ import { formatTimeAgo } from "@/ui/activity-center/posts/PostCard";
 // ===== NAMED CONSTANTS =====
 
 const MAX_BADGE_NUMBER = 9;
+// Manipulate here: below this width the panel becomes a full-width sheet
+const PHONE_MAX_WIDTH = 640;
+// Space between the screen edge and the sheet on phones, and between the bell and the panel
+const SCREEN_EDGE_GAP_PX = 12;
+const GAP_BELOW_BELL_PX = 12;
 
 // ===== HELPER FUNCTIONS =====
 
 function readBadgeText(unreadCount: number): string {
   if (unreadCount > MAX_BADGE_NUMBER) return `${MAX_BADGE_NUMBER}+`;
   return String(unreadCount);
+}
+
+// Pick a small icon from where the alert leads
+function pickNotificationIcon(link: string): LucideIcon {
+  const lowerLink = link.toLowerCase();
+  if (lowerLink.includes("message")) return MessageCircle;
+  if (lowerLink.includes("connection")) return UserPlus;
+  if (lowerLink.includes("group")) return Users;
+  if (lowerLink.includes("club")) return Megaphone;
+  return Bell;
+}
+
+// Fixed position for the panel, measured from the bell button
+function measurePanelPosition(bellButton: HTMLButtonElement): CSSProperties {
+  const bellBox = bellButton.getBoundingClientRect();
+  const top = bellBox.bottom + GAP_BELOW_BELL_PX;
+  const isPhone = window.innerWidth < PHONE_MAX_WIDTH;
+  if (isPhone) return { top, left: SCREEN_EDGE_GAP_PX, right: SCREEN_EDGE_GAP_PX };
+  const rightEdgeGap = Math.max(SCREEN_EDGE_GAP_PX, window.innerWidth - bellBox.right);
+  return { top, right: rightEdgeGap };
 }
 
 // ===== MAIN COMPONENT =====
@@ -57,7 +85,9 @@ export default function NotificationBell({ myUid }: { myUid: string }) {
   useEffect(() => {
     if (!isOpen) return;
     const closeOnOutsideClick = (event: MouseEvent) => {
-      if (!wrapRef.current?.contains(event.target as Node)) setIsOpen(false);
+      const clickedTarget = event.target as Node;
+      const clickedInside = wrapRef.current?.contains(clickedTarget) || panelRef.current?.contains(clickedTarget);
+      if (!clickedInside) setIsOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
@@ -77,7 +107,23 @@ export default function NotificationBell({ myUid }: { myUid: string }) {
     gsap.fromTo(panelRef.current, { y: -10, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(1.8)", clearProps: "transform" });
   }, [isOpen]);
 
-  // 5. Opening marks them read
+  // 5. Keep the panel lined up with the bell (opening, resizing, rotating the phone)
+  const [panelPosition, setPanelPosition] = useState<CSSProperties>({});
+  useEffect(() => {
+    if (!isOpen) return;
+    const placePanel = () => {
+      if (bellRef.current) setPanelPosition(measurePanelPosition(bellRef.current));
+    };
+    placePanel();
+    window.addEventListener("resize", placePanel);
+    window.addEventListener("scroll", placePanel, { passive: true });
+    return () => {
+      window.removeEventListener("resize", placePanel);
+      window.removeEventListener("scroll", placePanel);
+    };
+  }, [isOpen]);
+
+  // 6. Opening marks them read
   const toggleOpen = () => {
     const willOpen = !isOpen;
     setIsOpen(willOpen);
@@ -102,22 +148,32 @@ export default function NotificationBell({ myUid }: { myUid: string }) {
         {unreadCount > 0 ? <span className="nx-badge">{readBadgeText(unreadCount)}</span> : null}
       </button>
 
-      {isOpen ? (
-        <div ref={panelRef} className="nx-panel" role="dialog" aria-label="Notifications">
-          <p className="nx-panel-title">Notifications</p>
+      {isOpen ? createPortal(
+        <div ref={panelRef} className="nx-panel" style={panelPosition} role="dialog" aria-label="Notifications">
+          <div className="nx-panel-head">
+            <p className="nx-panel-title">Notifications</p>
+            {unreadCount > 0 ? <span className="nx-new-chip">{unreadCount} new</span> : null}
+          </div>
           {notifications.length === 0 ? <p className="nx-empty">You&apos;re all caught up. New requests, messages and club posts show up here.</p> : null}
           <ul className="nx-list">
-            {notifications.map((notification) => (
-              <li key={notification.id}>
-                <Link href={notification.link || "/"} className={`nx-item ${notification.isRead ? "" : "is-unread"}`} onClick={() => setIsOpen(false)}>
-                  <span className="nx-item-title">{notification.title}</span>
-                  <span className="nx-item-body">{notification.body}</span>
-                  <span className="nx-item-time">{formatTimeAgo(notification.createdAtMs)}</span>
-                </Link>
-              </li>
-            ))}
+            {notifications.map((notification) => {
+              const NotificationIcon = pickNotificationIcon(notification.link);
+              return (
+                <li key={notification.id}>
+                  <Link href={notification.link || "/"} className={`nx-item ${notification.isRead ? "" : "is-unread"}`} onClick={() => setIsOpen(false)}>
+                    <span className="nx-item-icon" aria-hidden="true"><NotificationIcon size={17} /></span>
+                    <span className="nx-item-text">
+                      <span className="nx-item-title">{notification.title}</span>
+                      <span className="nx-item-body">{notification.body}</span>
+                    </span>
+                    <span className="nx-item-time">{formatTimeAgo(notification.createdAtMs)}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-        </div>
+        </div>,
+        document.body
       ) : null}
     </div>
   );
