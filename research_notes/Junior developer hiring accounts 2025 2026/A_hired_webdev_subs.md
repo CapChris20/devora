@@ -100,3 +100,93 @@ Reddit was blocked by every allowed route (details above), so the coordinator mo
 - **Caveat:** the post promotes the author's products (Woberry, ResumeFast) with links.
 - Comments (1): leob: "there is still demand for people with common sense & passion"
 - Discovery: DEV API tag listing
+
+#### D4. itsugo (Aryan Choudhary): two posts, counted once
+- Links: [https://dev.to/itsugo/one-month-at-a-startup-what-stayed-with-me-after-i-left-42an](https://dev.to/itsugo/one-month-at-a-startup-what-stayed-with-me-after-i-left-42an) (2026-02-10) and [https://dev.to/itsugo/my-first-engineering-job-is-teaching-me-something-i-didnt-expect-l96](https://dev.to/itsugo/my-first-engineering-job-is-teaching-me-something-i-didnt-expect-l96) (2026-08-18) | Site/tags: DEV, #career #startup / #career #softwareengineering | Username: itsugo
+- Titles: "One Month at a Startup: What Stayed With Me After I Left" / "My First Engineering Job Is Teaching Me Something I Didn't Expect"
+- Role: his first job was at a startup, starting "at the beginning of January" (2026, from the post date). He left after about a month, citing low pay, chaos and delayed payments. His later "first real job" is at "a large company", mostly support and maintenance of mainframe systems on a 6:30 AM shift. The job title is not stated. He is 22.
+- Company type: startup (first job). The second employer's type is not stated; the post calls it "a large company".
+- Location: not stated
+- How got the interview: not stated (both posts)
+- # applications: not stated | # interviews: not stated | LeetCode-style: not stated
+- Stack: at the startup he says he was expected to fix things "through prompts alone"; at the large company, mainframe systems; his side projects were React
+- What he thinks got him hired: not stated. At the large company, onboarding ran "KT, simulation and then hands-on".
+- Quote: "I started my first job at a startup at the beginning of January."
+- Comments: 95 on the first post, e.g. javz: "I worked in a startup environment with no clear structure and I lasted only a couploe of months" (typo as written). 42 on the second, e.g. francistrdev: "Turns out communication is a bigger thing than just coding lol."
+- Discovery: DEV API tag listing (career, top=715, matched on description) and the devjournal/career listings
+
+#### D5. globest7 (Bogdan Tytysh)
+- Link: [https://dev.to/globest7/starting-my-first-junior-full-stack-job-at-18-my-stack-goals-aka](https://dev.to/globest7/starting-my-first-junior-full-stack-job-at-18-my-stack-goals-aka) | Date: 2026-02-01 | Site: DEV | Username: globest7
+- Title: "Starting my first Junior Full Stack job at 18: My Stack & Goals 🚀"
+- Role: Junior Full Stack Developer, "first commercial job at 18"
+- Company type: not stated | Location: the poster is "from Ukraine"; the job's location is not stated
+- How got the interview: not stated | # applications: not stated | # interviews: not stated | LeetCode-style: not stated
+- Stack: NestJS (Node.js) + TypeORM, Next.js (React), Docker, Jira
+- What he thinks got him hired: not stated. The post is a 126-word introduction.
+- Quote: "I recently started my first commercial job at 18."
+- Comments: 0
+- Discovery: lead list from the other DEV researcher (ID 3217669), re-fetched and read by me via the API
+
+#### D6. michellewanjiru (Michelle)
+- Link: [https://dev.to/michellewanjiru/one-month-in-the-junior-developer-diaries-2djg](https://dev.to/michellewanjiru/one-month-in-the-junior-developer-diaries-2djg) | Date: 2026-07-20 | Site/tags: DEV, #beginners #career #devjournal | Username: michellewanjiru
+- Title: "One Month In: The Junior Developer Diaries"
+- Role: first software engineering role (junior), started about a month before the post (about June 2026, approx.)
+- Company type: not stated | Location: not stated | How got the interview: not stated | # applications / # interviews: not stated | LeetCode-style: not stated
+- Stack: not named. She describes "tracing API calls across multiple services", queues, database migrations and deployment pipelines.
+- What she thinks got her hired: not stated. The post is about her first month on the job.
+- Quote: "One month ago, I walked into my first software engineering role"
+- Comments: 0
+- Discovery: DEV API tag listing (devjournal/beginners)
+
+#### D7. dj29 (Dhruv Jani)
+- Link: [https://dev.to/dj29/how-i-got-a-job-offer-as-a-fresher-in-an-ai-fearing-market-without-leetcode-or-club-leaderships-2gig](https://dev.to/dj29/how-i-got-a-job-offer-as-a-fresher-in-an-ai-fearing-market-without-leetcode-or-club-leaderships-2gig) | Date: 2026-08-20 | Site/tags: DEV, #career #devjournal #resume | Username: dj29
+- Title: "How I Got a Job Offer as a Fresher in an AI-Fearing Market — Without LeetCode or Club Leaderships on My Resume"
+- Role: fresher (new grad) offer from Simform through campus placement. The exact title is not stated.
+- Company type: not stated (Simform is not described in the post)
+- Location: not stated. The context is an Indian B.Tech campus placement ("TPO", "placement season"), and his earlier internship was at "a small Bangalore startup".
+- How got the interview: other (on-campus placement drive: "Simform came to campus on a Saturday")
+- # applications: not stated. He mentions being "up against roughly 300 people for on-campus placements". | # interviews: not stated as a number ("back-to-back interviews all week"; the rounds were DSA, then tech, then HR)
+- LeetCode-style: yes ("round 2 (DSA)"; "once I cleared the DSA round"), even though he says he never had a strong LeetCode profile
+- Stack: Flutter, MERN (the ShelfTalk project), .NET; AI IDEs (Copilot, Cursor, Blackbox, Warp)
+- What he thinks got him hired: visible proof. His ShelfTalk project placed "Top 10 of 500+ entries" in GitHub's Finish-Up-A-Thon on DEV, DEV made him a "Trusted Member", and "With just two changes to my resume, it started getting shortlisted". On his professor's advice he left a bad internship off his résumé.
+- Quote: "It was proof — projects, a win, a badge"
+- Comments (35): e.g. technogamerz: "Congratulations Dhruv!"; paul_emmanuel: "(I also don't have an impressive LeetCode profile)". His follow-up post (2026-09-10, about that internship) is not counted again.
+- Discovery: DEV API tag listing
+
+#### D8. andrewhasoneshot (Andrew): FLAGGED, role may not be software
+- Link: [https://dev.to/andrewhasoneshot/wtf-i-got-a-job--2lgm](https://dev.to/andrewhasoneshot/wtf-i-got-a-job--2lgm) | Date: 2025-11-06 | Site/tag: DEV, #devjournal | Username: andrewhasoneshot
+- Title: "WTF I Got a Job ?!?!"
+- Role: not stated. It is "an actual 'high' paying office job"; he had been looking for "a 'computer' or 'media' job".
+- Company type / location / how got the interview: not stated
+- # applications: "~50 applications" | # interviews: "two interviews (winning with the last one)" | LeetCode-style: not stated | Stack: not stated | What got him hired: not stated
+- Quote: "I've sent ~50 applications and only got two interviews"
+- Comments: 0 | Discovery: DEV API tag listing (devjournal)
+
+#### D9. infoinlet1 ("Info Inlet"): FLAGGED, low credibility
+- Link: [https://dev.to/infoinlet1/from-0-to-my-first-dev-job-in-6-months-no-cs-degree-33if](https://dev.to/infoinlet1/from-0-to-my-first-dev-job-in-6-months-no-cs-degree-33if) | Date: 2026-10-13 | Site/tags: DEV, #beginners #webdev | Username: infoinlet1
+- Title: "From $0 to my first dev job in 6 months — no CS degree"
+- Role: first dev job (title not stated); no CS degree | Company type / location / how got the interview: not stated | # applications / # interviews: not stated
+- LeetCode-style: not stated. He ran a LeetCode streak in weeks 1-6 and calls it a distraction.
+- Stack: not stated. He built a salon booking tool, an inventory tracker and an invoicing app with real users.
+- What he thinks got him hired: "shipping" apps that strangers used, and telling production stories in interviews (a double-booking race condition)
+- Quote: "Last week I signed my first dev job offer."
+- **Credibility flag:** the same brand-named account posted on 2026-10-20 "I have a job writing software, and I've had one for a while now" ([link](https://dev.to/infoinlet1/how-i-landed-a-dev-job-with-no-degree-4b74)) and on 2026-11-01 "I got rejected from 50 jobs…". These timelines contradict each other, so treat the account as unreliable.
+- Comments (3): mohan_dhoundiyal: "beats a list of 15 frameworks every time"
+- Discovery: DEV API tag listing
+
+#### D10. namaneetha: FLAGGED, internship rather than a job
+- Link: [https://dev.to/namaneetha/learning-the-hard-way-a-new-developers-tale-of-ai-and-self-discovery-403e](https://dev.to/namaneetha/learning-the-hard-way-a-new-developers-tale-of-ai-and-self-discovery-403e) | Date: 2025-10-10 | Site: DEV | Username: namaneetha
+- Title: "Learning the Hard Way: A New Developer's Tale of AI and Self-Discovery"
+- Role: internship "as an SDE-1" (her stated interest is digital forensics) | Company type / location: not stated
+- How got the interview: not stated ("This was the first company that said yes to my resume") | # applications / # interviews: not stated | LeetCode-style: not stated
+- Stack: Chrome extension for ML plus rule-based URL analysis; she leaned on DeepSeek and Grok | What got her hired: not stated
+- Quote: "I recently landed my first internship as an SDE-1."
+- Comments: 0 | Discovery: DEV API tag listing (description match)
+
+#### Opened but NOT counted (with the reason)
+- rasheedmozaffar, "10 Months as a Software Engineer" (2025-05-28): the hire was before the window, "Until June 2024, that's when I was hired as a Software Engineer 1". [link](https://dev.to/rasheedmozaffar/10-months-as-a-software-engineer-45me)
+- pooch1e, "The Job Hunt" (2026-12-02): **still searching**, not hired. It is a useful data point: after the Northcoders bootcamp, in London, "about 350" LinkedIn applications, "10 interviews, one recruiter chat, 3 tech tests and so far - 0 jobs", and "one of out 4000 applicants" for entry-level roles. [link](https://dev.to/pooch1e/the-job-hunt-1jda)
+- stevengdev (2026-10-15): an internal "Junior Developer" role at Joy of Coding Academy; he says he "haven't landed a Junior Developer position at an external company just yet". [link](https://dev.to/stevengdev/from-automotive-technician-to-junior-software-developer-my-4-year-coding-journey-1bp4)
+- Experienced hires or switchers, not junior: skeptrune (2025-07-31), amandamayfield (2025-10-22, "over six years"), karuha (2026-04-05, three years in fintech, canonical on a vendor blog), varshithvhegde (2026-06-26, service to product switch, "1,200 applications"), belal_zahran (2026-03-25, FAANG offers, links a prep tool), javz (2026-03-25 and 2026-09-24), chocoscoding (2026-11-12, a previous freelance SWE, canonical on a job-board blog)
+- Hired before 2025: lovelacecoding (searching in 2023), shannonianthe ("Three years ago"), cog_dev_15 (2023 graduate), nicolasmontielf (remote since 2021), tigerbluejay (2014), angelocorleone (posted 2021), plus mossesadams, ospehlivano and angelrdavila (hire dates clearly earlier)
+- No hiring story, or not a job: sahil_sahu (freelance client), 7amed3li (took a restaurant job), devanshu_patil (AI-generated guide, `ai_disclosure_level: some_ai`), vadym_info_polus (company blog promo), and kassimi_abderrahmane_b4e4, kwesithedev, ellieoconnor, cristea_theodora, emmanuelolusegun, tessamero, glnurltn and prince_of_pasta (introductions, reflections or experienced engineers)
