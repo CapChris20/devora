@@ -73,5 +73,35 @@
 - Quote: "Almost two years in, I got my first offer."
 - Hire year: UNCLEAR - July 2025 post says it took him "a year" to learn to give standup updates, implying the hire was ~2024 or earlier.
 
+### C5 - gsphillipsjr (freeCodeCamp forum)
+- Link: https://forum.freecodecamp.org/t/if-theres-a-will-theres-way/730015 (post #1; follow-up advice in post #5)
+- Post date: 2025-01-15 | Source: freeCodeCamp forum (Career Advice) | Username: gsphillipsjr | Found via: forum.freecodecamp.org/search.json ("got hired"/"first job" after:2025-01-01)
+- Thread title: "If there's a will, there's way"
+- Role: full stack software developer (full time) | Company type: not stated (a buyer that purchased the IP of two of his apps) | Location: not stated
+- GPA: not stated | School type: self-taught (freeCodeCamp since 2021); career changer (woodshop/"prior experience in the industry related to my new employer"), "nearly 35 years old"
+- LeetCode-style interviews: not stated
+- Channel: other (company reached out after he posted app demo clips on LinkedIn; it bought his apps' IP and hired him)
+- Applications/interviews: not stated
+- Stack: Unity (published app), React Native (nearly published app)
+- How hired: "A company has purchased the IP for two of my apps... the buyer has hired me full time to expand the first app and finish the second." "I was reached out to after recording a few clips of an app I was working on and had posted it to my LinkedIn."
+- Credits: prior domain experience in his new employer's industry ("almost certainly the most deciding factor"); building/shipping things; says "I feel I was lucky"
+- Quote: "As of January 1st, at nearly 35 years old, I am a full stack software developer."
+- Hire year: 2025 (start Jan 1, 2025)
+
+### C6 - woodumstead (freeCodeCamp forum) - BORDERLINE (developer-adjacent role)
+- Link: https://forum.freecodecamp.org/t/i-finally-landed-a-job/768045
+- Post date: 2025-11-20 | Source: freeCodeCamp forum | Username: woodumstead | Found via: forum.freecodecamp.org/search.json
+- Thread title: "I finally landed a job!"
+- Role: tech/data role, "mostly raw data entry into excel spreadsheets"; "not technically a software engineer by any means, but I am adjacent" | Company type: non-tech company (his local electric co-op) | Location: local/on-site (place not stated)
+- GPA: not stated | School type: no degree ("I do not hold a degree at all"; two years of university, left); self-taught (freeCodeCamp ~3 years) + Professional Google cert; 15 yrs federal govt labor + 5 yrs tree work
+- LeetCode-style interviews: not stated (earlier interviews: "I completely flailed on the technical part")
+- Channel: cold apply (applied to a local employer; first posting filled, applied to a new posting at same company the next week)
+- Applications/interviews: "rewrote my resume maybe 150 times"; 2 interviews at the hiring company (counts of applications not stated)
+- Stack: not stated (Excel; learning data analytics)
+- How hired: Applied to his local electric co-op, was told the first position was filled, applied to a new opening there the next week, interviewed, and after ~two months of silence HR called: "I GOT THE JOB!!"
+- Credits: freeCodeCamp; persistence; chess puzzles for problem solving; a Google cert; leveraging prior experience in resume rewrites
+- Quote: "I am not technically a software engineer by any means, but I am adjacent"
+- Hire year: 2025 ("This past Aug is when all that would actually pay off"; offer ~2 months later)
+
 ## Found but not opened (NOT counted)
 - (in progress)
