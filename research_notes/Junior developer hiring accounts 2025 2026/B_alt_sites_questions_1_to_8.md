@@ -225,3 +225,32 @@ Opened but excluded from Q4 as off-topic: HN 50555002 "Ask HN: Tips for transiti
 - Data: no data cited. COI: none apparent.
 
 Also opened, not counted (1-2 comment link posts, minimal discussion): HN 50477772 and 50448993, both "State of the tech job market: late 2026" (Lenny's Newsletter, 2026-11-13 / 2026-11-11; 9 pts/1 com and 2 pts/2 com). Only comments: "It's the hottest job market I've ever seen for EE and embedded SW." (otekengineering, https://news.ycombinator.com/item?id=50479396) and a quote of the article: "Demand for designers continues to hit record lows" (theroadnotbacon, https://news.ycombinator.com/item?id=50449077). HN 44110943 "Is the job market for software developers collapsing?" (lemire.me, 2025-05-27, 26/19) opened but not recorded for space; jvanderbot's comment summarises the article's BLS-based data ("23% increase in employment the last 3 years"; "Data ends before 2024"; BLS projects "17% growth until 2033").
+
+## Q2. "Is full stack dead" (DEV records; HN had no on-topic thread)
+
+DEV note: comments read via https://dev.to/api/comments?a_id=ID, which returns top-level comments in chronological order (DEV's API does not expose its "top" sort), so "top comments" on DEV = first 7-8 top-level comments by time. Reactions = public_reactions_count from https://dev.to/api/articles/USER/SLUG. Comment links use https://dev.to/USER/comment/ID.
+
+**Q2-1. DEV — "A Full-Stack Developer Is A Myth"**
+- Link: https://dev.to/adamthedeveloper/a-full-stack-developer-is-a-myth-3bmk | Date: 2025-11-07 | Poster: adamthedeveloper | Reactions/Com: 132 / 60 (API: 41 top-level, 59 incl. replies; first 8 read)
+- Post: "true mastery across the entire modern technology stack is a myth"; argues for T-shaped skills.
+- Mood: mixed (most agree the "full-stack" label is overloaded; one veteran says he is a real full-stacker; one blames AI-driven cost cutting).
+- Hopeful: "I'd say I am, and have always been, a full-stack developer." — miketalbot, https://dev.to/miketalbot/comment/329bf
+- Pessimistic: "The “full-stack” myth has done more harm than good." — milutin_rankovic_92c9e2d9, https://dev.to/milutin_rankovic_92c9e2d9/comment/328ne
+- Data: no data cited. COI: **commenter elanatframework** promotes own product ("At Elanat, we offer ... WebForms Core"). Poster: none apparent (profile links a personal portfolio site).
+
+**Q2-2. DEV — "Full Stack Fatigue:"**
+- Link: https://dev.to/cheetah100/full-stack-fatigue-22de | Date: 2025-10-27 | Poster: cheetah100 (Peter Harrison) | Reactions/Com: 99 / 21 (API: 16 top-level, 21 total; first 7 read)
+- Post: veteran (started with DBase) says the stack needed for a web app is now overwhelming ("Why Staying Relevant Feels Like Climbing Everest").
+- Mood: mixed (agreement that the stack is too big; one optimistic that AI helps full-stackers).
+- Hopeful: "I'm more optimistic about the role of a fullstack engineer." — dclnbrght, https://dev.to/dclnbrght/comment/322lh
+- Pessimistic: "It's a hard time for everyone in this industry now due to job cuts" — steve_tomlin_ced0d3c7183c, https://dev.to/steve_tomlin_ced0d3c7183c/comment/3245o
+- Data: no data cited. COI: commenter elanatframework again promotes WebForms Core; poster's profile links devcentre.nz (not checked; nothing sold in post) — none apparent for poster.
+
+**Q2-3. DEV — "There's no Such Thing as FullStack Anymore"** (low engagement)
+- Link: https://dev.to/jeramos/theres-no-such-thing-as-fullstack-anymore-535n | Date: 2025-08-23 | Poster: jeramos | Reactions/Com: 0 / 3 (API returns 2: one "well said.", one author reply)
+- Post: "there's no such thing as "Full Stack" anymore ... the AI revolution has just made that impossible to ignore"; proposes "MultiStack".
+- Mood: agrees with post (doom on the label, not on jobs) — too few comments to judge.
+- Hopeful: none. Pessimistic: only "well said." — arnel_walsh_625a6b6b10c2b, https://dev.to/arnel_walsh_625a6b6b10c2b/comment/30n4p
+- Data: no data cited. COI: none apparent.
+
+Q2 coverage: 3 DEV posts, but only 2 have real discussion. Also found (metadata only, 0 comments, not counted): DEV "FULL-STACK IS DEAD. (Or Is It?)" (techrajeshnandi, 2026-02-24, 1 reaction/0 comments); "Full-Stack Development in the AI Age: Irreplaceable Skills" (thinkaddict, 2025-12-19, 0/0).

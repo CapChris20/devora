@@ -195,3 +195,49 @@ Field key: Q / site / title / link / date / poster / points & comments (as read 
 - Pessimistic: "I actually do think that's still likely to be the case going forward." (johsole, about AI wiping out software jobs): https://news.ycombinator.com/item?id=50353634
 - Data: no data cited
 - COI: none apparent
+
+## Q14. "Is full stack still worth it" (HN had no thread on this from 2025–2026. HN searches for "full stack", "fullstack" and "full-stack developer career" returned only framework launches and unrelated Ask HNs. DEV records below.)
+
+**R20. DEV: "Full Stack Fatigue:"**: https://dev.to/cheetah100/full-stack-fatigue-22de
+- 2025-10-27 · cheetah100 (Peter Harrison) · reactions: not stated (not shown in the fetched page) · comments: not stated as a total (at least 8 visible)
+- Opened with WebFetch. The DEV public API returned "403 Forbidden Bots" to curl, and I did not spoof a User-Agent. WebFetch showed only a preview of the article body, so the argument is only partly read.
+- Mood of top 8 comments: **mixed**, leaning doom about the full-stack expectation. Commenters say the stack keeps growing, newcomers struggle, and hiring expectations outgrew experience. One proposes offloading infrastructure to Vercel or Netlify.
+- Hopeful: nothing clearly hopeful. The nearest is "Businesses need to embrace infra as a service services like vercel or netlify" (brense): https://dev.to/cheetah100/full-stack-fatigue-22de#comment-3230a
+- Pessimistic: "It's difficult to keep up with the stack's constant growth, especially for newcomers." (capestart): https://dev.to/cheetah100/full-stack-fatigue-22de#comment-32360
+- Data: no data cited
+- COI: none apparent. The author's bio mentions a GPL workflow engine he maintains, with no sales link.
+- Caveat: WebFetch returns text through a summarizer, which capped quotes at 125 characters. The two quotes above were returned as exact text, but I could not see the raw HTML.
+
+**R21. DEV: "FULL-STACK IS DEAD. (Or Is It?)"**: https://dev.to/techrajeshnandi/full-stack-is-dead-or-is-it-4cij
+- Feb 24, 2026 (the page shows "Feb 24"; year 2026 per page/profile) · techrajeshnandi (Rajesh Nandi) · reactions: not stated · **0 comments**
+- Mood: n/a (no comments). The post argues "the shallow generalist is obsolete", while mature full-stack engineers using AI are more valuable.
+- Hopeful/pessimistic comment quotes: none (no comments)
+- Data: no data cited
+- COI: none apparent
+- Low engagement. I recorded it because Q14 has so few threads.
+
+## Q15. "Detroit software engineer job market" (thin on HN. No HN thread about the Detroit software job market exists in the window. The one Detroit thread found is about a relocation program.)
+
+**R22. HN: "Move Detroit"** (link to movedetroit.com/program, a relocation-incentive program): https://news.ycombinator.com/item?id=47681361
+- 2026-04-07 · rmason · 70 points · 96 comments
+- Mood: **mixed**. Commenters show affection for the city (culture, parks, "pride"), but call $1,000 "an incredible lowball" and warn about property-tax backlogs and the city tax. One says the economic indicators "still look brutal". Software jobs are not discussed in the top comments.
+- Hopeful: "I love Detroit.  A city overflowing with history and character." (mulmen): https://news.ycombinator.com/item?id=47682376
+- Pessimistic: "Its metropolitan area major economic indicators still look brutal." (esbranson): https://news.ycombinator.com/item?id=47696280
+- Data: esbranson cites a COVID-era peak unemployment rate of "almost 24%" and a labor-force participation rate of 43.5%. He says "closer to 46.6% of adults working" now. No source is given, and it is not specific to software [Unverified].
+- COI: none apparent. The link is a city relocation program, not a course or recruiter.
+- Relevance: **low**. This is about moving to Detroit, not the software or junior job market.
+
+**HN comment-level evidence for Detroit, Michigan, Ann Arbor and Grand Rapids** (from Algolia comment search; not counted as threads):
+- seabird, in "Ada and SPARK enter the automotive ISO-26262 market with Nvidia" (posted on or before 2025-06-06): "I'm near Detroit which has a huge amount of auto industry, and engineering pay is good across pretty much all disciplines." https://news.ycombinator.com/item?id=44192962. **Hopeful**, about pay, not juniors.
+- FirmwareBurner, replying on 2025-06-06: "the company I worked for recently laid off 35% staff at their Auburn Hills office overnight". He adds "Good luck getting hired anywhere now if you're laid off from the Auto industry". https://news.ycombinator.com/item?id=44198825. **Doom**; the 35% figure is his anecdote [Unverified].
+- cebert, in "Austin's Reign as a Tech Hub Might Be Coming to an End" (2025-05-20): "I am hopeful that more tech companies will come to Michigan and Detroit specifically." https://news.ycombinator.com/item?id=44040392. **Hopeful**.
+- seabird's reply the same day: "The last thing Michigan/Detroit needs is our housing market blown up by tech workers". https://news.ycombinator.com/item?id=44042360. Skeptical of a tech influx.
+
+## Q16. "Michigan junior developer jobs" (no HN thread on Michigan junior or new-grad jobs exists in the window. Algolia comment searches for Michigan/Ann Arbor/Grand Rapids plus junior, new grad or job market mostly hit "Who wants to be hired?" posts from Michigan job seekers.)
+- claudiulodro (2026-08-11), in a thread on the University of Michigan dropping first-semester grades: "the biggest tech companies in Michigan are automakers, Dow chemicals, and Whirlpool." He adds that they "have different expectations than X or OpenAI". https://news.ycombinator.com/item?id=49263191. Neutral.
+- alephnerd (2026-03-07), in "Tech jobs are getting demolished in ways not seen since 2008": graduates of non-elite programs such as "Sam who did his BSCS at Michigan State" will be "negatively impacted", while target-school graduates get hired. https://news.ycombinator.com/item?id=47290610. **Doom**; this was read from the Algolia comment-search excerpt only, and the full thread was not opened.
+- Michigan job seekers posting in "Who wants to be hired?" (Ann Arbor, Kalamazoo, Southeast Michigan; 2025–2026) are supply-side signals only, not discussion. Examples: https://news.ycombinator.com/item?id=50725181, https://news.ycombinator.com/item?id=50747969
+- Michigan AI-layoff stories found with **0 comments** (no discussion to record):
+  - "Major Grand Rapids company laying off 400 people due to AI, 200 in West Michigan" (2025-10-09, 2 points): https://news.ycombinator.com/item?id=45525899
+  - "Michigan Insurance Giant Blames 'AI' for Layoffs–But Evidence Points Overseas" (2026-08-19, 6 points): https://news.ycombinator.com/item?id=49365161
+  - "Acrisure layoffs to number 2,250, attributed to AI advancements" (2026-05-22, 1 point): https://news.ycombinator.com/item?id=48232976
