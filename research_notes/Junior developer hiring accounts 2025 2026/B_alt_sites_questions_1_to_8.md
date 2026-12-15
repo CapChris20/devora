@@ -254,3 +254,49 @@ DEV note: comments read via https://dev.to/api/comments?a_id=ID, which returns t
 - Data: no data cited. COI: none apparent.
 
 Q2 coverage: 3 DEV posts, but only 2 have real discussion. Also found (metadata only, 0 comments, not counted): DEV "FULL-STACK IS DEAD. (Or Is It?)" (techrajeshnandi, 2026-02-24, 1 reaction/0 comments); "Full-Stack Development in the AI Age: Irreplaceable Skills" (thinkaddict, 2025-12-19, 0/0).
+
+## Additional records (DEV and Blind), filed under their questions
+
+Blind note: Blind posts were read with WebFetch (no login). Plain curl gets HTTP 403, which was not worked around. Blind hides part of each thread behind "Sign up for free to see all comments", so only visible comments were read. Blind quotes below are as WebFetch returned them. WebFetch says they are verbatim, but I could not check them character by character. Blind has no per-comment permalinks, so comment links are the thread URL. Dates without a year follow Blind's format, which drops the year for the current year: "Jul 23" = 2026-07-23 and "Dec 6" = 2026-12-06 [inferred from format; older posts show a year, e.g. "Dec 17, 2025"]. Blind shows a run-together number next to each post (e.g. "421231"), probably likes|comments|views. The splits below are my inference, cross-checked against the "Based on N comments" line in Blind's AI summary.
+
+**Q3-3. DEV — "Are Frontend Developers Cooked? Is Frontend design safe?"**
+- Link: https://dev.to/erikch/are-frontend-developers-cooked-is-frontend-design-safe-nn8 | Date: 2026-09-30 | Poster: erikch (Erik Hanchett) | Reactions/Com: 63 / 35 (API: 31 top-level, 33 total; first 8 read)
+- Post: "I don't think the work is going away. The frontend developer title is what's changing".
+- Mood: hopeful (commenters say frontend is changing, not disappearing; a11y and judgement still need humans).
+- Hopeful: "I think frontend development is changing, but not disappearing." — johnnylemonny, https://dev.to/johnnylemonny/comment/3g715
+- Pessimistic: "If AI takes anything first, I'd bet on the glue between the two halves" — beusebiu, https://dev.to/beusebiu/comment/3g70k
+- Data: no data cited (anecdote of a 62-year-old dev whose workload is about half Claude).
+- COI: **poster, mild**. The post promotes his own YouTube video, his profile links programwitherik.com, and he endorses kiro.dev as his agent harness. Whether he is affiliated with Kiro is not verified here.
+
+**Q3-4. Blind — "Front end(web) specialists are cooked. If you disagree explain why they are still needed."**
+- Link: https://www.teamblind.com/post/front-endweb-specialists-are-cooked-if-you-disagree-explain-why-they-are-still-needed-x4k67vva | Date: 2026-07-23 [year inferred] | Poster: TpJL35 (no company shown) | Counts: raw "421231", probably 4 likes / 21 comments / 231 views [inferred; AI summary says 21 comments] | Login wall: yes, partial
+- Post (paraphrase): a good backend engineer plus a designer has made the frontend specialist role redundant.
+- Mood: doom-leaning mixed (OP and some say redundant or "both are cooked"; an Apple commenter says complex web products still need FE).
+- Hopeful: "You need FE to build products like google maps, uber on the web" — Apple / ooofa, thread link above
+- Pessimistic: "I think both are cooked equally." — Apple / ooofa (first comment, 7 likes), thread link above
+- Data: no data cited. COI: none apparent.
+
+**Q7-6. DEV — "What two months of interviewing taught me about the 2026 tech job market"**
+- Link: https://dev.to/ale3oula/what-two-months-of-interviewing-taught-me-about-the-2026-tech-job-market-3d8n | Date: 2026-08-28 | Poster: ale3oula (Alexandra; laid off in a July restructuring; interviewed for frontend/SWE/full-stack roles) | Reactions/Com: 84 / 39 (API: 25 top-level, 39 total; first 8 read)
+- Post: a job market "I would politely describe as insane"; employers want an exact fit rather than potential.
+- Mood: doom (commiseration; long searches, AI screening, data-harvesting fake interviews).
+- Hopeful: none among first 8 (closest: "your insights made things much clearer for me" — jsb-securedme, https://dev.to/jsb-securedme/comment/3dlh7)
+- Pessimistic: "it has been three years for me and it's the same" — mmg6010, https://dev.to/mmg6010/comment/3dmao
+- Data: no data cited. COI: possible, commenter unitbuilds ("You might find this useful" plus a link; target not checked). Poster: none apparent.
+
+**Q7-7. Blind — "is SWE hiring actually coming back or are we coping?"**
+- Link: https://www.teamblind.com/post/is-swe-hiring-actually-coming-back-or-are-we-coping-of322r8w | Date: 2026-12-06 [year inferred] | Poster: Newmobiuse (no company shown) | Counts: raw "4183,099", probably 4 likes / 18 comments / 3,099 views [inferred] | Login wall: yes, after 7th comment
+- Post (paraphrase): "my team's" forecast ranks SWE as the strongest 90-day outlook (+1.8%) and finance/accounting the weakest (-4.0%). It notes about 75K open US SWE jobs on company career sites as of Nov 30, against 1.01M in retail/hospitality.
+- Mood: mixed, mostly joking or skeptical (ghost postings, PERM-application postings; one says SWE hiring "has always been good").
+- Hopeful: "SWE hiring has always been good" — Meta / AL291GHC, thread link above
+- Pessimistic: "Ghost postings" — Google / Stock Fall, thread link above
+- Data: **cited but unsourced**: forecast +1.8% / -4.0%; US career-site open jobs as of Nov 30 (SWE 75K, data & AI 35K, cybersecurity 12K, retail & hospitality 1.01M, healthcare & nursing 682K). No source named, no method given [Unverified].
+- COI: **possible, poster** (cites "my team's" jobs forecast, product unnamed). **Commenter** Amazon / FreshPE promotes "JobShifu" (product).
+
+**Q8-6. Blind — "Will the Job Market Be Better in 2026?"**
+- Link: https://www.teamblind.com/post/will-the-job-market-be-better-in-2026-ijkj5nvz | Date: 2025-12-17 | Poster: Newjobai (no company shown) | Counts: raw "21180", probably 2 likes / 1 comment / 180 views [inferred]; 1 visible comment
+- Post: shares a FinalRound AI blog article describing a "low-hire, low-fire environment" for 2026.
+- Mood: doom (only reply: "Nope").
+- Hopeful: none. Pessimistic: "Nope" — Google / yoshka, thread link above
+- Data: no statistics visible; only the linked vendor blog.
+- COI: **yes, poster**. The link goes to FinalRound AI, which sells Interview Copilot, AI Mock Interview, Resume Builder, Auto Apply and a Recruiters Hotline. The username "Newjobai" suggests a promotional account [inferred].
